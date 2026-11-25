@@ -285,3 +285,34 @@ CI rides @v0.3.1 — bumping it now would red their CI, because v0.6.0's
 fail-closed judge correctly surfaces their backlog (verified live:
 freshness/audit-all/cadence red over their tree); the bump rides the
 fleet roll-out after their board drains. pbx-artmann rides @v0.1.0.
+
+
+## 2026-11-25 — moved verbatim from AGENTS.md (the T11 distill pointers replace these)
+
+- **`rows` over archived reports flags the §f tables — accepted, do not
+  "fix" them** (recorded 2026-11-25): the §f next-tasks tables are the
+  HARVEST's jurisdiction (freshness replays them; audit-all is their
+  judge), and striking historical rows to silence an advisory check
+  re-litigates write-once reports. `check-rows:ledger` stays the
+  fleet-precedent marker for findings-INVENTORY tables, not §f tables.
+  Status quo measured 2026-11-25: status report rc=0, archived corpus
+  rc=1 with 7 INCOMPLETE tables. `buildflow -s markdown-lint` is not
+  applicable here (no `.markdownlint.json` prerequisite).
+
+- **Buildflow's repair phase rewrites lockfiles; the daemon wraps the
+  damage** (six events 11-06..11-23). ROOT CAUSE PROVEN 11-23: the
+  `nix-flake-update` step is a blindRepairer over BARE `nix flake
+  update` — `buildflow --fix` fires it; plain runs and bare
+  `nix flake check` are safe. BuildFlow#115 filed. Recovery: forward
+  `git restore --source=<good-sha> -- flake.lock` + OWN commit, tripwire
+  before trusting; hash fixes happen in erraudit via
+  `buildflow -s nix-hash-fix --fix`, never here. A STALE buildflow
+  binary is the #1 silent root cause besides — doctor, rebuild.
+
+- **Deliberate non-fixes**: `gatecli.Truncate` stays hand-rolled (stdlib-only;
+  goldens pin semantics); samber/lo withheld (stdlib-only root); jsonv1tov2
+  declined (`DisallowUnknownFields` is the row-shape contract, byte-pinned);
+  crypto/md5 in docsstub is census-fingerprint matching, not security (the
+  library-policy ERROR is a standing known-delta, documented here); the
+  mutators use plain `os.WriteFile` under `--apply` (git is the atomicity
+  layer; the purge two-write window is accepted — TODO_LIST §10).

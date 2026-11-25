@@ -120,18 +120,10 @@ usage_test.go.
 - **The five `//art-dupl:accept` directives are the dedup baseline**
   (`-t 1`: 0 groups). The settings-projection pair is ACCEPTED —
   domain-specific Settings; a generic helper would couple gates.
-- **Deliberate non-fixes**: `gatecli.Truncate` stays hand-rolled (stdlib-only;
-  goldens pin semantics); samber/lo withheld (stdlib-only root); jsonv1tov2
-  declined (`DisallowUnknownFields` is the row-shape contract, byte-pinned);
-  crypto/md5 in docsstub is census-fingerprint matching, not security (the
-  library-policy ERROR is a standing known-delta, documented here); the
-  mutators use plain `os.WriteFile` under `--apply` (git is the atomicity
-  layer; the purge two-write window is accepted — TODO_LIST §10).
-- **Fleet library audit** (2026-11-23, `docs/review/libs/index.html`): NO
-  LarsArtmann library is adopted, correctly — 16 NOT-APPLICABLE, 7
-  NOT-ADOPTED (real overlap, barred by the root contract). New serving, watch
-  or daemon faces are NEW sibling modules. **Re-audit when** cmdguard ships a
-  zero-dependency core, stdlib-only is relaxed, or such a module exists.
+- **Deliberate non-fixes**: the standing list lives in docs/agent-notes.md — never re-litigate.
+- **Fleet library audit** (2026-11-23, `docs/review/libs/index.html`): no
+  LarsArtmann library adopted, correctly (16 N/A, 7 barred by the root
+  contract); **re-audit when** cmdguard ships a zero-dependency core.
 - **`nix fmt` needs the tracked treefmt.toml.** **Darwin is deliberately absent** from flake systems (revisit on a real consumer).
 - **erraudit rides the flake as a PRIVATE git+ssh master-tracking input**
   (its OWN hermetic package; rev pinned in flake.lock). Probes may
@@ -139,15 +131,7 @@ usage_test.go.
   flake-source probes must STAGE plants (`git add -N`). The
   erraudit-rev tripwire pins every master-tracking input's rev — rules
   ARE behavior, so check on the new rev, THEN bump one input at a time.
-- **Buildflow's repair phase rewrites lockfiles; the daemon wraps the
-  damage** (six events 11-06..11-23). ROOT CAUSE PROVEN 11-23: the
-  `nix-flake-update` step is a blindRepairer over BARE `nix flake
-  update` — `buildflow --fix` fires it; plain runs and bare
-  `nix flake check` are safe. BuildFlow#115 filed. Recovery: forward
-  `git restore --source=<good-sha> -- flake.lock` + OWN commit, tripwire
-  before trusting; hash fixes happen in erraudit via
-  `buildflow -s nix-hash-fix --fix`, never here. A STALE buildflow
-  binary is the #1 silent root cause besides — doctor, rebuild.
+- **Buildflow's repair phase rewrites lockfiles**: incident + recovery in docs/agent-notes.md; stale binary = doctor, rebuild.
 - **`buildflow format` does NOT cover golangci fmt** (golines/gci) —
   finish with `nix develop -c golangci-lint fmt ./...` and re-run the
   drill. **Pre-commit stashes unstaged edits** — stage every ritual edit
@@ -193,23 +177,13 @@ usage_test.go.
   Gate verdicts are point-in-time under foreign daemons — timestamp the
   run; one run is not steady state.
 
-- **CHANGELOG prose is a living-doc edit — run the pre-flight ritual on
-  it too** (paid 2026-11-24): the match predicate is raw-substring, so
-  "drafting" feeds token `draft` and "routing" feeds `route`; two DF-7
-  tokens genericized and flipped two PASSING items to UNHARVESTED
-  mid-leg. Margins-first (`--margins` names the DF-6/7 tokens), then
-  either dodge the substring or mark the verifiably-done items — the
-  tripwire case's precedent, now thrice.
+- **CHANGELOG prose is a living-doc edit — pre-flight it too** (paid
+  2026-11-24): raw-substring matching makes "drafting" feed `draft` and
+  "routing" feed `route`; two DF-7 tokens genericized and flipped two
+  passing items mid-leg. Margins-first, then dodge the substring or
+  mark the verifiably-done items — the tripwire precedent, now thrice.
 
-- **`rows` over archived reports flags the §f tables — accepted, do not
-  "fix" them** (recorded 2026-11-25): the §f next-tasks tables are the
-  HARVEST's jurisdiction (freshness replays them; audit-all is their
-  judge), and striking historical rows to silence an advisory check
-  re-litigates write-once reports. `check-rows:ledger` stays the
-  fleet-precedent marker for findings-INVENTORY tables, not §f tables.
-  Status quo measured 2026-11-25: status report rc=0, archived corpus
-  rc=1 with 7 INCOMPLETE tables. `buildflow -s markdown-lint` is not
-  applicable here (no `.markdownlint.json` prerequisite).
+- **`rows` vs archived §f tables**: accepted — freshness owns that jurisdiction (notes in docs/agent-notes.md).
 
 - **Testing**: stdlib `testing` only; gates are exercised through their
   real `Run` functions with `gatecli.CaptureOutput`, never mocked
