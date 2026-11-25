@@ -316,3 +316,34 @@ fleet roll-out after their board drains. pbx-artmann rides @v0.1.0.
   library-policy ERROR is a standing known-delta, documented here); the
   mutators use plain `os.WriteFile` under `--apply` (git is the atomicity
   layer; the purge two-write window is accepted — TODO_LIST §10).
+
+## 2026-11-25 — the formatter scope lesson (T11.3)
+
+`buildflow --fix` formats REPO-WIDE: four committed files that were
+never formatter-clean got swept into a fix run and the diff carried
+them. The formatter behaves the same in every shell (the 2026-11-24
+status report's " behaves differently under nix develop" claim was
+wrong — corrected against commit 5ffab19). Rule: never attribute to
+the shell what a repo-wide --fix explains; check `git status` for
+files you did not author before committing a fix run.
+
+## 2026-11-25 — the pre-flight --replace recipe (T11.4, two worked examples)
+
+Recipe: draft the new lines, run `freshness . --pre-flight` with the
+new lines on stdin and one `--replace=<old line>` per line being
+rewritten, judge SAFE, land, then `--land-parity`. The delta baseline
+stays the pre-edit corpus — an item already failing is not blamed on
+the rewrite.
+
+Worked example 1 (the T2 ten-row repair): the candidates were the ten
+dprint-FORMATTED replacement rows (the old corrupted rows named as
+--replace targets); the batch judged SAFE with one boundary note
+(`workflow` DF 7→8, no item flipped), then landed row-by-row with the
+battery green after each.
+
+Worked example 2 (the sandbox-safe battery harvest): one ROADMAP
+bullet as candidate, the stale `→ routed ROADMAP` report row's binding
+was shifted by the T2 living-doc edits; the pre-flight showed the
+candidate BINDING that exact item (item 37 of the 15-52 report), SAFE,
+landed — the routed row re-bound legitimately instead of gaining a
+skip marker.

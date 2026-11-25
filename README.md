@@ -102,6 +102,12 @@ dogfood:
 Bump the pin manually when a docs-gates release lands (dependabot does
 not see `go run` pins).
 
+**2b. (Fleet hosts with pre-commit) the commit-time battery leg.** A
+`.pre-commit-config.yaml` running `docs-gates run .` as a local hook
+fails the commit on a red battery — the ritual's teeth at write time.
+Dev-shell-only repos keep the battery in CI instead; the hook needs a
+PATH-resolvable `docs-gates` binary.
+
 **3. Ignore the land-parity stamp.** A SAFE `--pre-flight` records its
 batch in `.docs-gates-preflight.json` (local editor state, never
 shared). One `.gitignore` line keeps an auto-commit daemon from sweeping
@@ -116,6 +122,13 @@ Then adopt the rituals the gates enforce: strike landed TODO rows
 for the guarded mechanics), archive resolved reports, purge struck rows
 into CHANGELOG (`docs-gates purge`). A red gate is the docs ritual
 due — fix the docs, never loosen the gate.
+
+**The library audit.** `docs/review/libs/index.html` records the
+2026-11-23 fleet audit (16 LarsArtmann libraries NOT-APPLICABLE, 7
+NOT-ADOPTED — real overlap barred by the stdlib-only root contract).
+The two scripts that keep the corpus honest live in this repo:
+`scripts/safe-strike.sh` (cell-bounded strikes) and
+`scripts/check-erraudit-rev.sh` (the master-tracking rev tripwire).
 
 **Known consumers** (the full install-coverage survey with per-repo
 pins lives in `docs/planning/` and is refreshed after each release
