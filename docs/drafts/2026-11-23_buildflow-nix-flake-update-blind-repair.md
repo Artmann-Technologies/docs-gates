@@ -71,7 +71,6 @@ Either restrict the repairer to inputs with an actual drift finding (go.mod vs f
 
 docs-gates now runs `scripts/check-erraudit-rev.sh` as a pre-commit leg whenever flake.lock is staged, so the damage class refuses at commit time instead of surfacing at the next push. That catches the symptom after the fact; the repair step is still the cause.
 
-
 💘 Generated with Crush
 
 ## Filing notes (not part of the body)

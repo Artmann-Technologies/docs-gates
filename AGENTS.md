@@ -13,16 +13,16 @@ archive old reports). Full incident narratives: `docs/agent-notes.md`.
 One binary, fourteen verbs; `cmd/docs-gates` dispatches (verb tables in `verbs.go`), everything else is
 a library:
 
-| Package                                                    | Role                                                                                                                                                                                                                                |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cmd/docs-gates`                                           | verb dispatch (run, freshness, annotate, rows, routing, cadence, stub, citations, stamps, vocabulary, agents, strike, purge, archive), verb-to-legacy-name map, help surface (`--help`/`-h`/`help [verb]`, did-you-mean), `--version` (ldflags-stamped, `"dev"` bare)          |
-| `internal/gatecli`                                         | exit-code constants, boolean/valued `--flag` parsing (`CutIntFlag`), the config prologue (`LoadConfig`), repo-root resolution, `Outf`/`Errf` + kin (the ONE home for unchecked `fmt.Fprint*`), `Truncate`, `CaptureOutput`, `Livef` |
-| `internal/battery`                                         | the `run` verb: ordered gates from config, run INDEPENDENTLY with captured output, PASS/FAIL/SKIP matrix — no first-failure abort                                                                                                   |
-| `internal/config`                                          | `.docs-gates.json` loader: decode over `Defaults()`, unknown keys WARN, malformed/invalid exit 2                                                                                                                                    |
-| `internal/docs{freshness,annotate,routing,cadence,strike}` | the five historical gates + docs-purge: each a `Run([]string) int` whose argv matches the historical standalone binaries, each with a `Settings` projection (zero values → historical constants)                              |
-| `internal/docs{stub,citations,stamps,vocabulary,agents}`    | the five content/rollout gates (2026-11-21 census + #11 + agents): glossary checksums, citation resolution, stamp age bars, FEATURES legend tokens, AGENTS.md mtime bars; warn-mode `*_enforce` knobs, same `Run`/`Settings` shape                                       |
-| `internal/docsarchive`                                     | the archive verb (2026-11-23): the cadence ritual's banner + git mv for zero-open-§f reports, dry-run default, `--apply` writes, double-banner FATAL, open reports SKIP                                            |
-| `pkg/provider`                                             | BuildFlow toolsdk provider — a SEPARATE go module that EXECS the binary from PATH, parses `run --json` into findings (strict decode), registers via `toolsdk.Register`                                                              |
+| Package                                                    | Role                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cmd/docs-gates`                                           | verb dispatch (run, freshness, annotate, rows, routing, cadence, stub, citations, stamps, vocabulary, agents, strike, purge, archive), verb-to-legacy-name map, help surface (`--help`/`-h`/`help [verb]`, did-you-mean), `--version` (ldflags-stamped, `"dev"` bare) |
+| `internal/gatecli`                                         | exit-code constants, boolean/valued `--flag` parsing (`CutIntFlag`), the config prologue (`LoadConfig`), repo-root resolution, `Outf`/`Errf` + kin (the ONE home for unchecked `fmt.Fprint*`), `Truncate`, `CaptureOutput`, `Livef`                                   |
+| `internal/battery`                                         | the `run` verb: ordered gates from config, run INDEPENDENTLY with captured output, PASS/FAIL/SKIP matrix — no first-failure abort                                                                                                                                     |
+| `internal/config`                                          | `.docs-gates.json` loader: decode over `Defaults()`, unknown keys WARN, malformed/invalid exit 2                                                                                                                                                                      |
+| `internal/docs{freshness,annotate,routing,cadence,strike}` | the five historical gates + docs-purge: each a `Run([]string) int` whose argv matches the historical standalone binaries, each with a `Settings` projection (zero values → historical constants)                                                                      |
+| `internal/docs{stub,citations,stamps,vocabulary,agents}`   | the five content/rollout gates (2026-11-21 census + #11 + agents): glossary checksums, citation resolution, stamp age bars, FEATURES legend tokens, AGENTS.md mtime bars; warn-mode `*_enforce` knobs, same `Run`/`Settings` shape                                    |
+| `internal/docsarchive`                                     | the archive verb (2026-11-23): the cadence ritual's banner + git mv for zero-open-§f reports, dry-run default, `--apply` writes, double-banner FATAL, open reports SKIP                                                                                               |
+| `pkg/provider`                                             | BuildFlow toolsdk provider — a SEPARATE go module that EXECS the binary from PATH, parses `run --json` into findings (strict decode), registers via `toolsdk.Register`                                                                                                |
 
 Control flow: `main.go` → verb's `Run(rest)` → `gatecli.Parse` →
 `Settings` → gate logic → verdict lines → exit code. `--version`/`--help`
@@ -62,8 +62,8 @@ usage_test.go.
   flake checks; golangci's unknown-nolint warning is expected.
   `erraudit lint ./... --max` green since 2026-11-12: generic-error
   returns carry typed refusal carriers (unexported struct + `newXxxError`
-  + `Unwrap`; the idiomatic `error` return KEPT). Never cite a directive
-  COUNT from memory — run `erraudit nolint-audit .`
+  - `Unwrap`; the idiomatic `error` return KEPT). Never cite a directive
+    COUNT from memory — run `erraudit nolint-audit .`
 
 ## Verdict arithmetic (battery)
 
@@ -102,7 +102,7 @@ usage_test.go.
   substring test, so rewrapped removed lines still collide).
 - **Root `./...` never sees `pkg/provider`** — test/lint it from its own
   directory. Floors: both go 1.27; the flake pins ONE toolchain (go_1_27
-  + GOTOOLCHAIN=local, one `goPkgAttr` binding — never fork).
+  - GOTOOLCHAIN=local, one `goPkgAttr` binding — never fork).
 - **gatecli.CaptureOutput is a process-global stdout swap** — its tests
   must never be t.Parallel. **Freshness = newest report only (strict);
   audit-all = whole corpus under the audit_max pin.** Ratchets are pins,

@@ -286,7 +286,6 @@ fail-closed judge correctly surfaces their backlog (verified live:
 freshness/audit-all/cadence red over their tree); the bump rides the
 fleet roll-out after their board drains. pbx-artmann rides @v0.1.0.
 
-
 ## 2026-11-25 — moved verbatim from AGENTS.md (the T11 distill pointers replace these)
 
 - **`rows` over archived reports flags the §f tables — accepted, do not
