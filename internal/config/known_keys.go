@@ -6,7 +6,7 @@ package config
 // guard warns on exactly the difference between this map and the file.
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
 	"slices"
 )
 
@@ -48,7 +48,7 @@ func knownKeys() map[string]bool {
 	}
 }
 
-func sortedKeys(m map[string]json.RawMessage) []string {
+func sortedKeys(m map[string]jsontext.Value) []string {
 	keys := make([]string, 0, len(m))
 	for k := range m {
 		keys = append(keys, k)

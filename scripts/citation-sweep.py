@@ -117,7 +117,11 @@ def main() -> int:
         for lineno, line in enumerate(text.splitlines(), start=1):
             for match in CITE_RE.finditer(line):
                 path_text, start, end = match.group(1), match.group(2), match.group(3)
-                if path_text.startswith("http") or "/" in path_text and path_text.split("/")[0] in ("http:", "https:"):
+                if (
+                    path_text.startswith("http")
+                    or "/" in path_text
+                    and path_text.split("/")[0] in ("http:", "https:")
+                ):
                     continue
                 total += 1
                 resolved, how = resolve(path_text, basenames)
@@ -126,8 +130,12 @@ def main() -> int:
                     failures.append(f"{where}: `{match.group(0)}` — file not found")
                     continue
                 if how.startswith("basename"):
-                    ambiguous.append(f"{where}: `{match.group(0)}` -> {resolved} ({how})")
-                line_count = sum(1 for _ in resolved.open(encoding="utf-8", errors="replace"))
+                    ambiguous.append(
+                        f"{where}: `{match.group(0)}` -> {resolved} ({how})"
+                    )
+                line_count = sum(
+                    1 for _ in resolved.open(encoding="utf-8", errors="replace")
+                )
                 first_line = int(start)
                 last_line = int(end) if end else first_line
                 if first_line > line_count or last_line > line_count:

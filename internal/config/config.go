@@ -15,7 +15,8 @@
 package config
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -154,7 +155,7 @@ func Load(root string) (Config, []string, error) {
 	// Unknown-key pass: decode into a key map first so a typo warns
 	// instead of silently doing nothing.
 
-	var raw map[string]json.RawMessage
+	var raw map[string]jsontext.Value
 
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return cfg, nil, newLoadError(loadParse, Path(root), withSyntaxLocation(data, err))

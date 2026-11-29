@@ -2,7 +2,8 @@ package docsfreshness
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"os"
 	"os/exec"
@@ -46,7 +47,7 @@ func writePreflightStamp(root string, lines []string) {
 		Lines:    lines,
 	}
 
-	blob, err := json.MarshalIndent(stamp, "", "  ")
+	blob, err := json.Marshal(stamp, jsontext.WithIndentPrefix(""), jsontext.WithIndent("  "))
 	if err != nil {
 		// The stamp is a guard, never the gate: a marshal failure (empty
 		// lines cannot fail, but defensive) only skips the parity ledger.

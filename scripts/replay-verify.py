@@ -95,7 +95,9 @@ def guard(command: str) -> str | None:
     first = head.group(1) if head else ""
     if first == "bash":
         script = re.match(r"\s*bash\s+(\S+)", command)
-        if script and re.fullmatch(r"(/home/lars/projects/docs-gates/)?scripts/[\w-]+\.sh", script.group(1)):
+        if script and re.fullmatch(
+            r"(/home/lars/projects/docs-gates/)?scripts/[\w-]+\.sh", script.group(1)
+        ):
             return None
     if not head or first not in ALLOWED_HEADS:
         return f"head not in allowlist: {first or '?'}"
@@ -143,18 +145,22 @@ def main() -> int:
     failures: list[str] = []
     for report in reports:
         text = report.read_text(encoding="utf-8")
-        section = re.search(r"^## How to verify(.*)$", text, re.S | re.M)
+        section = re.search(r"^## How to verify(.*)$", text, re.DOTALL | re.MULTILINE)
         if not section:
             failures.append(f"{report.name}: no '## How to verify' section")
             continue
-        blocks = re.findall(r"```(\w*)\n(.*?)```", section.group(1), re.S)
+        blocks = re.findall(r"```(\w*)\n(.*?)```", section.group(1), re.DOTALL)
         items: list[tuple[str, list[str]]] = []
         for index, (_, body) in enumerate(blocks):
             if "$ " not in body:
                 continue
             commands = split_commands(body)
             last = commands[-1]
-            if not last[1] and index + 1 < len(blocks) and "$ " not in blocks[index + 1][1]:
+            if (
+                not last[1]
+                and index + 1 < len(blocks)
+                and "$ " not in blocks[index + 1][1]
+            ):
                 last[1].extend(
                     line
                     for line in blocks[index + 1][1].splitlines()
@@ -169,7 +175,9 @@ def main() -> int:
                 failures.append(f"{report.name}: SKIPPED ({reason}): {command[:90]}")
                 continue
             code, out, err = run(command, REPO_ROOT)
-            actual = [normalize(line) for line in (out + err).splitlines() if line.strip()]
+            actual = [
+                normalize(line) for line in (out + err).splitlines() if line.strip()
+            ]
             if matches(expected, actual):
                 exact += 1
                 continue

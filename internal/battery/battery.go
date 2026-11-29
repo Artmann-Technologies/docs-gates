@@ -13,7 +13,8 @@
 package battery
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"slices"
 	"strconv"
 	"time"
@@ -324,7 +325,7 @@ func renderJSON(results []result, root string) int {
 
 	report.Pass = !failed
 
-	doc, err := json.MarshalIndent(report, "", "  ")
+	doc, err := json.Marshal(report, jsontext.WithIndentPrefix(""), jsontext.WithIndent("  "))
 	if err != nil {
 		gatecli.Errf("FATAL: rendering the JSON matrix: %v\n", err)
 
