@@ -35,6 +35,7 @@ func DumpItems(report string) int {
 	// extraction against it so the marker test lives in one place.
 	all := ExtractItems(section)
 	open := ExtractOpenItems(section)
+
 	var struck []string
 
 	next := 0

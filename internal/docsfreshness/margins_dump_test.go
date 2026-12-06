@@ -135,13 +135,19 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 // resolved, so a fully struck §f table yields zero open items; one
 // unstruck row yields exactly that row.
 func TestExtractOpenItemsSkipsStruckTableRows(t *testing.T) {
+	t.Parallel()
+
 	header := "## f) Next tasks\n\n| # | Task | Status |\n| --- | --- | --- |\n"
 	struck := "| ~~1~~ | qxvorlag spindle reconciliation | done |\n"
 	struck2 := "| ~~2~~ | zephyr-quartz widget home | done |\n"
 	live := "| 3 | cobalt-latch drift recheck | open |\n"
 
 	if got := ExtractItems(header + struck + struck2); len(got) != 2 {
-		t.Fatalf("the fixture must keep its struck rows in the extraction (the bug's premise), got %d: %q", len(got), got)
+		t.Fatalf(
+			"the fixture must keep its struck rows in the extraction (the bug's premise), got %d: %q",
+			len(got),
+			got,
+		)
 	}
 
 	if got := ExtractOpenItems(header + struck + struck2); len(got) != 0 {

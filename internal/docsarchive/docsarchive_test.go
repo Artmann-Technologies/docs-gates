@@ -112,6 +112,8 @@ const (
 // count would never reach zero; they must not count. One unstruck row
 // makes the report a skip with exactly that count.
 func TestCollectCandidatesCountsOpenItemsOnly(t *testing.T) {
+	t.Parallel()
+
 	root := newFixtureRepo(t)
 
 	writeReport(t, root, "2026-01-01_10-00_struck-table.md", struckTableSectionF)
