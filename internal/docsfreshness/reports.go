@@ -118,3 +118,29 @@ func ExtractItems(section string) []string {
 
 	return items
 }
+
+// isStruckItem reports whether one extracted item is resolved: the
+// item text carries the strike marker. A struck prose item never
+// reaches ExtractItems' output (its leading number sits inside the
+// strike), while a struck table row does, with its ~~ marker kept.
+func isStruckItem(item string) bool {
+	return strings.Contains(item, "~~")
+}
+
+// ExtractOpenItems returns the §f items still owing a harvest: every
+// ExtractItems item minus the struck ones. It is THE open-item rule the
+// freshness gate's checks and --dump-items print share, and the bar the
+// archive verb holds a report to (zero open items).
+func ExtractOpenItems(section string) []string {
+	var open []string
+
+	for _, item := range ExtractItems(section) {
+		if isStruckItem(item) {
+			continue
+		}
+
+		open = append(open, item)
+	}
+
+	return open
+}

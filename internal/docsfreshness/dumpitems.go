@@ -3,14 +3,13 @@ package docsfreshness
 import (
 	"fmt"
 	"os"
-	"strings"
 
 	"github.com/Artmann-Technologies/docs-gates/internal/gatecli"
 )
 
 // DumpItems prints the §f extraction decisions for one report
 // (--dump-items <report>): whether a §f section was found, which lines
-// ExtractItems accepted as open items, the tokens each item carries, and
+// ExtractOpenItems accepts as open items, the tokens each item carries, and
 // which items the strike marker exempts — the extraction decision is
 // fully explainable, including the "why is this ~~row~~ not harvested"
 // side. Informational only, exit 0 (a missing report path is usage).
@@ -31,16 +30,22 @@ func DumpItems(report string) int {
 		return gatecli.ExitUsage
 	}
 
-	var open, struck []string
+	// The open list IS the shared rule (ExtractOpenItems); the struck
+	// list is what that rule removed, recovered by walking the full
+	// extraction against it so the marker test lives in one place.
+	all := ExtractItems(section)
+	open := ExtractOpenItems(section)
+	var struck []string
 
-	for _, item := range ExtractItems(section) {
-		if strings.Contains(item, "~~") {
-			struck = append(struck, item)
+	next := 0
+	for _, item := range all {
+		if next < len(open) && open[next] == item {
+			next++
 
 			continue
 		}
 
-		open = append(open, item)
+		struck = append(struck, item)
 	}
 
 	gatecli.Outf("docs-freshness --dump-items: %s — %d open item(s) extracted\n", report, len(open))

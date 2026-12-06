@@ -130,6 +130,30 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 	}
 }
 
+// TestExtractOpenItemsSkipsStruckTableRows: a struck table row stays
+// in the extraction (its ~~ marker rides the item text) but is
+// resolved, so a fully struck §f table yields zero open items; one
+// unstruck row yields exactly that row.
+func TestExtractOpenItemsSkipsStruckTableRows(t *testing.T) {
+	header := "## f) Next tasks\n\n| # | Task | Status |\n| --- | --- | --- |\n"
+	struck := "| ~~1~~ | qxvorlag spindle reconciliation | done |\n"
+	struck2 := "| ~~2~~ | zephyr-quartz widget home | done |\n"
+	live := "| 3 | cobalt-latch drift recheck | open |\n"
+
+	if got := ExtractItems(header + struck + struck2); len(got) != 2 {
+		t.Fatalf("the fixture must keep its struck rows in the extraction (the bug's premise), got %d: %q", len(got), got)
+	}
+
+	if got := ExtractOpenItems(header + struck + struck2); len(got) != 0 {
+		t.Fatalf("a fully struck table section must yield zero open items, got %q", got)
+	}
+
+	got := ExtractOpenItems(header + struck + live + struck2)
+	if len(got) != 1 || !strings.HasPrefix(got[0], "| 3 |") {
+		t.Fatalf("one unstruck row must be the only open item, got %q", got)
+	}
+}
+
 // TestHarvestAttributionNamesMatchedLines: a failing item's attributions
 // carry matched tokens with DF and example living lines — the preflight
 // culprit idea extended to the harvest findings. The alpha-probe corpus

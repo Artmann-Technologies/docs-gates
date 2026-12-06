@@ -8,8 +8,9 @@
 // only honest if `freshness --audit-all`, `routing` and `annotate` ran
 // green over the corpus first, and the dry-run face says so.
 //
-// A report is a candidate iff the same extraction dump-items uses finds
-// ZERO open §f items — the harvest obligation is the hard bar. Reports
+// A report is a candidate iff the same open-item rule dump-items prints
+// under finds ZERO open §f items (docsfreshness.ExtractOpenItems: struck
+// items are resolved) — the harvest obligation is the hard bar. Reports
 // with open items print as skips and never move; a report that already
 // carries a banner is refused (double-archiving is the corruption
 // class safe-strike exists to prevent). Dry-run is the default; only
@@ -51,8 +52,8 @@ const Usage = `docs-archive — banner + git-mv fully-resolved reports into the 
 usage: docs-archive [repo-root] [--apply]
 
 Scans the report dir (report_dir, default docs/status) for reports
-whose §f section carries ZERO open items (the same extraction
-dump-items uses). Each candidate gets the Live-remainder banner
+whose §f section carries ZERO open items (the same open-item rule
+dump-items prints; struck items are resolved). Each candidate gets the Live-remainder banner
 prepended (the house convention: a blockquote above the title claiming
 the proof legs) and is git-mv'd into the archived subdir
 (archived_subdir, default archived).
@@ -112,9 +113,9 @@ func execute(root string, cfg config.Config, apply bool, now time.Time) int {
 	return applyArchive(root, archived, reports, now)
 }
 
-// candidate is one fully-resolved report: path relative to the repo
-// root, plus the open-item count that proved it (always zero here —
-// carried for the plan face).
+// candidate is one report of the corpus: path relative to the repo
+// root, plus its open-item count (zero for an archive candidate, > 0
+// for a skip — carried for the plan face).
 type candidate struct {
 	rel  string
 	open int
@@ -151,7 +152,7 @@ func collectCandidates(root string, cfg config.Config) ([]candidate, []candidate
 			continue
 		}
 
-		open := len(docsfreshness.ExtractItems(docsfreshness.ExtractSectionF(entry)))
+		open := len(docsfreshness.ExtractOpenItems(docsfreshness.ExtractSectionF(entry)))
 
 		if open > 0 {
 			skips = append(skips, candidate{rel: rel, open: open})

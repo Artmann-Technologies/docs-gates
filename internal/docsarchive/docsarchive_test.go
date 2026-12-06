@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Artmann-Technologies/docs-gates/internal/config"
 	"github.com/Artmann-Technologies/docs-gates/internal/gatecli"
 )
 
@@ -92,6 +93,46 @@ func TestRunDryRunPlansWithoutWriting(t *testing.T) {
 
 	if _, err := os.Stat(filepath.Join(root, "docs", "status", "archived")); !os.IsNotExist(err) {
 		t.Error("dry-run must not create the archive dir")
+	}
+}
+
+const (
+	struckTableSectionF = "## f) Next tasks\n\n" +
+		"| # | Task | Status |\n" +
+		"| --- | --- | --- |\n" +
+		"| ~~1~~ | qxvorlag spindle reconciliation | done |\n" +
+		"| ~~2~~ | zephyr-quartz widget home | done |\n"
+	oneOpenRowSectionF = struckTableSectionF +
+		"| 3 | cobalt-latch drift recheck | open |\n"
+)
+
+// TestCollectCandidatesCountsOpenItemsOnly: the archive bar is the
+// open-item rule dump-items prints, not the raw extraction. A fully
+// struck §f TABLE keeps its struck rows in the extraction, so the raw
+// count would never reach zero; they must not count. One unstruck row
+// makes the report a skip with exactly that count.
+func TestCollectCandidatesCountsOpenItemsOnly(t *testing.T) {
+	root := newFixtureRepo(t)
+
+	writeReport(t, root, "2026-01-01_10-00_struck-table.md", struckTableSectionF)
+	writeReport(t, root, "2026-01-02_10-00_one-open-row.md", oneOpenRowSectionF)
+
+	reports, skips := collectCandidates(root, config.Defaults())
+
+	if len(reports) != 1 || reports[0].rel != filepath.Join("docs", "status", "2026-01-01_10-00_struck-table.md") {
+		t.Fatalf("a fully struck §f table must be the one candidate, got %+v", reports)
+	}
+
+	if reports[0].open != 0 {
+		t.Errorf("a candidate carries zero open items, got %d", reports[0].open)
+	}
+
+	if len(skips) != 1 || skips[0].rel != filepath.Join("docs", "status", "2026-01-02_10-00_one-open-row.md") {
+		t.Fatalf("one unstruck table row must make its report the one skip, got %+v", skips)
+	}
+
+	if skips[0].open != 1 {
+		t.Errorf("the skip's open count must be the single unstruck row, got %d", skips[0].open)
 	}
 }
 
