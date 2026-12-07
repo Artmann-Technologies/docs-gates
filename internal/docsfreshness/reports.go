@@ -135,7 +135,7 @@ func ExtractOpenItems(section string) []string {
 	var open []string
 
 	for _, item := range ExtractItems(section) {
-		if isStruckItem(item) {
+		if strings.Contains(item, "~~") {
 			continue
 		}
 
