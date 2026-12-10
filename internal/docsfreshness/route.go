@@ -26,8 +26,10 @@ var (
 	// quotedRe matches a quoted span in straight or typographic double
 	// quotes; group 1 is the text between them.
 	quotedRe = regexp.MustCompile(`["“]([^"”]+)["”]`)
-	// spaceRunRe collapses the whitespace runs foldTitle neutralises.
-	spaceRunRe = regexp.MustCompile(`\s+`)
+	// spaceRunRe collapses the whitespace runs foldTitle neutralises —
+	// ASCII and Unicode space separators alike (a pasted NBSP is a wrap,
+	// not a different row).
+	spaceRunRe = regexp.MustCompile(`[\s\p{Zs}]+`)
 )
 
 // routeHintLines bounds the living lines a stale route names as the
@@ -316,7 +318,8 @@ func (c *Corpus) nearestRouteLines(title string) []string {
 		hits = hits[:routeHintLines]
 	}
 
-	out := make([]string, 0, len(hits))
+	var out []string
+
 	for _, hit := range hits {
 		out = append(out, hit.line)
 	}
