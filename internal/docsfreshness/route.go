@@ -240,10 +240,7 @@ func lineCarriesTitle(line, title string) bool {
 		return false
 	}
 
-	folded := foldTitle(title)
-
-	return strings.Contains(line, needle) ||
-		(folded != needle && strings.Contains(foldTitle(line), folded))
+	return strings.Contains(line, needle) || strings.Contains(foldTitle(line), foldTitle(title))
 }
 
 // RouteLine resolves a quoted route title against the living docs: the
@@ -265,10 +262,9 @@ func (c *Corpus) RouteLine(title string) (string, bool) {
 		}
 	}
 
+	// The folded pass runs only when the raw one missed, so it costs a
+	// stale title one sweep and every healthy route nothing.
 	folded := foldTitle(title)
-	if folded == needle {
-		return "", false
-	}
 
 	for _, line := range c.lines {
 		if strings.Contains(foldTitle(line), folded) {
