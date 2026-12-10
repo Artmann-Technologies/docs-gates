@@ -17,6 +17,11 @@
 //     are resolved and skipped. Add `<!-- fresh:skip -->` (or the suffixed
 //     `<!-- fresh:skip: reason -->`) to exempt an item
 //     (e.g. sibling-repo-scoped work tracked in the telephony TODO_LIST).
+//   - A ROUTED arrow is a third closure, and it is a check (issue #14):
+//     `**→ routed to TODO_LIST <section> section, the "<row title>" row**`
+//     passes only while a living doc carries the quoted title. An arrow
+//     that quotes no title (or names no living doc) exempts nothing — the
+//     item's own words are judged, the arrow's never count.
 //   - An item passes when at least 2 of its distinctive tokens (>= 4 chars,
 //     minus stopwords) appear in the living docs; items with fewer
 //     than 2 tokens pass on their single token.
@@ -75,6 +80,13 @@ usage: docs-freshness [repo-root] [--audit-all] [--audit-max=N] [--explain-token
                    every recorded line missing from the living docs
   --clear-stamp    delete the land-parity stamp (the recorded SAFE
                    batch) — deliberate-divergence escape hatch
+
+An item owes no harvest when it is struck, skip-marked, or ROUTED by an
+arrow the gate can check: **→ routed to TODO_LIST <section> section, the
+"<row title>" row** passes only while the living docs carry the quoted
+title, and the arrow must name a living doc. An arrow that quotes no
+title is no exemption: the item's own words are judged, the arrow's never
+count.
 
 Exit codes: 0 fresh, 1 drift, 2 usage error.
 `
