@@ -127,6 +127,14 @@ func isStruckItem(item string) bool {
 	return strings.Contains(item, "~~")
 }
 
+// isExemptItem reports whether an extracted §f item owes no harvest check
+// at all: resolved by strike, or skip-marked. A routed arrow is NOT in
+// this predicate — it is a claim the harvest check holds to its quoted
+// row title (routeVerdict), not an exemption.
+func isExemptItem(item string) bool {
+	return isStruckItem(item) || strings.Contains(item, SkipMarker)
+}
+
 // ExtractOpenItems returns the §f items still owing a harvest: every
 // ExtractItems item minus the struck ones. It is THE open-item rule the
 // freshness gate's checks and --dump-items print share, and the bar the
@@ -135,7 +143,7 @@ func ExtractOpenItems(section string) []string {
 	var open []string
 
 	for _, item := range ExtractItems(section) {
-		if strings.Contains(item, "~~") {
+		if isStruckItem(item) {
 			continue
 		}
 
