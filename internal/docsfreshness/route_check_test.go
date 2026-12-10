@@ -13,15 +13,29 @@ func routeReport(t *testing.T, items string) string {
 	return writeReport(t, "# Report\n\n## f) Next\n\n"+items)
 }
 
+// routeDocs are the living docs every verdict-test corpus names.
+//
+//nolint:gochecknoglobals // the fixed fixture vocabulary, same class as the contract tables
+var routeDocs = []string{"TODO_LIST.md", "ROADMAP.md", "CHANGELOG.md"}
+
 // routeLiving is the living docs of the verdict tests: the house row a
-// verified route names, a renamed twin, and one filler line.
+// verified route names, plus one filler line.
 func routeLiving() Corpus {
 	return routeCorpus([]string{
 		"# todo list",
 		"- [ ] **ratify the modularization verdict** (owner lane)",
-		"- [ ] **ratify the modularisation verdict** (renamed row)",
 		"- filler backlog row",
-	}, "TODO_LIST.md", "ROADMAP.md", "CHANGELOG.md")
+	}, routeDocs...)
+}
+
+// renamedLiving is the corpus AFTER the house row was renamed (the
+// 2026-11-20 incident: one rename staled nine arrows): the old title is
+// gone, the new spelling sits on the same row.
+func renamedLiving() Corpus {
+	return routeCorpus([]string{
+		"# todo list",
+		"- [ ] **ratify the modularisation verdict** (renamed row)",
+	}, routeDocs...)
 }
 
 // TestVerifiedRouteNeedsNoTokenHarvest is issue #14's first half: an item
@@ -78,7 +92,7 @@ func TestArrowWordsNoLongerCarryTheQuorum(t *testing.T) {
 
 	reason := findings[0][1]
 
-	if !strings.HasPrefix(reason, "route names no quoted row title; missing tokens: zaphod-beeblebrox relay; ") {
+	if !strings.HasPrefix(reason, "route names no quoted row title; missing tokens: wire zaphod-beeblebrox relay; ") {
 		t.Fatalf("the reason must lead with the route problem and the item's own token verdict, got %q", reason)
 	}
 
@@ -122,7 +136,7 @@ func TestRouteOutsideTheLivingDocsIsJudgedOnTheItem(t *testing.T) {
 		t.Fatalf("unharvested words behind an outside route must be one finding, got %v", findings)
 	}
 
-	want := "route names no living doc; missing tokens: zaphod-beeblebrox relay; " +
+	want := "route names no living doc; missing tokens: wire zaphod-beeblebrox relay; " +
 		"harvest the item into one, or exempt it with <!-- fresh:skip -->"
 	if findings[0][1] != want {
 		t.Fatalf("reason = %q, want %q", findings[0][1], want)
@@ -150,17 +164,17 @@ func TestResolvedRoutedItemsStayExempt(t *testing.T) {
 func TestProseArrowItemKeepsItsWholeText(t *testing.T) {
 	t.Parallel()
 
-	report := routeReport(t, "1. push master → SystemNix lock → deploy → verify the ratify pass\n")
+	item := "1. push master → SystemNix lock → deploy → verify the ratify pass"
+	report := routeReport(t, item+"\n")
 
 	living := routeCorpus([]string{"- push master → systemnix lock → deploy → verify the ratify pass"},
-		"TODO_LIST.md")
+		routeDocs...)
 
 	if findings := CheckReport(report, living, DefaultSettings()); len(findings) != 0 {
 		t.Fatalf("a harvested prose-arrow item must pass on all of its words, got %v", findings)
 	}
 
-	if got := judgedText(report, living.docs); got != strings.TrimSpace(report) &&
-		!strings.HasSuffix(report, got+"\n") {
+	if got := judgedText(item, living.docs); got != item {
 		t.Fatalf("a prose-arrow item is judged whole, got %q", got)
 	}
 }
@@ -173,15 +187,15 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 	t.Parallel()
 
 	stale := harvestAttributions(
-		`1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Ratify the modularisation verdict" row**`,
-		routeLiving(), DefaultSettings().df(),
+		`1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Ratify the modularization verdict" row**`,
+		renamedLiving(), DefaultSettings().df(),
 	)
 
 	joined := strings.Join(stale, "\n")
 
 	for _, want := range []string{
 		`  route: → routed to TODO_LIST Hygiene section, the "Ratify the modularisation verdict" row`,
-		`title "Ratify the modularisation verdict" found nowhere in the living docs (the arrow names TODO_LIST.md)`,
+		`title "Ratify the modularization verdict" found nowhere in the living docs (the arrow names TODO_LIST.md)`,
 		"nearest living line: - [ ] **ratify the modularisation verdict** (renamed row)",
 	} {
 		if !strings.Contains(joined, want) {
