@@ -194,7 +194,7 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 	joined := strings.Join(stale, "\n")
 
 	for _, want := range []string{
-		`  route: → routed to TODO_LIST Hygiene section, the "Ratify the modularisation verdict" row`,
+		`  route: → routed to TODO_LIST Hygiene section, the "Ratify the modularization verdict" row`,
 		`title "Ratify the modularization verdict" found nowhere in the living docs (the arrow names TODO_LIST.md)`,
 		"nearest living line: - [ ] **ratify the modularisation verdict** (renamed row)",
 	} {
