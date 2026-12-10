@@ -57,7 +57,7 @@ func auditAll(
 			}
 
 			if explain {
-				for _, line := range TokenTable(f[0], living, settings.df()) {
+				for _, line := range itemTable(f[0], living, settings.df()) {
 					gatecli.Outln(line)
 				}
 			}
@@ -137,7 +137,7 @@ func checkNewest(
 		}
 
 		if explain {
-			for _, line := range TokenTable(f[0], living, settings.df()) {
+			for _, line := range itemTable(f[0], living, settings.df()) {
 				gatecli.Outln(line)
 			}
 		}
