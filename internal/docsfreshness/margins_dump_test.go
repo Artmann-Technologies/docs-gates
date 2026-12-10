@@ -95,7 +95,7 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 	}
 
 	captured := gatecli.CaptureOutput(func() int {
-		return DumpItems(report)
+		return DumpItems(report, DefaultSettings())
 	})
 
 	if captured.Code != gatecli.ExitClean {
@@ -108,7 +108,7 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 		}
 	}
 
-	if rc := DumpItems(filepath.Join(dir, "nope.md")); rc != gatecli.ExitUsage {
+	if rc := DumpItems(filepath.Join(dir, "nope.md"), DefaultSettings()); rc != gatecli.ExitUsage {
 		t.Fatalf("an unreadable report must exit usage, got %d", rc)
 	}
 
@@ -118,7 +118,7 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 	}
 
 	captured = gatecli.CaptureOutput(func() int {
-		return DumpItems(empty)
+		return DumpItems(empty, DefaultSettings())
 	})
 
 	if captured.Code != gatecli.ExitUsage {
@@ -127,6 +127,52 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 
 	if !strings.Contains(captured.Stderr, "no §f section") {
 		t.Fatalf("the no-section refusal must say so, stderr:\n%s", captured.Stderr)
+	}
+}
+
+// TestDumpItemsShowsTheRouteOfAnArrow: a routed item prints the arrow's
+// claim and what the harvest check makes of it — checkable by its quoted
+// title, or judged on the item's own tokens because the arrow names no
+// title (or no living doc). The tokens line follows that verdict: an
+// arrow's words are never tokens the gate judges.
+//
+//nolint:paralleltest // stdout swap is unsafe under t.Parallel()
+func TestDumpItemsShowsTheRouteOfAnArrow(t *testing.T) {
+	dir := t.TempDir()
+
+	routed := filepath.Join(dir, "2026-11-03_00-00_ROUTED.md")
+	body := "# R\n\n## f) open items\n\n" +
+		"1. the lens soak **→ routed to TODO_LIST Nightly section, the \"Soak the lens\" row**\n" +
+		"2. the lens rinse **→ routed: TODO_LIST lens rinse follow-ups row**\n" +
+		"3. the lens polish **→ routed: SystemNix timers (owner-flow)**\n"
+
+	if err := os.WriteFile(routed, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	captured := gatecli.CaptureOutput(func() int {
+		return DumpItems(routed, DefaultSettings())
+	})
+
+	if captured.Code != gatecli.ExitClean {
+		t.Fatalf("dump-items over a routed corpus must stay clean, got %d", captured.Code)
+	}
+
+	for _, want := range []string{
+		"3 open item(s)",
+		`route: → routed to TODO_LIST Nightly section, the "Soak the lens" row`,
+		"checkable: passes while the quoted title is in the living docs",
+		"tokens: [] (the quoted route title decides)",
+		"route: → routed: TODO_LIST lens rinse follow-ups row",
+		"not checkable: names no quoted row title",
+		"tokens: [lens rinse]",
+		"route: → routed: SystemNix timers (owner-flow)",
+		"not checkable: names no living doc",
+		"tokens: [lens polish]",
+	} {
+		if !strings.Contains(captured.Stdout, want) {
+			t.Fatalf("dump-items output must contain %q, stdout:\n%s", want, captured.Stdout)
+		}
 	}
 }
 
