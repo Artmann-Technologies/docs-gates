@@ -62,7 +62,13 @@ func gates(root string, cfg config.Config) []gate {
 		auditArgs = append(auditArgs, "--audit-max="+strconv.Itoa(cfg.AuditMax))
 	}
 
-	annotateArgs := []string{root}
+	// --verbose rides the battery's annotate invocation on purpose (issue
+	// #13): a finding names a line and a rule, and the human reading the
+	// matrix needs the WORDS that violated it right under the finding —
+	// root-causing 26 arrow-only verdicts cost a full detour when the
+	// battery printed 26 bare line references. The bare `annotate` verb
+	// stays quiet: script consumers grep its one-line-per-finding shape.
+	annotateArgs := []string{root, "--verbose"}
 	if cfg.AnnotateMax >= 0 {
 		annotateArgs = append(annotateArgs, "--annotate-max="+strconv.Itoa(cfg.AnnotateMax))
 	}
