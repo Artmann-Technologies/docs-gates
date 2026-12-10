@@ -70,6 +70,19 @@ const parityRootToken = "<corpus>"
 // only, nothing already on disk, nothing pushed to the DF boundary.
 const preflightSafeCandidate = "1. the zeppelin hull rivet audit needs scheduling\n"
 
+// The routed arms (issue #14) run over corpus-routed: one report, one
+// living doc (NOTES.md), seven §f items covering every route shape.
+const (
+	// routeBindCandidate carries the quoted title of the corpus's stale
+	// route, so the bind leg names it as the line that closes the item.
+	routeBindCandidate = "- the zephyr-quartz widget home docks soon\n"
+	// routeReplacedRow is the NOTES line two arrows quote; replacing it
+	// with a line that drops the title must flip them BEFORE it lands.
+	routeReplacedRow = "the lighthouse lens calibration watchrow ships this cycle"
+	// routeRenameCandidate rewords the replaced row without its title.
+	routeRenameCandidate = "the harbor lantern inspection rounds begin next week\n"
+)
+
 // preflightReplaceOld / preflightReplaceCandidate are the rewrite-mode
 // pair: the candidate rewords the living line the --replace target names,
 // so the replay judges the new words alone — the item anchored by the old
@@ -158,6 +171,52 @@ func parityGates() []parityGate {
 			name:   "battery-findings",
 			args:   []string{"run"},
 			corpus: "corpus-ratchet",
+		},
+		{
+			// The route check as a replay (issue #14): a verified route
+			// adds no finding; a stale title, an uncheckable arrow and a
+			// route outside the living docs each print their own reason,
+			// the arrow, and what the check made of it.
+			name:     "audit-all-routed",
+			args:     []string{"freshness", "--audit-all", "--audit-max=0"},
+			corpus:   "corpus-routed",
+			wantCode: gatecli.ExitFindings,
+		},
+		{
+			// The diagnostic face of the same items: route lines replace
+			// the token table wherever an arrow decides.
+			name:          "explain-routed",
+			args:          []string{"freshness", "--explain-item", "routed"},
+			corpus:        "corpus-routed",
+			argsAfterRoot: []string{"routed"},
+		},
+		{
+			// The extraction face: each open routed item prints its
+			// arrow, what the check makes of it, and the tokens actually
+			// judged (never the arrow's).
+			name:          "dump-items-routed",
+			args:          []string{"freshness", "--dump-items"},
+			corpus:        "corpus-routed",
+			argsAfterRoot: []string{"<corpus>/reports/{{DATE}}_10-00_routed.md"},
+		},
+		{
+			// The bind leg for routes: a candidate line carrying a stale
+			// route's quoted title closes the item and is named for it.
+			name:     "preflight-route-bind",
+			args:     []string{"freshness", "--pre-flight"},
+			stdin:    routeBindCandidate,
+			corpus:   "corpus-routed",
+			wantCode: gatecli.ExitClean,
+		},
+		{
+			// The 2026-11-20 rename incident as a write-time guard:
+			// replacing the row an arrow quotes flips the route, so the
+			// rewrite is UNSAFE before it lands.
+			name:     "preflight-route-replace",
+			args:     []string{"freshness", "--pre-flight", "--replace=" + routeReplacedRow},
+			stdin:    routeRenameCandidate,
+			corpus:   "corpus-routed",
+			wantCode: gatecli.ExitFindings,
 		},
 	}
 }
