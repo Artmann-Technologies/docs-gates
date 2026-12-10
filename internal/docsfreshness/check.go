@@ -165,12 +165,34 @@ const attributionExamples = 2
 // the reword targets, the rest is noise).
 const culpritLimit = 6
 
-// harvestAttributions names, for a FAILING item, each matched token with
-// its living-docs DF and up to two example lines — the preflight's
-// culprit attribution (preflight-culprit) extended to the harvest
-// findings themselves, so a red item shows WHERE its anchors live
-// instead of naming bare tokens. Bounded by culpritLimit.
+// harvestAttributions names, for a FAILING item, where its anchors live
+// instead of naming bare tokens — the preflight's culprit attribution
+// (preflight-culprit) extended to the harvest findings themselves. A
+// routed item shows its route check (its tokens decide nothing, or only
+// the item's own words do); any other item shows each matched token with
+// its living-docs DF and up to two example lines.
 func harvestAttributions(
+	item string,
+	living Corpus,
+	genericDF int,
+) []string {
+	head, route, routed := splitRoute(item, living.docs)
+	if !routed {
+		return tokenAttributions(item, living, genericDF)
+	}
+
+	out := routeLines(route, living, genericDF, "  ")
+	if route.checkable() {
+		return out
+	}
+
+	return append(out, tokenAttributions(head, living, genericDF)...)
+}
+
+// tokenAttributions lists, for a FAILING text, each matched token with
+// its living-docs DF and up to two example lines. Bounded by
+// culpritLimit.
+func tokenAttributions(
 	item string,
 	living Corpus,
 	genericDF int,
