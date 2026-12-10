@@ -82,6 +82,11 @@ func LivingDocsLines(root string, names []string) []string {
 type Corpus struct {
 	lines    []string
 	squashed []string
+	// docs names the living-doc files the lines were read from, in
+	// config order; nil for a hand-built corpus. A routed arrow resolves
+	// against these names (issue #14): an arrow that names none of them
+	// leaves the living docs and cannot be checked here.
+	docs     []string
 	present  map[string]bool  // token -> Contains verdict (memoized)
 	df       map[string]int   // token -> raw-line document frequency (memoized)
 	hits     map[string][]int // token -> living-line indexes matching it (memoized, SameLineQuorum's index)
@@ -98,9 +103,23 @@ func NewCorpus(lines []string) Corpus {
 	}
 }
 
-// LivingDocsCorpus is LivingDocsLines prepared for token matching.
+// LivingDocsCorpus is LivingDocsLines prepared for token matching, and
+// remembers which living docs it was read from.
 func LivingDocsCorpus(root string, names []string) Corpus {
-	return NewCorpus(LivingDocsLines(root, names))
+	corpus := NewCorpus(LivingDocsLines(root, names))
+	corpus.docs = slices.Clone(names)
+
+	return corpus
+}
+
+// withLines prepares a sibling corpus over other lines — the pre-flight
+// replay's candidate-augmented or rewrite-trimmed corpus — so a routed
+// arrow resolves against the same living-doc names as in the base.
+func (c Corpus) withLines(lines []string) Corpus {
+	sibling := NewCorpus(lines)
+	sibling.docs = c.docs
+
+	return sibling
 }
 
 // Contains reports whether the token is present in the corpus: raw
@@ -308,7 +327,7 @@ func anyDistinctive(uniq []matchedToken, found []int) bool {
 // document frequency, and the per-token match caches every replay
 // (freshness, audit-all, pre-flight) shares.
 func loadLivingDocs(root string, settings Settings) Corpus {
-	return NewCorpus(LivingDocsLines(root, settings.livingDocs()))
+	return LivingDocsCorpus(root, settings.livingDocs())
 }
 
 // tokenDFOver is the raw-line document-frequency counter: how many
