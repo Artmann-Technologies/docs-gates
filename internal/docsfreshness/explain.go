@@ -110,6 +110,24 @@ func TokenTable(item string, living Corpus, genericDF int) []string {
 	return out
 }
 
+// itemTable is the table every --explain surface prints for one open
+// item: a routed item shows its route check (the arrow's words decide
+// nothing, and a checkable route leaves the item's own words out too),
+// any other item its token table.
+func itemTable(item string, living Corpus, genericDF int) []string {
+	head, route, routed := splitRoute(item, living.docs)
+	if !routed {
+		return TokenTable(item, living, genericDF)
+	}
+
+	out := routeLines(route, living, genericDF, "    ")
+	if route.checkable() {
+		return out
+	}
+
+	return append(out, TokenTable(head, living, genericDF)...)
+}
+
 // ExplainItem prints the token table for EVERY open §f item containing the
 // needle (case-insensitive substring), across the full report corpus,
 // regardless of harvest state — the proactive-margin companion to
@@ -130,7 +148,7 @@ func ExplainItem(
 		}
 
 		for _, item := range ExtractItems(section) {
-			if strings.Contains(item, "~~") || strings.Contains(item, SkipMarker) {
+			if isExemptItem(item) {
 				continue // resolved or exempt items carry no harvest margin
 			}
 
@@ -148,7 +166,7 @@ func ExplainItem(
 			gatecli.Outf("--explain-item [%s]: %s\n", filepath.Base(report), gatecli.Truncate(item, itemMax))
 			gatecli.Outf("             verdict: %s\n", verdict)
 
-			for _, line := range TokenTable(item, living, settings.df()) {
+			for _, line := range itemTable(item, living, settings.df()) {
 				gatecli.Outln(line)
 			}
 		}
