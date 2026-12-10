@@ -99,7 +99,9 @@ the gates behind it. Gates named in skip_gates (config) print SKIP and
 stay exit-clean. The gates with an *_enforce key (stub, citations,
 stamps, vocabulary, agents) ship warn-mode: findings print WARN and
 stay exit-clean until their key flips. Every gate runs under the
-gate_timeout_sec wall-clock cap (0 disables it).
+gate_timeout_sec wall-clock cap (0 disables it). The annotate row
+prints the offending line under each of its findings; the bare
+annotate verb stays one line per finding for scripts.
 
   --json  machine face: stdout carries ONLY the verdict matrix as one
           JSON document; every human line (per-gate heartbeat, red
