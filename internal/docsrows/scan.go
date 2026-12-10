@@ -3,6 +3,8 @@ package docsrows
 import (
 	"regexp"
 	"strings"
+
+	"github.com/Artmann-Technologies/docs-gates/internal/docsfreshness"
 )
 
 // ledgerMarker exempts exactly the NEXT table from the completeness gate.
@@ -49,11 +51,6 @@ var (
 	reTableSepCell     = regexp.MustCompile(`^:?-+:?$`)
 	reDoubledSpanCheck = regexp.MustCompile("``[^`]+``")
 	reSingleSpan       = regexp.MustCompile("`[^`]*`")
-	// reRoutedArrow matches the routed-verdict convention: the writer's
-	// r-marker renders `**→ verdict**`, and hand-routed rows carry a plain
-	// `→ routed` arrow. A routed row is INTENTIONALLY unstruck — the
-	// completeness gate must count it as resolved.
-	reRoutedArrow = regexp.MustCompile(`\*\*→[^*]+\*\*`)
 )
 
 // outsideCodeSpansCheck removes inline code spans so a `~~` inside them is
@@ -92,11 +89,16 @@ func isSeparator(line string) bool {
 }
 
 // isRouted reports whether a row carries a routed verdict, which resolves an
-// item without striking it.
+// item without striking it. A routed row is INTENTIONALLY unstruck — the
+// completeness gate must count it as resolved. The arrow's definition is
+// shared with the freshness gate (docsfreshness.RoutedArrow): the writer's
+// r-marker renders `**→ verdict**`, hand-routed rows carry a plain
+// `→ routed` arrow, and a row this gate counts ROUTED is an item
+// freshness judges by its route.
 func isRouted(line string) bool {
-	stripped := outsideCodeSpansCheck(strings.TrimSpace(line))
+	_, routed := docsfreshness.RoutedArrow(line)
 
-	return strings.Contains(stripped, "→ routed") || reRoutedArrow.MatchString(stripped)
+	return routed
 }
 
 // classifyRow is the row-state machine: every cell struck means the row is
