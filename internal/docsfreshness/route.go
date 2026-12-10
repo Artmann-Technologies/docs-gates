@@ -1,6 +1,7 @@
 package docsfreshness
 
 import (
+	"cmp"
 	"fmt"
 	"path/filepath"
 	"regexp"
@@ -313,7 +314,7 @@ func (c *Corpus) nearestRouteLines(title string) []string {
 		}
 	}
 
-	slices.SortStableFunc(hits, func(a, b shared) int { return b.score - a.score })
+	slices.SortStableFunc(hits, func(a, b shared) int { return cmp.Compare(b.score, a.score) })
 
 	if len(hits) > routeHintLines {
 		hits = hits[:routeHintLines]
