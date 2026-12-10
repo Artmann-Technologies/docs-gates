@@ -1,0 +1,394 @@
+package docsfreshness
+
+import (
+	"fmt"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+
+	"github.com/Artmann-Technologies/docs-gates/internal/gatecli"
+)
+
+var (
+	// boldArrowRe is the writer's routed marker (`**→ verdict**`, the
+	// docs-health skill's `r` kind): the arrow OPENS a bold span. A
+	// pipeline arrow inside bold prose (`**push → deploy**`) never opens
+	// with the glyph and stays prose.
+	boldArrowRe = regexp.MustCompile(`\*\*→[^*]+\*\*`)
+	// plainArrow is the hand-routed form. The word after the glyph is
+	// what separates a route from the prose arrows reports use for
+	// pipelines ("regen → prove → commit", "companies → contacts").
+	plainArrow = "→ routed"
+	// codeSpanRe matches inline code spans, doubled backticks first: an
+	// arrow quoted inside backticks is prose ABOUT the grammar.
+	codeSpanRe = regexp.MustCompile("``[^`]+``|`[^`]*`")
+	// quotedRe matches a quoted span in straight or typographic double
+	// quotes; group 1 is the text between them.
+	quotedRe = regexp.MustCompile(`["“]([^"”]+)["”]`)
+	// spaceRunRe collapses the whitespace runs foldTitle neutralises.
+	spaceRunRe = regexp.MustCompile(`\s+`)
+)
+
+// routeHintLines bounds the living lines a stale route names as the
+// likely home of a renamed row.
+const routeHintLines = 2
+
+// Route is the claim a routed arrow makes about an item: it now lives at
+// a row of a living doc. Only a route that names one of the configured
+// living docs AND quotes its row title can be checked here.
+type Route struct {
+	Tail  string // the arrow's own words after the glyph, bold marks removed
+	Doc   string // the living doc the arrow names (its configured file name); "" when it names none
+	Title string // the row title the arrow quotes (its last quoted span); "" when it quotes none
+}
+
+// checkable reports whether the arrow says something this gate can hold
+// it to: a living doc plus the row title to look for there.
+func (r Route) checkable() bool {
+	return r.Doc != "" && r.Title != ""
+}
+
+// staleReason is the finding of a checkable route whose title the living
+// docs no longer carry.
+func (r Route) staleReason() string {
+	return fmt.Sprintf(
+		"routed title not found in %s: %q (stale arrow — re-point it at the row's current title, "+
+			"or strike the item done with evidence)",
+		r.Doc,
+		gatecli.Truncate(r.Title, reasonMax),
+	)
+}
+
+// uncheckedReason is the finding of a route this gate cannot check when
+// the item's own words did not harvest either; tokenReason is their
+// verdict. Each remedy closes the item the honest way: a checkable arrow,
+// a real harvest, or the skip marker.
+func (r Route) uncheckedReason(tokenReason string) string {
+	if r.Doc == "" {
+		return fmt.Sprintf(
+			"route names no living doc; %s; harvest the item into one, or exempt it with %s -->",
+			tokenReason,
+			SkipMarker,
+		)
+	}
+
+	return fmt.Sprintf(
+		`route names no quoted row title; %s; make it checkable: → routed to %s <section> section, the "<row title>" row`,
+		tokenReason,
+		r.Doc,
+	)
+}
+
+// RoutedArrow reports where the first routed arrow of an item starts —
+// the byte offset of its `**→` (the writer's r-marker) or `→ routed` (a
+// hand-routed row) — and whether the item carries one at all. It is THE
+// definition of "routed" for every gate that reads an arrow: the rows
+// gate counts the same arrow as ROUTED, so the two gates cannot drift
+// apart on what a route is.
+func RoutedArrow(text string) (int, bool) {
+	view := blankCodeSpans(text)
+
+	if at := boldArrowRe.FindStringIndex(view); at != nil {
+		return at[0], true
+	}
+
+	if at := strings.Index(view, plainArrow); at >= 0 {
+		return at, true
+	}
+
+	return 0, false
+}
+
+// blankCodeSpans returns text with every inline code span blanked out,
+// byte for byte: the result has the layout of the original, so an offset
+// found in it is an offset into the original.
+func blankCodeSpans(text string) string {
+	masked := []byte(text)
+
+	for _, span := range codeSpanRe.FindAllStringIndex(text, -1) {
+		for i := span[0]; i < span[1]; i++ {
+			masked[i] = ' '
+		}
+	}
+
+	return string(masked)
+}
+
+// splitRoute splits an open item at its routed arrow: head is the item's
+// own words before it, the Route the arrow's claim. An item without an
+// arrow is its own head.
+func splitRoute(item string, livingDocs []string) (string, Route, bool) {
+	at, ok := RoutedArrow(item)
+	if !ok {
+		return item, Route{}, false
+	}
+
+	return strings.TrimSpace(item[:at]), parseRoute(item[at:], livingDocs), true
+}
+
+// parseRoute reads one arrow's claim. The arrow runs to the end of the
+// item: a route is appended after the item text, and a bold span may
+// close before the destination does (`**→ routed** to TODO`).
+func parseRoute(arrow string, livingDocs []string) Route {
+	tail := strings.TrimSpace(strings.TrimPrefix(strings.ReplaceAll(arrow, "**", ""), "→"))
+
+	return Route{
+		Tail:  tail,
+		Doc:   namedLivingDoc(tail, livingDocs),
+		Title: lastQuoted(tail),
+	}
+}
+
+// lastQuoted is the row title an arrow quotes: its LAST quoted span. The
+// house style quotes one title; the older two-quote form names the
+// section first (`"Section" "Row title" row`), and the row title is the
+// one a route must resolve.
+func lastQuoted(text string) string {
+	var title string
+
+	for _, quoted := range quotedRe.FindAllStringSubmatch(text, -1) {
+		if inner := strings.TrimSpace(quoted[1]); inner != "" {
+			title = inner
+		}
+	}
+
+	return title
+}
+
+// namedLivingDoc is the configured living doc an arrow names by file
+// name or by stem (TODO_LIST.md, TODO_LIST, todos): "" when it names
+// none — a route into a sibling repo or a planning doc leaves the living
+// docs.
+func namedLivingDoc(text string, livingDocs []string) string {
+	lower := strings.ToLower(text)
+
+	for _, name := range livingDocs {
+		base := strings.ToLower(filepath.Base(name))
+		stem := strings.TrimSuffix(base, strings.ToLower(filepath.Ext(name)))
+
+		if containsWord(lower, base) || containsWord(lower, stem) {
+			return name
+		}
+	}
+
+	return ""
+}
+
+// containsWord reports whether needle sits in text as a whole word, so a
+// living doc named "todos" does not match "todoss".
+func containsWord(text, needle string) bool {
+	if needle == "" {
+		return false
+	}
+
+	isWordByte := func(b byte) bool {
+		return (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') || b == '_'
+	}
+
+	for at := 0; ; {
+		at = strings.Index(text[at:], needle)
+		if at < 0 {
+			return false
+		}
+
+		end := at + len(needle)
+
+		if (at == 0 || !isWordByte(text[at-1])) && (end == len(text) || !isWordByte(text[end])) {
+			return true
+		}
+
+		at = end
+	}
+}
+
+// foldTitle is the loose key a quoted title still matches a living line
+// under: case, typographic quotes and whitespace runs are an editor's
+// fingerprint, not a different row.
+func foldTitle(text string) string {
+	text = strings.ToLower(text)
+
+	text = strings.Map(func(r rune) rune {
+		switch r {
+		case '“', '”':
+			return '"'
+		case '‘', '’':
+			return '\''
+		}
+
+		return r
+	}, text)
+
+	return strings.TrimSpace(spaceRunRe.ReplaceAllString(text, " "))
+}
+
+// RouteLine resolves a quoted route title against the living docs: the
+// first living line carrying it, as a raw substring first and then under
+// foldTitle. The search covers every living doc, not only the one the
+// arrow names — a row purged into CHANGELOG or parked in ROADMAP still
+// reflects its item, the reason CHANGELOG counts for the token bar too
+// (the 2026-09-23 just-done flip). ok=false means the title is nowhere
+// in the living docs.
+func (c *Corpus) RouteLine(title string) (string, bool) {
+	needle := strings.ToLower(strings.TrimSpace(title))
+	if needle == "" {
+		return "", false
+	}
+
+	for _, line := range c.lines {
+		if strings.Contains(line, needle) {
+			return line, true
+		}
+	}
+
+	folded := foldTitle(title)
+	if folded == needle {
+		return "", false
+	}
+
+	for _, line := range c.lines {
+		if strings.Contains(foldTitle(line), folded) {
+			return line, true
+		}
+	}
+
+	return "", false
+}
+
+// nearestRouteLines names up to routeHintLines living lines that carry
+// most of a stale title's tokens — where a renamed row most likely lives
+// (nine arrows went stale on one row rename, 2026-11-20). A title no line
+// shares is a row that was never harvested, not a rename: nil.
+func (c *Corpus) nearestRouteLines(title string) []string {
+	toks := slices.Compact(slices.Sorted(slices.Values(Tokens(title))))
+	if len(toks) == 0 {
+		return nil
+	}
+
+	type shared struct {
+		score int
+		line  string
+	}
+
+	need := max(1, (len(toks)+1)/2)
+
+	var hits []shared
+
+	for i, line := range c.lines {
+		score := 0
+
+		for _, tok := range toks {
+			if lineMatchesKey(tok, Squash(tok), line, c.squashed[i]) {
+				score++
+			}
+		}
+
+		if score >= need {
+			hits = append(hits, shared{score: score, line: line})
+		}
+	}
+
+	slices.SortStableFunc(hits, func(a, b shared) int { return b.score - a.score })
+
+	if len(hits) > routeHintLines {
+		hits = hits[:routeHintLines]
+	}
+
+	out := make([]string, 0, len(hits))
+	for _, hit := range hits {
+		out = append(out, hit.line)
+	}
+
+	return out
+}
+
+// arrowPointsAt answers whether an arrow's own words point at ONE living
+// line under the harvest bar (same-line quorum, one distinctive match):
+// for an arrow that quotes no title it is the row the operator most
+// likely meant, so the finding can name the title to quote. The living
+// docs' own names are not evidence — they name a file, not a row.
+func (c *Corpus) arrowPointsAt(route Route, genericDF int) (string, bool) {
+	toks := Tokens(route.Tail)
+	kept := make([]string, 0, len(toks))
+
+	for _, tok := range toks {
+		if !slices.Contains(c.docNameTokens(), tok) {
+			kept = append(kept, tok)
+		}
+	}
+
+	need := matchQuorum
+	if len(kept) < matchQuorum {
+		need = 1
+	}
+
+	_, line, ok := c.SameLineQuorum(kept, need, genericDF)
+
+	return line, ok
+}
+
+// docNameTokens lists the tokens a living doc's file name and stem
+// produce, lowercased.
+func (c *Corpus) docNameTokens() []string {
+	out := make([]string, 0, 2*len(c.docs))
+
+	for _, name := range c.docs {
+		base := strings.ToLower(filepath.Base(name))
+		out = append(out, base, strings.TrimSuffix(base, strings.ToLower(filepath.Ext(name))))
+	}
+
+	return out
+}
+
+// routeLines renders a route for a finding's attributions (indent "  ")
+// or an explain table (indent "    "): the arrow itself, then what the
+// check made of it.
+func routeLines(route Route, living Corpus, genericDF int, indent string) []string {
+	out := []string{indent + "route: → " + route.Tail}
+
+	for _, detail := range routeDetail(route, living, genericDF) {
+		out = append(out, indent+"  "+detail)
+	}
+
+	return out
+}
+
+// routeDetail is what the route check found, one clause per line.
+func routeDetail(route Route, living Corpus, genericDF int) []string {
+	if !route.checkable() {
+		lead := "names no quoted row title — the item's own words are judged, the arrow's never count"
+		if route.Doc == "" {
+			lead = fmt.Sprintf("names no living doc (%s) — the item's own words are judged, the arrow's never count",
+				strings.Join(living.docs, ", "))
+		}
+
+		detail := []string{lead}
+
+		if line, ok := living.arrowPointsAt(route, genericDF); ok {
+			detail = append(detail, "arrow words point at a living line — quote its row title: "+
+				gatecli.Truncate(line, reasonMax))
+		}
+
+		return detail
+	}
+
+	line, found := living.RouteLine(route.Title)
+	if found {
+		return []string{fmt.Sprintf("title %q found in the living docs: %s",
+			route.Title, gatecli.Truncate(line, reasonMax))}
+	}
+
+	detail := []string{fmt.Sprintf("title %q found nowhere in the living docs (the arrow names %s)",
+		gatecli.Truncate(route.Title, reasonMax), route.Doc)}
+
+	nearest := living.nearestRouteLines(route.Title)
+	if len(nearest) == 0 {
+		return append(detail, "no living line shares most of the title's words — the row was never harvested or was reworded")
+	}
+
+	for _, line := range nearest {
+		detail = append(detail, "nearest living line: "+gatecli.Truncate(line, reasonMax))
+	}
+
+	return detail
+}
