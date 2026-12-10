@@ -230,6 +230,20 @@ func foldTitle(text string) string {
 	return strings.TrimSpace(spaceRunRe.ReplaceAllString(text, " "))
 }
 
+// lineCarriesTitle reports whether one lowercased living line carries the
+// quoted title: raw substring first, then under foldTitle.
+func lineCarriesTitle(line, title string) bool {
+	needle := strings.ToLower(strings.TrimSpace(title))
+	if needle == "" {
+		return false
+	}
+
+	folded := foldTitle(title)
+
+	return strings.Contains(line, needle) ||
+		(folded != needle && strings.Contains(foldTitle(line), folded))
+}
+
 // RouteLine resolves a quoted route title against the living docs: the
 // first living line carrying it, as a raw substring first and then under
 // foldTitle. The search covers every living doc, not only the one the

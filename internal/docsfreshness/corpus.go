@@ -86,10 +86,10 @@ type Corpus struct {
 	// config order; nil for a hand-built corpus. A routed arrow resolves
 	// against these names (issue #14): an arrow that names none of them
 	// leaves the living docs and cannot be checked here.
-	docs     []string
-	present  map[string]bool  // token -> Contains verdict (memoized)
-	df       map[string]int   // token -> raw-line document frequency (memoized)
-	hits     map[string][]int // token -> living-line indexes matching it (memoized, SameLineQuorum's index)
+	docs    []string
+	present map[string]bool  // token -> Contains verdict (memoized)
+	df      map[string]int   // token -> raw-line document frequency (memoized)
+	hits    map[string][]int // token -> living-line indexes matching it (memoized, SameLineQuorum's index)
 }
 
 // NewCorpus prepares raw (already lowercased) lines for token matching.

@@ -2,7 +2,6 @@ package docsfreshness
 
 import (
 	"sort"
-	"strings"
 
 	"github.com/Artmann-Technologies/docs-gates/internal/gatecli"
 )
@@ -80,9 +79,11 @@ func TokenMargins(root string, settings Settings) int {
 // claimedItemTokens collects the tokens of the newest report's OPEN §f
 // items — the vocabulary whose anchors can still flip a run. Struck and
 // fresh:skip items are exempt from harvesting forever, so their
-// vocabulary is unclaimed by definition and keeps its budget warning. An
-// empty corpus yields an empty set, so the margins report is unchanged
-// for report-less repos.
+// vocabulary is unclaimed by definition and keeps its budget warning.
+// A routed item claims only what the token bar judges (judgedText): a
+// checkable route hangs on its quoted title, an uncheckable one on the
+// item's own words — never the arrow's. An empty corpus yields an empty
+// set, so the margins report is unchanged for report-less repos.
 func claimedItemTokens(root string, settings Settings) map[string]bool {
 	claimed := map[string]bool{}
 
@@ -92,11 +93,11 @@ func claimedItemTokens(root string, settings Settings) map[string]bool {
 	}
 
 	for _, item := range ExtractItems(ExtractSectionF(report)) {
-		if strings.Contains(item, "~~") || strings.Contains(item, SkipMarker) {
+		if isExemptItem(item) {
 			continue
 		}
 
-		for _, tok := range Tokens(item) {
+		for _, tok := range Tokens(judgedText(item, settings.livingDocs())) {
 			claimed[tok] = true
 		}
 	}

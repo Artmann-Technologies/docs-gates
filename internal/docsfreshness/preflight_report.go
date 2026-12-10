@@ -63,12 +63,12 @@ func printNewly(
 		gatecli.Outf("WOULD-DRIFT [%s]: %s\n", f[0], gatecli.Truncate(f[1], itemMax))
 		gatecli.Outf("                  %s\n", f[2])
 
-		for _, c := range culpritAttributions(f[1], candLower, candSquashed, mod.Count, genericDF) {
+		for _, c := range culpritAttributions(judgedText(f[1], mod.docs), candLower, candSquashed, mod.Count, genericDF) {
 			gatecli.Outf("  culprit: %s\n", c)
 		}
 
 		if explain {
-			for _, line := range TokenTable(f[1], mod, genericDF) {
+			for _, line := range itemTable(f[1], mod, genericDF) {
 				gatecli.Outln(line)
 			}
 		}
@@ -126,7 +126,7 @@ func printBindings(
 	for _, hit := range hits {
 		gatecli.Outf("  binds: [%s] %s\n", hit.report, gatecli.Truncate(hit.item, itemMax))
 
-		via := bindViaCandidate(hit.item, candLower, candSquashed)
+		via := bindViaCandidate(hit.item, mod.docs, candLower, candSquashed)
 		if via == "" {
 			gatecli.Outln("         (no single candidate line carries a matched token)")
 		} else {
@@ -135,10 +135,26 @@ func printBindings(
 	}
 }
 
-// bindViaCandidate returns the first candidate line carrying one of the
-// item's tokens, using the same raw-substring-then-squash match the
-// harvest verdict itself applies, restricted to the candidate lines.
-func bindViaCandidate(item string, candLower, candSquashed []string) string {
+// bindViaCandidate returns the first candidate line the item's verdict
+// hangs on: the line carrying a checkable route's quoted title, otherwise
+// the first candidate line carrying one of the item's judged tokens, using
+// the same raw-substring-then-squash match the harvest verdict itself
+// applies, restricted to the candidate lines.
+func bindViaCandidate(item string, livingDocs []string, candLower, candSquashed []string) string {
+	if head, route, routed := splitRoute(item, livingDocs); routed {
+		if route.checkable() {
+			for _, line := range candLower {
+				if lineCarriesTitle(line, route.Title) {
+					return line
+				}
+			}
+
+			return ""
+		}
+
+		item = head
+	}
+
 	for _, t := range Tokens(item) {
 		for _, line := range candLower {
 			if strings.Contains(line, t) {
