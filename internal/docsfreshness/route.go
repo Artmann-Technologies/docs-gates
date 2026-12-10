@@ -34,6 +34,10 @@ var (
 // likely home of a renamed row.
 const routeHintLines = 2
 
+// routeMajority is the share of a stale title's tokens a living line must
+// carry to be named as the row's likely new home: at least half.
+const routeMajority = 2
+
 // Route is the claim a routed arrow makes about an item: it now lives at
 // a row of a living doc. Only a route that names one of the configured
 // living docs AND quotes its row title can be checked here.
@@ -274,7 +278,7 @@ func (c *Corpus) nearestRouteLines(title string) []string {
 		line  string
 	}
 
-	need := max(1, (len(toks)+1)/2)
+	need := max(1, (len(toks)+1)/routeMajority)
 
 	var hits []shared
 
