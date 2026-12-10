@@ -59,7 +59,7 @@ func PreFlight(
 	}
 
 	modLines := append(slices.Clone(remaining), lowerAll(candidate)...)
-	mod := NewCorpus(modLines)
+	mod := base.withLines(modLines)
 	candLower := modLines[len(remaining):]
 	candSquashed := squashLines(candLower)
 
