@@ -147,6 +147,18 @@ func parityGates() []parityGate {
 		},
 		{name: "battery", args: []string{"run"}, wantCode: gatecli.ExitClean},
 		{name: "battery-json", args: []string{"run", "--json"}, wantCode: gatecli.ExitClean},
+		{
+			// The battery over a corpus whose annotate row prints findings:
+			// the matrix is green only because annotate_max tolerates the two
+			// A/evidence findings, so this arm pins what a human reads on the
+			// fleet's normal surface — each finding followed by the struck
+			// line that violated the rule (the battery passes --verbose;
+			// issue #13: a bare `annotate` invocation named the line number
+			// and the rule, never the words).
+			name:   "battery-findings",
+			args:   []string{"run"},
+			corpus: "corpus-ratchet",
+		},
 	}
 }
 
