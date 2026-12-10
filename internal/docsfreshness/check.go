@@ -44,7 +44,7 @@ func CheckReport(report string, living Corpus, settings Settings) [][2]string {
 	var findings [][2]string
 
 	for _, item := range ExtractItems(section) {
-		if strings.Contains(item, "~~") || strings.Contains(item, SkipMarker) {
+		if isExemptItem(item) {
 			continue
 		}
 
@@ -57,12 +57,64 @@ func CheckReport(report string, living Corpus, settings Settings) [][2]string {
 }
 
 // itemVerdict returns the drift reason for one open item, "" when the living
-// docs reflect it: enough tokens matched on ONE shared living line, at least
-// one of them distinctive. The same-line rule is the 2026-11-24 fail-closed
-// fix: an item whose tokens match two DIFFERENT living lines passed for
-// three months as coincidence (the 11-24 audit's 50-item FRESH report).
+// docs reflect it. An item carrying a routed arrow is judged by its route
+// (routeVerdict); every other item by the token bar (tokenVerdict).
 func itemVerdict(item string, living Corpus, genericDF int) string {
-	toks := Tokens(item)
+	if head, route, routed := splitRoute(item, living.docs); routed {
+		return routeVerdict(head, route, living, genericDF)
+	}
+
+	return tokenVerdict(item, living, genericDF)
+}
+
+// routeVerdict is issue #14's third exemption, and it is a CHECK: a
+// route that names a living doc and quotes a row title passes only while
+// that title is in the living docs — otherwise the row was renamed or
+// never harvested, and an arrow pointing nowhere must not read as
+// harvested. An arrow that quotes no title (or leaves the living docs)
+// claims something this gate cannot verify, so the item's own words must
+// harvest; the arrow's words never count toward the quorum — they used
+// to carry whole §f sections to FRESH on their own vocabulary.
+func routeVerdict(head string, route Route, living Corpus, genericDF int) string {
+	if route.checkable() {
+		if _, found := living.RouteLine(route.Title); found {
+			return ""
+		}
+
+		return route.staleReason()
+	}
+
+	if reason := tokenVerdict(head, living, genericDF); reason != "" {
+		return route.uncheckedReason(reason)
+	}
+
+	return ""
+}
+
+// judgedText is the text the token bar judges for an open item: the item
+// itself, minus the words of a route arrow (a claim, not item text), and
+// nothing at all when a checkable route's quoted title decides alone.
+func judgedText(item string, livingDocs []string) string {
+	head, route, routed := splitRoute(item, livingDocs)
+	if !routed {
+		return item
+	}
+
+	if route.checkable() {
+		return ""
+	}
+
+	return head
+}
+
+// tokenVerdict is the drift reason for one text under the token bar, ""
+// when the living docs reflect it: enough tokens matched on ONE shared
+// living line, at least one of them distinctive. The same-line rule is
+// the 2026-11-24 fail-closed fix: an item whose tokens match two
+// DIFFERENT living lines passed for three months as coincidence (the
+// 11-24 audit's 50-item FRESH report).
+func tokenVerdict(text string, living Corpus, genericDF int) string {
+	toks := Tokens(text)
 	if len(toks) == 0 {
 		return ""
 	}

@@ -186,11 +186,13 @@ func containsWord(text, needle string) bool {
 		return (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') || b == '_'
 	}
 
-	for at := 0; ; {
-		at = strings.Index(text[at:], needle)
-		if at < 0 {
+	for at := 0; at < len(text); {
+		rel := strings.Index(text[at:], needle)
+		if rel < 0 {
 			return false
 		}
+
+		at += rel
 
 		end := at + len(needle)
 
@@ -200,6 +202,8 @@ func containsWord(text, needle string) bool {
 
 		at = end
 	}
+
+	return false
 }
 
 // foldTitle is the loose key a quoted title still matches a living line
