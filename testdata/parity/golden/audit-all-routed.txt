@@ -18,7 +18,6 @@ UNHARVESTED [{{DATE}}_10-00_routed.md]: 5. the lighthouse hull rivets need a pas
              route names no living doc; missing tokens: hull rivets need pass; harvest the item into one, or exempt it with <!-- fresh:skip -->
   route: → routed to ROADMAP Ideas section, the "lighthouse lens calibration watchrow ships this cycle" row
     names no living doc (NOTES.md) — the item's own words are judged, the arrow's never count
-    arrow words point at a living line — quote its row title: the lighthouse lens calibration watchrow ships this cycle
   matched: lighthouse (DF 1)
     line: the lighthouse lens calibration watchrow ships this cycle
 UNHARVESTED [{{DATE}}_10-00_routed.md]: 7. the beacon prism alignment matrix waits → routed to NOTES.md Nightly section, the "beacon prism alignment matrix so
