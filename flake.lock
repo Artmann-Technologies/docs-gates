@@ -38,11 +38,11 @@
         "samber-do-auditlog": "samber-do-auditlog"
       },
       "locked": {
-        "lastModified": 1796623051,
-        "narHash": "sha256-k5ykK3WSLxa/DmCxnW4FGEGo2ucu6ACC4psXuW87p9g=",
+        "lastModified": 1796901463,
+        "narHash": "sha256-0DxQpyLOBg4A0ubsE2Rgd5mLc9ev+NMJuOyFFQYkKiI=",
         "ref": "refs/heads/master",
-        "rev": "fd81031802b1f98f34b79f9f807fa76990042713",
-        "revCount": 2031,
+        "rev": "3daae9f340fb294e67d2659c83d4fe4d7cd35457",
+        "revCount": 2032,
         "type": "git",
         "url": "ssh://git@github.com/LarsArtmann/erraudit"
       },
