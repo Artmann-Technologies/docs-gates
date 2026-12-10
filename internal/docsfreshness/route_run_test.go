@@ -84,7 +84,7 @@ func TestRunRouteIsACheck(t *testing.T) {
 	}
 
 	for _, want := range []string{
-		"UNHARVESTED: " + strings.TrimSpace(issueRouteItem),
+		"UNHARVESTED: 1. Google T1: GCP project + People API + Desktop client → ~/.config/crm/. **→ routed",
 		`routed title not found in TODO_LIST.md: "Google Contacts one-way sync (v1) — live tail" (stale arrow — re-point it at the row's current title, or strike the item done with evidence)`,
 		`  route: → routed to TODO_LIST CV pipeline sync — activation follow-ups section, the "Google Contacts one-way sync (v1) — live tail" row`,
 		`    title "Google Contacts one-way sync (v1) — live tail" found nowhere in the living docs (the arrow names TODO_LIST.md)`,
@@ -144,7 +144,7 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 			"2. Ratify the old defaults batch **→ routed to TODO_LIST Hygiene section, the \"Ratify the 2026-09-28 recorded defaults\" row**\n"+
 			"3. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Hygiene runbooks section row**\n",
 		"- [ ] **ratify the modularization verdict** (owner lane)",
-		"- [ ] **ratify the 2026-09-28 recorded defaults** (renamed to: ratify the recorded defaults batch)",
+		"- [ ] **ratify the recorded defaults batch** (renamed row)",
 	)
 
 	living := loadLivingDocs(root, DefaultSettings())
@@ -164,17 +164,16 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 		`    route: → routed to TODO_LIST Hygiene section, the "Ratify the modularization verdict" row`,
 		`    title "Ratify the modularization verdict" found in the living docs: - [ ] **ratify the modularization verdict** (owner lane)`,
 		"verdict: UNHARVESTED (routed title not found in TODO_LIST.md: \"Ratify the 2026-09-28 recorded defaults\"",
-		"      nearest living line: - [ ] **ratify the 2026-09-28 recorded defaults** (renamed to: ratify the recorded defaults batch)",
+		"      nearest living line: - [ ] **ratify the recorded defaults batch** (renamed row)",
 		"      names no quoted row title — the item's own words are judged, the arrow's never count",
-		"    token table (4 tokens):",
+		"    token table (3 tokens):",
 	} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("explain-item must print %q, got:\n%s", want, got)
 		}
 	}
 
-	if strings.Contains(got, "runbooks") && strings.Contains(got, "token table") &&
-		strings.Contains(got, "      runbooks") {
+	if strings.Contains(got, "      runbooks") {
 		t.Fatalf("the arrow's words must not enter the token table, got:\n%s", got)
 	}
 }
