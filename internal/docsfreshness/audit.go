@@ -147,8 +147,9 @@ func checkNewest(
 
 	if len(findings) > 0 {
 		gatecli.Errf("docs-freshness: DRIFT — %d item(s) not reflected in "+
-			"TODO_LIST.md/ROADMAP.md. Harvest them (docs-health) or mark "+
-			"resolved; exempt sibling-scoped items with %s -->.\n", len(findings), SkipMarker)
+			"TODO_LIST.md/ROADMAP.md. Harvest them (docs-health), mark them resolved, "+
+			"or make a routed arrow checkable (a living doc plus a quoted row title); "+
+			"exempt sibling-scoped items with %s -->.\n", len(findings), SkipMarker)
 
 		return gatecli.ExitFindings
 	}
