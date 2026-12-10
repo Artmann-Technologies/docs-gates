@@ -9,8 +9,8 @@ import (
 	"github.com/Artmann-Technologies/docs-gates/internal/gatecli"
 )
 
-// routeRoot stages a repo whose newest report carries items and whose
-// TODO_LIST carries rows; ROADMAP and CHANGELOG exist and are empty, the
+// routeRoot stages a repo whose newest report carries items, whose todo
+// file carries rows, and whose ROADMAP and CHANGELOG exist empty — the
 // shape loadLivingDocs reads.
 func routeRoot(t *testing.T, items string, rows ...string) string {
 	t.Helper()
@@ -139,7 +139,8 @@ func TestRunUncheckableRouteFindingTeachesTheShape(t *testing.T) {
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
 func TestExplainItemShowsTheRouteCheck(t *testing.T) {
-	root := routeRoot(t,
+	root := routeRoot(
+		t,
 		"1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the \"Ratify the modularization verdict\" row**\n"+
 			"2. Ratify the old defaults batch **→ routed to TODO_LIST Hygiene section, the \"Ratify the 2026-09-28 recorded defaults\" row**\n"+
 			"3. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Hygiene runbooks section row**\n",
@@ -186,17 +187,24 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
 func TestTokenMarginsLeavesArrowWordsUnclaimed(t *testing.T) {
-	rows := []string{"- soak the lens watchrow nightly"}
+	const (
+		nearBarLines = 6 // the [bar-2, bar) window at the default bar of 8
+		totalRows    = 1 + 2*nearBarLines
+	)
 
-	for i := range 6 {
+	rows := make([]string, 0, totalRows)
+	rows = append(rows, "- soak the lens watchrow nightly")
+
+	for i := range nearBarLines {
 		rows = append(rows, "- watchrow note number "+string(rune('a'+i)))
 	}
 
-	for i := range 6 {
+	for i := range nearBarLines {
 		rows = append(rows, "- widget zephyr filler number "+string(rune('a'+i)))
 	}
 
-	root := routeRoot(t,
+	root := routeRoot(
+		t,
 		"1. the beacon prism alignment needs a pass **→ routed to TODO_LIST Nightly section, the \"Soak the lens watchrow\" row**\n"+
 			"2. the cobalt-latch drift widget recheck **→ routed: TODO_LIST zephyr follow-ups row**\n",
 		rows...,
@@ -212,7 +220,11 @@ func TestTokenMarginsLeavesArrowWordsUnclaimed(t *testing.T) {
 
 	for _, want := range []string{"watchrow", "zephyr"} {
 		if !strings.Contains(out.Stdout, want) {
-			t.Fatalf("an arrow's words are unclaimed and must make the budget report (%s), stdout:\n%s", want, out.Stdout)
+			t.Fatalf(
+				"an arrow's words are unclaimed and must make the budget report (%s), stdout:\n%s",
+				want,
+				out.Stdout,
+			)
 		}
 	}
 
@@ -228,7 +240,8 @@ func TestTokenMarginsLeavesArrowWordsUnclaimed(t *testing.T) {
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
 func TestPreFlightBindsARouteByItsQuotedTitle(t *testing.T) {
-	root := routeRoot(t,
+	root := routeRoot(
+		t,
 		"1. Ratify the recorded defaults **→ routed to TODO_LIST Hygiene section, the \"Ratify the 2026-09-28 recorded defaults\" row**\n",
 		"- [ ] an unrelated backlog row",
 	)
@@ -283,7 +296,11 @@ func TestPreFlightRenamingARowStalesItsArrows(t *testing.T) {
 	})
 
 	if rewrite.Code != gatecli.ExitFindings {
-		t.Fatalf("replacing the row a route names must be UNSAFE, got rc %d (output:\n%s)", rewrite.Code, rewrite.Stdout)
+		t.Fatalf(
+			"replacing the row a route names must be UNSAFE, got rc %d (output:\n%s)",
+			rewrite.Code,
+			rewrite.Stdout,
+		)
 	}
 
 	for _, want := range []string{

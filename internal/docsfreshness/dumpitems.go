@@ -55,18 +55,18 @@ func DumpItems(report string, settings Settings) int {
 	for i, item := range open {
 		gatecli.Outf("  item %d: %s\n", i+1, gatecli.Truncate(item, itemMax))
 
-		tokens := fmt.Sprint(Tokens(judgedText(item, settings.livingDocs())))
+		judgedWords := fmt.Sprint(Tokens(judgedText(item, settings.livingDocs())))
 
 		if _, route, routed := splitRoute(item, settings.livingDocs()); routed {
 			gatecli.Outf("    route: → %s\n", route.Tail)
 			gatecli.Outf("      %s\n", routeShape(route))
 
 			if route.checkable() {
-				tokens += " (the quoted route title decides)"
+				judgedWords += " (the quoted route title decides)"
 			}
 		}
 
-		gatecli.Outf("    tokens: %s\n", tokens)
+		gatecli.Outf("    tokens: %s\n", judgedWords)
 	}
 
 	for i, item := range struck {
