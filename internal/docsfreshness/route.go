@@ -16,10 +16,6 @@ var (
 	// pipeline arrow inside bold prose (`**push → deploy**`) never opens
 	// with the glyph and stays prose.
 	boldArrowRe = regexp.MustCompile(`\*\*→[^*]+\*\*`)
-	// plainArrow is the hand-routed form. The word after the glyph is
-	// what separates a route from the prose arrows reports use for
-	// pipelines ("regen → prove → commit", "companies → contacts").
-	plainArrow = "→ routed"
 	// codeSpanRe matches inline code spans, doubled backticks first: an
 	// arrow quoted inside backticks is prose ABOUT the grammar.
 	codeSpanRe = regexp.MustCompile("``[^`]+``|`[^`]*`")
@@ -32,9 +28,18 @@ var (
 	spaceRunRe = regexp.MustCompile(`[\s\p{Zs}]+`)
 )
 
-// routeHintLines bounds the living lines a stale route names as the
-// likely home of a renamed row.
-const routeHintLines = 2
+const (
+	// plainArrow is the hand-routed form. The word after the glyph is
+	// what separates a route from the prose arrows reports use for
+	// pipelines ("regen → prove → commit", "companies → contacts").
+	plainArrow = "→ routed"
+	// routeHintLines bounds the living lines a stale route names as the
+	// likely home of a renamed row.
+	routeHintLines = 2
+	// docNameForms is how many tokens a living doc's name yields: the
+	// file name and its stem.
+	docNameForms = 2
+)
 
 // routeMajority is the share of a stale title's tokens a living line must
 // carry to be named as the row's likely new home: at least half.
@@ -351,7 +356,7 @@ func (c *Corpus) arrowPointsAt(route Route, genericDF int) (string, bool) {
 // docNameTokens lists the tokens a living doc's file name and stem
 // produce, lowercased.
 func (c *Corpus) docNameTokens() []string {
-	out := make([]string, 0, 2*len(c.docs))
+	out := make([]string, 0, docNameForms*len(c.docs))
 
 	for _, name := range c.docs {
 		base := strings.ToLower(filepath.Base(name))
@@ -365,10 +370,13 @@ func (c *Corpus) docNameTokens() []string {
 // or an explain table (indent "    "): the arrow itself, then what the
 // check made of it.
 func routeLines(route Route, living Corpus, genericDF int, indent string) []string {
-	out := []string{indent + "route: → " + route.Tail}
+	detail := routeDetail(route, living, genericDF)
 
-	for _, detail := range routeDetail(route, living, genericDF) {
-		out = append(out, indent+"  "+detail)
+	out := make([]string, 0, 1+len(detail))
+	out = append(out, indent+"route: → "+route.Tail)
+
+	for _, line := range detail {
+		out = append(out, indent+"  "+line)
 	}
 
 	return out
@@ -409,7 +417,10 @@ func routeDetail(route Route, living Corpus, genericDF int) []string {
 
 	nearest := living.nearestRouteLines(route.Title)
 	if len(nearest) == 0 {
-		return append(detail, "no living line shares most of the title's words — the row was never harvested or was reworded")
+		return append(
+			detail,
+			"no living line shares most of the title's words — the row was never harvested or was reworded",
+		)
 	}
 
 	for _, line := range nearest {

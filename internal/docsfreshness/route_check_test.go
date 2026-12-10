@@ -14,8 +14,6 @@ func routeReport(t *testing.T, items string) string {
 }
 
 // routeDocs are the living docs every verdict-test corpus names.
-//
-//nolint:gochecknoglobals // the fixed fixture vocabulary, same class as the contract tables
 var routeDocs = []string{"TODO_LIST.md", "ROADMAP.md", "CHANGELOG.md"}
 
 // routeLiving is the living docs of the verdict tests: the house row a
@@ -46,7 +44,10 @@ func renamedLiving() Corpus {
 func TestVerifiedRouteNeedsNoTokenHarvest(t *testing.T) {
 	t.Parallel()
 
-	report := routeReport(t, `1. Google T1: GCP project + People API + Desktop client → ~/.config/crm/. **→ routed to TODO_LIST CV pipeline sync — activation follow-ups section, the "Ratify the modularization verdict" row**`)
+	report := routeReport(
+		t,
+		`1. Google T1: GCP project + People API + Desktop client → ~/.config/crm/. **→ routed to TODO_LIST CV pipeline sync — activation follow-ups section, the "Ratify the modularization verdict" row**`,
+	)
 
 	findings := CheckReport(report, routeLiving(), DefaultSettings())
 	if len(findings) != 0 {
@@ -62,7 +63,10 @@ func TestVerifiedRouteNeedsNoTokenHarvest(t *testing.T) {
 func TestStaleRouteIsAFindingEvenWhenTheItemHarvests(t *testing.T) {
 	t.Parallel()
 
-	report := routeReport(t, `1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Ratify the 2026-09-28 recorded defaults" row**`)
+	report := routeReport(
+		t,
+		`1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Ratify the 2026-09-28 recorded defaults" row**`,
+	)
 
 	findings := CheckReport(report, routeLiving(), DefaultSettings())
 	if len(findings) != 1 {
@@ -83,7 +87,10 @@ func TestStaleRouteIsAFindingEvenWhenTheItemHarvests(t *testing.T) {
 func TestArrowWordsNoLongerCarryTheQuorum(t *testing.T) {
 	t.Parallel()
 
-	report := routeReport(t, `1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`)
+	report := routeReport(
+		t,
+		`1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
+	)
 
 	findings := CheckReport(report, routeLiving(), DefaultSettings())
 	if len(findings) != 1 {
@@ -96,7 +103,10 @@ func TestArrowWordsNoLongerCarryTheQuorum(t *testing.T) {
 		t.Fatalf("the reason must lead with the route problem and the item's own token verdict, got %q", reason)
 	}
 
-	if !strings.HasSuffix(reason, `make it checkable: → routed to TODO_LIST.md <section> section, the "<row title>" row`) {
+	if !strings.HasSuffix(
+		reason,
+		`make it checkable: → routed to TODO_LIST.md <section> section, the "<row title>" row`,
+	) {
 		t.Fatalf("the reason must teach the checkable arrow shape, got %q", reason)
 	}
 }
@@ -124,12 +134,18 @@ func TestUncheckedRoutePassesWhenTheItemHarvests(t *testing.T) {
 func TestRouteOutsideTheLivingDocsIsJudgedOnTheItem(t *testing.T) {
 	t.Parallel()
 
-	harvests := routeReport(t, `1. Ratify the modularization verdict **→ routed: SystemNix "Ratify the modularization verdict" row**`)
+	harvests := routeReport(
+		t,
+		`1. Ratify the modularization verdict **→ routed: SystemNix "Ratify the modularization verdict" row**`,
+	)
 	if findings := CheckReport(harvests, routeLiving(), DefaultSettings()); len(findings) != 0 {
 		t.Fatalf("a route outside the living docs must fall through to the token bar, got %v", findings)
 	}
 
-	unharvested := routeReport(t, `1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Ratify the modularization verdict" row**`)
+	unharvested := routeReport(
+		t,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Ratify the modularization verdict" row**`,
+	)
 
 	findings := CheckReport(unharvested, routeLiving(), DefaultSettings())
 	if len(findings) != 1 {
@@ -188,7 +204,8 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 
 	stale := harvestAttributions(
 		`1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Ratify the modularization verdict" row**`,
-		renamedLiving(), DefaultSettings().df(),
+		renamedLiving(),
+		DefaultSettings().df(),
 	)
 
 	joined := strings.Join(stale, "\n")
@@ -209,7 +226,8 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 
 	lost := harvestAttributions(
 		`1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the "Zephyr-quartz widget home" row**`,
-		routeLiving(), DefaultSettings().df(),
+		routeLiving(),
+		DefaultSettings().df(),
 	)
 
 	if joined = strings.Join(lost, "\n"); !strings.Contains(joined,
@@ -219,7 +237,8 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 
 	unchecked := harvestAttributions(
 		`1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
-		routeLiving(), DefaultSettings().df(),
+		routeLiving(),
+		DefaultSettings().df(),
 	)
 
 	joined = strings.Join(unchecked, "\n")

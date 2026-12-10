@@ -310,7 +310,10 @@ func TestRunAnnotateFindingCarriesItsLine(t *testing.T) {
 	}
 
 	if !strings.Contains(out.Stdout, "A/evidence: docs/status/") || !strings.Contains(out.Stdout, annotateFindingTail) {
-		t.Fatalf("a ratcheted annotate row must print the struck line UNDER its finding on stdout; stdout: %s", out.Stdout)
+		t.Fatalf(
+			"a ratcheted annotate row must print the struck line UNDER its finding on stdout; stdout: %s",
+			out.Stdout,
+		)
 	}
 
 	out = gatecli.CaptureOutput(func() int {

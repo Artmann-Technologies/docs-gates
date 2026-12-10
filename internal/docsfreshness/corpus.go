@@ -115,7 +115,7 @@ func LivingDocsCorpus(root string, names []string) Corpus {
 // withLines prepares a sibling corpus over other lines — the pre-flight
 // replay's candidate-augmented or rewrite-trimmed corpus — so a routed
 // arrow resolves against the same living-doc names as in the base.
-func (c Corpus) withLines(lines []string) Corpus {
+func (c *Corpus) withLines(lines []string) Corpus {
 	sibling := NewCorpus(lines)
 	sibling.docs = c.docs
 

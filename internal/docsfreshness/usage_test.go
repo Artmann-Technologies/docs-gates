@@ -43,7 +43,7 @@ func TestUsageDocumentsEveryAcceptedFlag(t *testing.T) {
 func TestUsageDocumentsTheRoutedClosure(t *testing.T) {
 	t.Parallel()
 
-	for _, want := range []string{"ROUTED", `"row title>" row`, "the arrow's never"} {
+	for _, want := range []string{"ROUTED", `"<row title>" row`, "the arrow's never"} {
 		if !strings.Contains(Usage, want) {
 			t.Errorf("Usage does not document the routed closure (%s):\n%s", want, Usage)
 		}
