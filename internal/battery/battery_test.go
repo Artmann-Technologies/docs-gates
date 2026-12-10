@@ -2,6 +2,7 @@ package battery
 
 import (
 	"context"
+	"encoding/json/v2"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -242,6 +243,96 @@ func TestRunAuditAllAttributions(t *testing.T) {
 		if !strings.Contains(out.Stderr, want) {
 			t.Fatalf("audit-all attributions missing %q; stderr: %s", want, out.Stderr)
 		}
+	}
+}
+
+// annotateSnippet is the struck item of issue #13's repro: a strike whose
+// verdict carries no marker word, so annotate reports A/evidence for it.
+// Only the reader who sees this LINE can repair the finding.
+const annotateSnippet = "    1. ~~First item awaiting disposition.~~ → TODO_LIST row 99\n"
+
+// annotateFindingTail is the finding line's end joined to the snippet
+// that must directly follow it: asserting the two as ONE string proves
+// the battery prints the struck line UNDER its finding.
+const annotateFindingTail = "struck item with no verdict marker\n" + annotateSnippet
+
+// annotateFindingRoot stages writeRoot plus one report whose §f carries
+// annotateSnippet's struck item under cfg.
+func annotateFindingRoot(t *testing.T, cfg string) string {
+	t.Helper()
+
+	root := writeRoot(t)
+
+	if err := os.WriteFile(filepath.Join(root, config.FileName), []byte(cfg), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	dir := filepath.Join(root, "docs", "status")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	report := "# Report\n\n## f) Next\n" + annotateSnippet
+	if err := os.WriteFile(
+		filepath.Join(dir, time.Now().Format("2006-01-02")+"_00-00_fixture.md"),
+		[]byte(report), 0o644,
+	); err != nil {
+		t.Fatal(err)
+	}
+
+	return root
+}
+
+//nolint:paralleltest // process-global capture, serialized on purpose
+func TestRunAnnotateFindingCarriesItsLine(t *testing.T) {
+	strict := annotateFindingRoot(t, `{}`)
+
+	out := gatecli.CaptureOutput(func() int {
+		return Run([]string{strict})
+	})
+
+	if out.Code != gatecli.ExitFindings {
+		t.Fatalf("a strict annotate finding must fail the battery, got rc %d; stderr: %s", out.Code, out.Stderr)
+	}
+
+	if !strings.Contains(out.Stderr, "A/evidence: docs/status/") || !strings.Contains(out.Stderr, annotateFindingTail) {
+		t.Fatalf("a red annotate row must print the struck line UNDER its finding on stderr; stderr: %s", out.Stderr)
+	}
+
+	pinned := annotateFindingRoot(t, `{"annotate_max": 1}`)
+
+	out = gatecli.CaptureOutput(func() int {
+		return Run([]string{pinned})
+	})
+
+	if out.Code != gatecli.ExitClean {
+		t.Fatalf("annotate_max=1 must keep the battery green, got rc %d; stderr: %s", out.Code, out.Stderr)
+	}
+
+	if !strings.Contains(out.Stdout, "A/evidence: docs/status/") || !strings.Contains(out.Stdout, annotateFindingTail) {
+		t.Fatalf("a ratcheted annotate row must print the struck line UNDER its finding on stdout; stdout: %s", out.Stdout)
+	}
+
+	out = gatecli.CaptureOutput(func() int {
+		return Run([]string{pinned, flagJSON})
+	})
+
+	var report batteryReport
+
+	if err := json.Unmarshal([]byte(out.Stdout), &report); err != nil {
+		t.Fatalf("stdout must be one JSON document: %v; stdout: %s", err, out.Stdout)
+	}
+
+	var annotate gateReport
+
+	for _, row := range report.Gates {
+		if row.Name == config.GateAnnotate {
+			annotate = row
+		}
+	}
+
+	if annotate.Verdict != verdictPass || !strings.Contains(annotate.Stdout, annotateFindingTail) {
+		t.Fatalf("the JSON face must embed the struck line under its finding in the annotate row: %+v", annotate)
 	}
 }
 
