@@ -36,3 +36,16 @@ func TestUsageDocumentsEveryAcceptedFlag(t *testing.T) {
 		t.Errorf("valued flag --replace does not parse: replaces=%v rc=%d", replaces, rc)
 	}
 }
+
+// TestUsageDocumentsTheRoutedClosure: the routed arrow is the third way
+// an item leaves the harvest check, and a help that hides it invites the
+// skip-marker workaround the check exists to replace (issue #14).
+func TestUsageDocumentsTheRoutedClosure(t *testing.T) {
+	t.Parallel()
+
+	for _, want := range []string{"ROUTED", `"row title>" row`, "the arrow's never"} {
+		if !strings.Contains(Usage, want) {
+			t.Errorf("Usage does not document the routed closure (%s):\n%s", want, Usage)
+		}
+	}
+}
