@@ -1,0 +1,29 @@
+docs-freshness --dump-items: <corpus>/reports/{{DATE}}_10-00_routed.md — 7 open item(s) extracted
+  item 1: 1. the Google T1 credentials setup **→ routed to NOTES.md CV pipeline section, the "lighthouse lens calibration watchr
+    route: → routed to NOTES.md CV pipeline section, the "lighthouse lens calibration watchrow ships this cycle" row
+      checkable: passes while the quoted title is in the living docs
+    tokens: [] (the quoted route title decides)
+  item 2: 2. the offset recalibration watchrow retrospective **→ routed to NOTES.md the "zephyr-quartz widget home" row**
+    route: → routed to NOTES.md the "zephyr-quartz widget home" row
+      checkable: passes while the quoted title is in the living docs
+    tokens: [] (the quoted route title decides)
+  item 3: 3. the cobalt-latch drift recheck **→ routed to NOTES lighthouse lens calibration watchrow ships this cycle row**
+    route: → routed to NOTES lighthouse lens calibration watchrow ships this cycle row
+      not checkable: names no quoted row title — the item's own tokens are judged
+    tokens: [cobalt-latch drift recheck]
+  item 4: 4. the beacon prism alignment matrix ships **→ routed to NOTES.md elsewhere section, the "missing title here" row**
+    route: → routed to NOTES.md elsewhere section, the "missing title here" row
+      checkable: passes while the quoted title is in the living docs
+    tokens: [] (the quoted route title decides)
+  item 5: 5. the lighthouse hull rivets need a pass **→ routed to ROADMAP Ideas section, the "lighthouse lens calibration watchr
+    route: → routed to ROADMAP Ideas section, the "lighthouse lens calibration watchrow ships this cycle" row
+      not checkable: names no living doc — the item's own tokens are judged
+    tokens: [lighthouse hull rivets need pass]
+  item 6: 6. the beacon prism alignment matrix waits **→ routed to ROADMAP Ideas section, the "zephyr-quartz widget home" row**
+    route: → routed to ROADMAP Ideas section, the "zephyr-quartz widget home" row
+      not checkable: names no living doc — the item's own tokens are judged
+    tokens: [beacon prism alignment matrix waits]
+  item 7: 7. the beacon prism alignment matrix waits → routed to NOTES.md Nightly section, the "beacon prism alignment matrix so
+    route: → routed to NOTES.md Nightly section, the "beacon prism alignment matrix soaks" row
+      checkable: passes while the quoted title is in the living docs
+    tokens: [] (the quoted route title decides)

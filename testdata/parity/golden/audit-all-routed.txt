@@ -1,0 +1,30 @@
+docs-freshness --audit-all: replaying 1 report(s) against 6 living line(s) — est ~90µs (worst case, findings-heavy)
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 2. the offset recalibration watchrow retrospective **→ routed to NOTES.md the "zephyr-quartz widget home" row**
+             routed title not found in NOTES.md: "zephyr-quartz widget home" (stale arrow — re-point it at the row's current title, or strike the item done with evidence)
+  route: → routed to NOTES.md the "zephyr-quartz widget home" row
+    title "zephyr-quartz widget home" found nowhere in the living docs (the arrow names NOTES.md)
+    no living line shares most of the title's words — the row was never harvested or was reworded
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 3. the cobalt-latch drift recheck **→ routed to NOTES lighthouse lens calibration watchrow ships this cycle row**
+             route names no quoted row title; missing tokens: cobalt-latch drift recheck; make it checkable: → routed to NOTES.md <section> section, the "<row title>" row
+  route: → routed to NOTES lighthouse lens calibration watchrow ships this cycle row
+    names no quoted row title — the item's own words are judged, the arrow's never count
+    arrow words point at a living line — quote its row title: the lighthouse lens calibration watchrow ships this cycle
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 4. the beacon prism alignment matrix ships **→ routed to NOTES.md elsewhere section, the "missing title here" row**
+             routed title not found in NOTES.md: "missing title here" (stale arrow — re-point it at the row's current title, or strike the item done with evidence)
+  route: → routed to NOTES.md elsewhere section, the "missing title here" row
+    title "missing title here" found nowhere in the living docs (the arrow names NOTES.md)
+    no living line shares most of the title's words — the row was never harvested or was reworded
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 5. the lighthouse hull rivets need a pass **→ routed to ROADMAP Ideas section, the "lighthouse lens calibration watchr
+             route names no living doc; missing tokens: hull rivets need pass; harvest the item into one, or exempt it with <!-- fresh:skip -->
+  route: → routed to ROADMAP Ideas section, the "lighthouse lens calibration watchrow ships this cycle" row
+    names no living doc (NOTES.md) — the item's own words are judged, the arrow's never count
+    arrow words point at a living line — quote its row title: the lighthouse lens calibration watchrow ships this cycle
+  matched: lighthouse (DF 1)
+    line: the lighthouse lens calibration watchrow ships this cycle
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 7. the beacon prism alignment matrix waits → routed to NOTES.md Nightly section, the "beacon prism alignment matrix so
+             routed title not found in NOTES.md: "beacon prism alignment matrix soaks" (stale arrow — re-point it at the row's current title, or strike the item done with evidence)
+  route: → routed to NOTES.md Nightly section, the "beacon prism alignment matrix soaks" row
+    title "beacon prism alignment matrix soaks" found nowhere in the living docs (the arrow names NOTES.md)
+    nearest living line: - the beacon prism alignment matrix waits for dock space
+docs-freshness --audit-all: 1 report(s) replayed, 5 unharvested open item(s)
+docs-freshness --audit-all: REGRESSION — 5 unharvested past the pinned --audit-max=0. Harvest them (docs-health) or annotate them resolved, then re-pin.

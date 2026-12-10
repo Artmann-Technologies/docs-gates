@@ -1,0 +1,2 @@
+FATAL: /home/lars/projects/docs-gates/internal/battery/routed is not a directory
+usage: docs-gates freshness --help
