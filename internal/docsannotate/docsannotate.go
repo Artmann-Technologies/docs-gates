@@ -116,7 +116,9 @@ usage: docs-annotate [repo-root] [--annotate-max=N] [--check] [--verbose]
 
   --annotate-max=N  ratchet pin: tolerated findings, red only past N
   --check           accepted no-op — checking is the gate's only mode
-  --verbose         print the struck item text under each finding
+  --verbose         print the offending line under each finding; the
+                    battery (`run`) always passes it, the bare verb stays
+                    one line per finding for scripts
 
 The annotate corpus (report dir + archived subdir + extra globs) and the
 rule-F toggle come from the repo's .docs-gates.json.
