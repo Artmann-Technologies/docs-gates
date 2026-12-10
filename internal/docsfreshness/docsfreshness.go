@@ -134,7 +134,7 @@ const dumpReportArg = 1
 
 // runDumpItems validates the report positional and prints the extraction
 // decisions for it.
-func runDumpItems(positional []string) int {
+func runDumpItems(positional []string, settings Settings) int {
 	if len(positional) <= dumpReportArg {
 		gatecli.Errln("FATAL: --dump-items needs the report path after the root: " +
 			"docs-freshness . --dump-items docs/status/2026-11-04_16-45_report.md")
@@ -142,7 +142,7 @@ func runDumpItems(positional []string) int {
 		return gatecli.ExitUsage
 	}
 
-	return DumpItems(positional[dumpReportArg])
+	return DumpItems(positional[dumpReportArg], settings)
 }
 
 // runPreFlight reads the candidate lines from stdin and runs the
@@ -228,7 +228,7 @@ func runMode(
 	case flags["--margins"]:
 		return TokenMargins(root, settings), true
 	case flags["--dump-items"]:
-		return runDumpItems(positional), true
+		return runDumpItems(positional, settings), true
 	case flags["--pre-flight"]:
 		return runPreFlight(root, flags, replaces, settings), true
 	case flags["--land-parity"]:
