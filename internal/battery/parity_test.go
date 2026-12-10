@@ -186,7 +186,7 @@ func parityGates() []parityGate {
 			// The diagnostic face of the same items: route lines replace
 			// the token table wherever an arrow decides.
 			name:          "explain-routed",
-			args:          []string{"freshness", "--explain-item", "routed"},
+			args:          []string{"freshness", "--explain-item"},
 			corpus:        "corpus-routed",
 			argsAfterRoot: []string{"routed"},
 		},

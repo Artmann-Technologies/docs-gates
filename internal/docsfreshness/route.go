@@ -385,9 +385,14 @@ func routeDetail(route Route, living Corpus, genericDF int) []string {
 
 		detail := []string{lead}
 
-		if line, ok := living.arrowPointsAt(route, genericDF); ok {
-			detail = append(detail, "arrow words point at a living line — quote its row title: "+
-				gatecli.Truncate(line, reasonMax))
+		// The hint names a row to quote INTO the arrow; a route that
+		// leaves the living docs needs another remedy (the reason says
+		// which), so it gets none.
+		if route.Doc != "" {
+			if line, ok := living.arrowPointsAt(route, genericDF); ok {
+				detail = append(detail, "arrow words point at a living line — quote its row title: "+
+					gatecli.Truncate(line, reasonMax))
+			}
 		}
 
 		return detail
