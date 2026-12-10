@@ -1,0 +1,59 @@
+docs-gates: gate freshness ...
+WARN {{DATE}}_11-00_ratchet-debt.md: no §f ("## f)") heading — the report's next steps are INVISIBLE to the harvest; freshness passes by omission
+docs-freshness: {{DATE}}_11-00_ratchet-debt.md has no §f section — nothing to check
+docs-gates: gate freshness done in D
+docs-gates: gate audit-all ...
+docs-freshness --audit-all: replaying 1 report(s) against 0 living line(s) — est ~15µs (worst case, findings-heavy)
+WARN {{DATE}}_11-00_ratchet-debt.md: no §f ("## f)") heading — the report's next steps are INVISIBLE to the harvest; freshness passes by omission
+docs-freshness --audit-all: 1 report(s) replayed, 0 unharvested open item(s)
+docs-freshness --audit-all: FRESH
+docs-gates: gate audit-all done in D
+docs-gates: gate annotate ...
+docs-annotate: no git checkout here - hash/tag rules skipped
+A/evidence: reports/{{DATE}}_11-00_ratchet-debt.md:10: struck item with no verdict marker
+A/evidence: reports/{{DATE}}_11-00_ratchet-debt.md:11: struck item with no verdict marker
+docs-annotate: 1 file(s), 2 struck item(s), 2 finding(s)
+docs-annotate: RATCHET — 2 finding(s) tolerated (pinned --annotate-max=2); red only past 2
+drain them with the docs-health ANNOTATE ritual, then lower the pin
+docs-gates: gate annotate done in D
+docs-gates: gate routing ...
+WARN {{DATE}}_11-00_ratchet-debt.md: no §f ("## f)") heading — the report's next steps are INVISIBLE to the harvest; freshness passes by omission
+docs-routing (STRICT): 1 unarchived report(s) scanned, 0 unrouted open row(s)
+docs-gates: gate routing done in D
+docs-gates: gate cadence ...
+docs-cadence: 0 struck DONE row(s) in TODOS.md (threshold 5)
+docs-cadence: PURGE-HEALTHY
+docs-cadence: 1 unarchived report(s) in reports/ (threshold 3); oldest {{DATE}}_11-00_ratchet-debt.md is 0 day(s) old (threshold 10)
+docs-cadence: ARCHIVE-HEALTHY
+docs-gates: gate cadence done in D
+docs-gates: gate stub ...
+SKIP docs/DOMAIN_LANGUAGE.md (missing)
+OK no bare-template stubs in 1 file(s)
+docs-gates: gate stub done in D
+docs-gates: gate citations ...
+SKIP docs/DOMAIN_LANGUAGE.md (missing)
+OK 0 citation(s) across 1 file(s) all resolve
+docs-gates: gate citations done in D
+docs-gates: gate stamps ...
+SKIP docs/DOMAIN_LANGUAGE.md (missing)
+OK no verification stamp past 90 day(s) in 1 file(s)
+docs-gates: gate stamps done in D
+docs-gates: gate vocabulary ...
+SKIP FEATURES.md (missing)
+OK every status token comes from the legend in 1 file(s)
+docs-gates: gate vocabulary done in D
+docs-gates: gate agents ...
+WARN AGENTS.md missing — the agent contract is fleet-mandatory (agents_enforce=false, warn mode)
+docs-gates: gate agents done in D
+docs-gates: verdict matrix
+  PASS  freshness (in D)
+  PASS  audit-all (in D)
+  PASS  annotate (in D)
+  PASS  routing (in D)
+  PASS  cadence (in D)
+  PASS  stub (in D)
+  PASS  citations (in D)
+  PASS  stamps (in D)
+  PASS  vocabulary (in D)
+  PASS  agents (in D)
+docs-gates: PASS — all doc gates green
