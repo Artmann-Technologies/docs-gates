@@ -53,24 +53,24 @@ NOT verified, and why:
 
 Verified at `d359844` and unchanged in `42e76de` unless named in section b.
 
-1. **Issue #13 — the battery prints the offending line under every annotate
+1. ~~**Issue #13 — the battery prints the offending line under every annotate~~ done at `ec4f3c6` — the Usage paragraph is re-wrapped; `TestUsageDocumentsTheRoutedClosure` is green
    finding.** `internal/battery/battery.go` passes `--verbose` in
    `annotateArgs`; the bare `annotate` verb keeps one line per finding for
    scripts. Covered by `TestRunAnnotateFindingCarriesItsLine` (strict,
    pinned-ratchet and `--json` legs; fails when the flag is removed), by the
    new `battery-findings` parity arm, and by both help texts
    (`internal/battery` Usage, `docs-annotate --verbose`).
-2. **Issue #13 golden hand-diff.** `battery-findings.txt` differs from the
+2. ~~**Issue #13 golden hand-diff.** `battery-findings.txt` differs from the~~ done at `47412ab` — the expectation is the lowercased candidate line
    pre-fix output by exactly the two snippet lines; nothing else moved. The arm
    needed `testdata/parity/corpus-ratchet/TODOS.md` so cadence stays green.
-3. **Issue #14 — a routed arrow is a checked closure.** One definition of
+3. ~~**Issue #14 — a routed arrow is a checked closure.** One definition of~~ done at `a991f4a` — directive on its own line, three lines wrapped, `docNameTokens` deleted; `golangci-lint run` 0 issues
    "routed arrow" (`docsfreshness.RoutedArrow`: the writer's bold `**→ …**`
    marker or a `→ routed` tail; a prose pipeline arrow is not a route) is read
    by the freshness gate and by the rows gate (`internal/docsrows/scan.go`
    dropped its private regex). An arrow naming a living doc and quoting a row
    title passes exactly while a living-doc line carries that title; a missing
    title is a finding that names the row's likely new home.
-4. **Issue #14 — the arrow's words left the item's quorum.** Attributions,
+4. ~~**Issue #14 — the arrow's words left the item's quorum.** Attributions,~~ done at `5c862c7` — three goldens re-pinned and hand-diffed; fixture items 8 to 10 carry the consumer grammar, both outcomes
    `--explain-item`, `--dump-items`, `--margins`, the pre-flight bind leg and
    the audit DRIFT hint all speak route. Tests: `route_test.go`,
    `route_check_test.go`, `route_run_test.go`, `margins_dump_test.go`,
@@ -78,7 +78,7 @@ Verified at `d359844` and unchanged in `42e76de` unless named in section b.
    tests). Parity: corpus `corpus-routed` plus six arms and goldens
    (`audit-all-routed`, `explain-routed`, `dump-items-routed`,
    `preflight-route-bind`, `preflight-route-replace`, `battery-findings`).
-5. **Pre-existing CI red fixed: a malformed config refusal names line:column
+5. ~~**Pre-existing CI red fixed: a malformed config refusal names line:column~~ done at `5c862c7` — measured 2026-12-11 17:40 at crm 92404df5 against a db10ea8 worktree: 2381 to 2386 findings, 2 coincidence passes gone, 7 new arrows that name no findable row
    again.** The 2026-11-29 move to `encoding/json/v2` left
    `withSyntaxLocation` matching the v1 `json.SyntaxError`, so the FATAL line
    lost its `(line N, column M)` suffix and
@@ -87,9 +87,9 @@ Verified at `d359844` and unchanged in `42e76de` unless named in section b.
    `*jsontext.SyntacticError` (`ByteOffset` is the offending byte's own
    index); the test gained a truncated-document case. Live: `FATAL: parsing
    …/.docs-gates.json: jsontext: invalid character … (line 3, column 20)`.
-6. **Pre-existing CI red fixed: `isStruckItem` unused.** `isExemptItem` and
+6. ~~**Pre-existing CI red fixed: `isStruckItem` unused.** `isExemptItem` and~~ done at `5c862c7` — `go test -race` green on docsfreshness, battery, docsrows and config; the speed guard took 2.69 s, the db10ea8 worktree passed too
    `ExtractOpenItems` call it again (see section d for how it came back).
-7. **Docs for the first semantic** (now partly stale, section b): `README.md`
+7. ~~**Docs for the first semantic** (now partly stale, section b): `README.md`~~ done at `5cd966e` — README 5e9eb80, DOMAIN_LANGUAGE f125391, CHANGELOG 5cd966e (land-parity OK), docs-health SKILL.md in SKILLS
    (exit-code table, adopting section, annotate section, "Routed arrows are
    checked, never exempted"), `FEATURES.md` (freshness, annotate, parity count
    24), `docs/DOMAIN_LANGUAGE.md` (routed arrow, route, quoted row title; the
@@ -99,7 +99,7 @@ Verified at `d359844` and unchanged in `42e76de` unless named in section b.
    `--land-parity` OK, landed byte-exact), and the docs-health skill
    (`SKILL.md`: the matcher facts bullet and the 2026-11-20 routed-verdict
    passage, whose "the battery validates the shape" claim was false before).
-8. **Dogfood corpus kept honest.** The first semantic took this repo's
+8. ~~**Dogfood corpus kept honest.** The first semantic took this repo's~~ done at `5c862c7` — lint, fmt, vet, erraudit lint, nolint-audit, stack-drift, provider suite and the battery: only `cadence` red, the ritual debt of item 11
    `audit-all` from 0 to 4 unharvested over 37 reports. All four were closed
    the way the gate teaches, none pinned: two arrows made exact with quoted
    row titles (12-30 report §f.13 and §f.15), one evidence-backed strike
@@ -235,9 +235,9 @@ Verified at `d359844` and unchanged in `42e76de` unless named in section b.
 
 ## f) Up to 50 things we should get done next
 
-Items 1 to 9 are the in-flight work of this session; they carry the skip
-marker because they are being executed, not waiting for a harvest, and each
-is struck with evidence the moment it lands.
+Items 1 to 9 were the in-flight work of this session; each is struck with
+evidence now, except item 9, which waits for the owner. Items 11 to 22 are
+harvested into TODO_LIST section 13 and ROADMAP.
 
 1. Re-wrap the freshness Usage paragraph so `"<row title>" row` sits on one line (fixes `TestUsageDocumentsTheRoutedClosure`). <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
 2. Fix the expectation of `TestPreFlightBindsALooseRouteByItsWords` to the lowercased candidate line. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
@@ -247,8 +247,8 @@ is struck with evidence the moment it lands.
 6. Re-run `go test -race` on the touched packages on an idle machine and compare `TestReplaySpeedGuard` against a `db10ea8` worktree. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
 7. Re-sync README, FEATURES, AGENTS.md, DOMAIN_LANGUAGE, the CHANGELOG line (rewrite-mode pre-flight with `--replace`) and the docs-health skill to the exact/loose semantic. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
 8. Run the whole quality loop again at the final HEAD (lint, fmt, vet, erraudit, nolint-audit, stack-drift, provider suite, dprint) and the dogfood battery. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
-9. Close #13 and #14 with an evidence comment each, on the owner's word. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
-10. Harvest items 10 and below of this section into TODO_LIST or ROADMAP (the newest-report freshness gate is red until then).
+9. Close #13 and #14 with an evidence comment each, on the owner's word. <!-- fresh:skip: owner-gated — the issues close on the owner's word, not this session's -->
+10. ~~Harvest items 10 and below of this section into TODO_LIST or ROADMAP (the newest-report freshness gate is red until then).~~ done at `TODO_LIST.md` — items 11 to 16, 19, 20 and 22 sit in TODO_LIST.md section 13, items 17 and 18 in ROADMAP.md; pre-flight SAFE
 11. Run the cadence ritual properly: annotate the 209 open §f items of the six skipped reports dated 11-12 and 11-14, harvest the bullet next steps of the four reports without a `## f)` heading, then `docs-gates archive . --apply` until cadence is green.
 12. Repair the nix devShell (erraudit go-modules `vendorHash` at `3daae9f`), then run `nix flake check --all-systems --no-build`, `buildflow --build-mode dev` and the pre-commit `docs-battery` leg.
 13. Push the train and read the CI runs: `go` should be green for the first time since 2026-11-29, `dogfood` stays red until item 11.
@@ -259,7 +259,7 @@ is struck with evidence the moment it lands.
 18. Report a count of loose routes verified by words per replay, so arrows can be tightened to quoted titles over time.
 19. Make the archive verb warn or refuse on a report whose next steps are bullets outside a `## f)` section (the freshness near-miss WARN, applied where it buries work).
 20. File the two remaining "foreign-repo fuel" rows of the archived 11-14 15-52 report (§f.38, §f.40) upstream in BuildFlow, or harvest them into ROADMAP like §f.39 was.
-21. Add a fixture for the bold arrow that swallows the rest of its item (`… in **→ TODO_LIST <section> <row> row <item tail>**`) to `corpus-routed`.
+21. ~~Add a fixture for the bold arrow that swallows the rest of its item (`… in **→ TODO_LIST <section> <row> row <item tail>**`) to `corpus-routed`.~~ done at `5c862c7` — fixture item 9 of corpus-routed
 22. Settle `TestReplaySpeedGuard`: a wider race margin or an isolated run, so CI's `test (race)` step stops flaking on a loaded runner.
 
 ## g) Questions I cannot answer myself
