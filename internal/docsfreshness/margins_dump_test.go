@@ -131,10 +131,11 @@ func TestDumpItemsExtractsAndTokens(t *testing.T) {
 }
 
 // TestDumpItemsShowsTheRouteOfAnArrow: a routed item prints the arrow's
-// claim and what the harvest check makes of it — checkable by its quoted
-// title, or judged on the item's own tokens because the arrow names no
-// title (or no living doc). The tokens line follows that verdict: an
-// arrow's words are never tokens the gate judges.
+// claim and what the harvest check makes of it — exact (its quoted title
+// decides) or loose (its own destination words, else the item's own). The
+// tokens line follows that verdict: nothing behind an exact route, the
+// item's words plus the arrow's destination words behind a loose one —
+// never the arrow's grammar or a living doc's name.
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
 func TestDumpItemsShowsTheRouteOfAnArrow(t *testing.T) {
@@ -161,14 +162,14 @@ func TestDumpItemsShowsTheRouteOfAnArrow(t *testing.T) {
 	for _, want := range []string{
 		"3 open item(s)",
 		`route: → routed to TODO_LIST Nightly section, the "Soak the lens" row`,
-		"checkable: passes while the quoted title is in the living docs",
+		"exact: passes while the quoted title is in the living docs",
 		"tokens: [] (the quoted route title decides)",
 		"route: → routed: TODO_LIST lens rinse follow-ups row",
-		"not checkable: names no quoted row title",
-		"tokens: [lens rinse]",
+		"loose: names no quoted row title — passes while the arrow's words point at one living row",
+		"tokens: [lens rinse lens rinse follow-ups]",
 		"route: → routed: SystemNix timers (owner-flow)",
-		"not checkable: names no living doc",
-		"tokens: [lens polish]",
+		"loose: names no living doc — passes while the arrow's words point at one living row",
+		"tokens: [lens polish systemnix timers owner-flow]",
 	} {
 		if !strings.Contains(captured.Stdout, want) {
 			t.Fatalf("dump-items output must contain %q, stdout:\n%s", want, captured.Stdout)
