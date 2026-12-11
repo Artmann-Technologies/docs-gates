@@ -8,10 +8,10 @@
       title "zephyr-quartz widget home" found nowhere in the living docs (the arrow names NOTES.md)
       no living line shares most of the title's words — the row was never harvested or was reworded
 --explain-item [{{DATE}}_10-00_routed.md]: 3. the cobalt-latch drift recheck **→ routed to NOTES lighthouse lens calibration watchrow ships this cycle row**
-             verdict: UNHARVESTED (route names no quoted row title; missing tokens: cobalt-latch drift recheck; make it checkable: → routed to NOTES.md <section> section, the "<row title>" row)
+             verdict: harvested
     route: → routed to NOTES lighthouse lens calibration watchrow ships this cycle row
-      names no quoted row title — the item's own words are judged, the arrow's never count
-      arrow words point at a living line — quote its row title: the lighthouse lens calibration watchrow ships this cycle
+      loose route, names no quoted row title — verified while its own words point at one living row, else the item's own words are judged
+      arrow words point at a living row — quote its title to pin it: the lighthouse lens calibration watchrow ships this cycle
     token table (3 tokens):
       cobalt-latch                 DF=0    missing  DISTINCTIVE
       drift                        DF=0    missing  DISTINCTIVE
@@ -22,9 +22,10 @@
       title "missing title here" found nowhere in the living docs (the arrow names NOTES.md)
       no living line shares most of the title's words — the row was never harvested or was reworded
 --explain-item [{{DATE}}_10-00_routed.md]: 5. the lighthouse hull rivets need a pass **→ routed to ROADMAP Ideas section, the "lighthouse lens calibration watchr
-             verdict: UNHARVESTED (route names no living doc; missing tokens: hull rivets need pass; harvest the item into one, or exempt it with <!-- fresh:skip -->)
+             verdict: harvested
     route: → routed to ROADMAP Ideas section, the "lighthouse lens calibration watchrow ships this cycle" row
-      names no living doc (NOTES.md) — the item's own words are judged, the arrow's never count
+      loose route, names no living doc (NOTES.md) — verified while its own words point at one living row, else the item's own words are judged
+      arrow words point at a living row — quote its title to pin it: the lighthouse lens calibration watchrow ships this cycle
     token table (5 tokens):
       lighthouse                   DF=1    matched  DISTINCTIVE
       hull                         DF=0    missing  DISTINCTIVE
@@ -34,7 +35,8 @@
 --explain-item [{{DATE}}_10-00_routed.md]: 6. the beacon prism alignment matrix waits **→ routed to ROADMAP Ideas section, the "zephyr-quartz widget home" row**
              verdict: harvested
     route: → routed to ROADMAP Ideas section, the "zephyr-quartz widget home" row
-      names no living doc (NOTES.md) — the item's own words are judged, the arrow's never count
+      loose route, names no living doc (NOTES.md) — verified while its own words point at one living row, else the item's own words are judged
+      arrow words point at no living row — the destination is missing, reworded, or named too generically
     token table (5 tokens):
       beacon                       DF=1    matched  DISTINCTIVE
       prism                        DF=1    matched  DISTINCTIVE
