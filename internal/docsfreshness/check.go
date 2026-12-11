@@ -107,10 +107,11 @@ func routeVerdict(head string, route Route, living Corpus, genericDF int) string
 	return ""
 }
 
-// judgedText is the text the token bar can judge for an open item: the
-// item itself; behind a loose route its head and the arrow's words (each
-// side can carry the verdict alone, so both are claimed); nothing at all
-// when an exact route's quoted title decides alone.
+// judgedText is the vocabulary the token bar can judge for an open item:
+// the item itself; behind a loose route the item's own words plus the
+// arrow's destination words (each side can carry the verdict alone, so
+// both are claimed); nothing at all when an exact route's quoted title
+// decides alone.
 func judgedText(item string, livingDocs []string) string {
 	head, route, routed := splitRoute(item, livingDocs)
 	if !routed {
@@ -121,11 +122,7 @@ func judgedText(item string, livingDocs []string) string {
 		return ""
 	}
 
-	if head == "" {
-		return route.Tail
-	}
-
-	return head + " " + route.Tail
+	return strings.TrimSpace(head + " " + strings.Join(arrowEvidenceTokens(route, livingDocs), " "))
 }
 
 // tokenVerdict is the drift reason for one text under the token bar, ""

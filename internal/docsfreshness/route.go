@@ -343,16 +343,7 @@ func (c *Corpus) nearestRouteLines(title string) []string {
 // living docs. The living docs' own names are not evidence — they name a
 // file, not a row — and neither is the arrow's grammar.
 func (c *Corpus) arrowPointsAt(route Route, genericDF int) (string, bool) {
-	toks := Tokens(route.Tail)
-	kept := make([]string, 0, len(toks))
-
-	docNames := c.docNameTokens()
-
-	for _, tok := range toks {
-		if !slices.Contains(docNames, tok) && !slices.Contains(routeGrammarTokens, tok) {
-			kept = append(kept, tok)
-		}
-	}
+	kept := arrowEvidenceTokens(route, c.docs)
 
 	need := matchQuorum
 	if len(kept) < matchQuorum {
@@ -364,12 +355,35 @@ func (c *Corpus) arrowPointsAt(route Route, genericDF int) (string, bool) {
 	return line, ok
 }
 
+// arrowEvidenceTokens is an arrow's destination vocabulary: its tokens
+// minus the living docs' names and the arrow's own grammar — the words a
+// loose route is held to.
+func arrowEvidenceTokens(route Route, livingDocs []string) []string {
+	toks := Tokens(route.Tail)
+	kept := make([]string, 0, len(toks))
+
+	docNames := livingDocNameTokens(livingDocs)
+
+	for _, tok := range toks {
+		if !slices.Contains(docNames, tok) && !slices.Contains(routeGrammarTokens, tok) {
+			kept = append(kept, tok)
+		}
+	}
+
+	return kept
+}
+
 // docNameTokens lists the tokens a living doc's file name and stem
 // produce, lowercased.
 func (c *Corpus) docNameTokens() []string {
-	out := make([]string, 0, docNameForms*len(c.docs))
+	return livingDocNameTokens(c.docs)
+}
 
-	for _, name := range c.docs {
+// livingDocNameTokens is docNameTokens over a living-docs name list.
+func livingDocNameTokens(names []string) []string {
+	out := make([]string, 0, docNameForms*len(names))
+
+	for _, name := range names {
 		base := strings.ToLower(filepath.Base(name))
 		out = append(out, base, strings.TrimSuffix(base, strings.ToLower(filepath.Ext(name))))
 	}
