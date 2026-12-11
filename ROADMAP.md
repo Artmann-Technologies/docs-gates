@@ -159,7 +159,5 @@ Small tooling ideas surfaced by the same-line freshness bar replay — unschedul
 
 ## Issues #13/#14 follow-up ideas (2026-12-11)
 
-Unscheduled ideas from the routed-arrow work; the route check already knows which arrows it verified.
-
-- A freshness summary line per replay (`closed: X done · Y routed · W not-do`), the docs-health `upstream-notes.md` proposal (12-11 15-37 report §f.17).
-- Count the loose routes verified by words per replay, so arrows can be tightened to quoted titles over time (12-11 15-37 report §f.18).
+- A freshness summary line per replay (`closed: X done · Y routed · W not-do`), the upstream-notes proposal (12-11 15-37 report §f.17).
+- Report how many loose routes were verified by their own vocabulary per replay, so arrows can be tightened to quoted titles over time (12-11 15-37 report §f.18).
