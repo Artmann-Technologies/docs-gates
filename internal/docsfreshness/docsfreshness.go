@@ -18,10 +18,13 @@
 //     `<!-- fresh:skip: reason -->`) to exempt an item
 //     (e.g. sibling-repo-scoped work tracked in the telephony TODO_LIST).
 //   - A ROUTED arrow is a third closure, and it is a check (issue #14):
-//     `**→ routed to TODO_LIST <section> section, the "<row title>" row**`
-//     passes only while a living doc carries the quoted title. An arrow
-//     that quotes no title (or names no living doc) exempts nothing — the
-//     item's own words are judged, the arrow's never count.
+//     an EXACT arrow (`**→ routed to TODO_LIST <section> section, the
+//     "<row title>" row**`: a living doc plus a quoted row title) passes
+//     only while the living docs carry the quoted title; a LOOSE arrow
+//     (no quoted title, or no living doc named) passes while its own
+//     words point at one living line under the harvest bar. An arrow that
+//     verifies nothing exempts nothing: the item's own words are judged,
+//     and the two vocabularies are never mixed into one quorum.
 //   - An item passes when at least 2 of its distinctive tokens (>= 4 chars,
 //     minus stopwords) appear in the living docs; items with fewer
 //     than 2 tokens pass on their single token.
@@ -82,11 +85,12 @@ usage: docs-freshness [repo-root] [--audit-all] [--audit-max=N] [--explain-token
                    batch) — deliberate-divergence escape hatch
 
 An item owes no harvest when it is struck, skip-marked, or ROUTED by an
-arrow the gate can check: **→ routed to TODO_LIST <section> section, the
-"<row title>" row** passes only while the living docs carry the quoted
-title, and the arrow must name a living doc. An arrow that quotes no
-title is no exemption: the item's own words are judged, the arrow's never
-count.
+arrow that holds: **→ routed to TODO_LIST <section> section, the "<row
+title>" row** (a living doc plus a quoted row title) passes only while
+the living docs carry the quoted title; any other arrow passes while its
+own words point at one living line. An arrow that verifies nothing
+exempts nothing: the item's own words are judged, never mixed with the
+arrow's.
 
 Exit codes: 0 fresh, 1 drift, 2 usage error.
 `

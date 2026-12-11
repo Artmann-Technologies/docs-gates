@@ -80,10 +80,11 @@ func TokenMargins(root string, settings Settings) int {
 // items — the vocabulary whose anchors can still flip a run. Struck and
 // fresh:skip items are exempt from harvesting forever, so their
 // vocabulary is unclaimed by definition and keeps its budget warning.
-// A routed item claims only what the token bar judges (judgedText): a
-// checkable route hangs on its quoted title, an uncheckable one on the
-// item's own words — never the arrow's. An empty corpus yields an empty
-// set, so the margins report is unchanged for report-less repos.
+// A routed item claims only what the token bar can judge (judgedText):
+// an exact route hangs on its quoted title, which no document frequency
+// moves; a loose one on the item's own words and the arrow's. An empty
+// corpus yields an empty set, so the margins report is unchanged for
+// report-less repos.
 func claimedItemTokens(root string, settings Settings) map[string]bool {
 	claimed := map[string]bool{}
 

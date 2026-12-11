@@ -46,22 +46,27 @@ const (
 // carry to be named as the row's likely new home: at least half.
 const routeMajority = 2
 
+// routeGrammarTokens are an arrow's own grammar: the relation it asserts
+// and the shape it names, never the destination. Like the living docs'
+// names they are no evidence of a row.
+var routeGrammarTokens = []string{"routed", "row", "section"}
+
 // Route is the claim a routed arrow makes about an item: it now lives at
-// a row of a living doc. Only a route that names one of the configured
-// living docs AND quotes its row title can be checked here.
+// a row of a living doc.
 type Route struct {
 	Tail  string // the arrow's own words after the glyph, bold marks removed
 	Doc   string // the living doc the arrow names (its configured file name); "" when it names none
 	Title string // the row title the arrow quotes (its last quoted span); "" when it quotes none
 }
 
-// checkable reports whether the arrow says something this gate can hold
-// it to: a living doc plus the row title to look for there.
-func (r Route) checkable() bool {
+// exact reports whether the arrow states its destination exactly: a
+// living doc plus the row title to look for. Only an exact route can be
+// held to a title; every other route is loose (routeVerdict).
+func (r Route) exact() bool {
 	return r.Doc != "" && r.Title != ""
 }
 
-// staleReason is the finding of a checkable route whose title the living
+// staleReason is the finding of an exact route whose title the living
 // docs no longer carry.
 func (r Route) staleReason() string {
 	return fmt.Sprintf(
@@ -72,21 +77,23 @@ func (r Route) staleReason() string {
 	)
 }
 
-// uncheckedReason is the finding of a route this gate cannot check when
-// the item's own words did not harvest either; tokenReason is their
-// verdict. Each remedy closes the item the honest way: a checkable arrow,
-// a real harvest, or the skip marker.
-func (r Route) uncheckedReason(tokenReason string) string {
+// looseReason is the finding of a loose route that verified nothing (its
+// words point at no living row) over an item whose own words did not
+// harvest either; tokenReason is their verdict. Each remedy closes the
+// item the honest way: an exact arrow, a real harvest, or the skip
+// marker.
+func (r Route) looseReason(tokenReason string) string {
 	if r.Doc == "" {
 		return fmt.Sprintf(
-			"route names no living doc; %s; harvest the item into one, or exempt it with %s -->",
+			"route names no living doc and its words point at no living row; %s; "+
+				"harvest the item into one, or exempt it with %s -->",
 			tokenReason,
 			SkipMarker,
 		)
 	}
 
 	return fmt.Sprintf(
-		`route names no quoted row title; %s; make it checkable: → routed to %s <section> section, the "<row title>" row`,
+		`route names no quoted row title and its words point at no living row; %s; pin the row: → routed to %s <section> section, the "<row title>" row`,
 		tokenReason,
 		r.Doc,
 	)
@@ -331,15 +338,18 @@ func (c *Corpus) nearestRouteLines(title string) []string {
 
 // arrowPointsAt answers whether an arrow's own words point at ONE living
 // line under the harvest bar (same-line quorum, one distinctive match):
-// for an arrow that quotes no title it is the row the operator most
-// likely meant, so the finding can name the title to quote. The living
-// docs' own names are not evidence — they name a file, not a row.
+// the row the arrow means, found by its words. For a loose route this IS
+// the check (routeVerdict): the destination must be findable in the
+// living docs. The living docs' own names are not evidence — they name a
+// file, not a row — and neither is the arrow's grammar.
 func (c *Corpus) arrowPointsAt(route Route, genericDF int) (string, bool) {
 	toks := Tokens(route.Tail)
 	kept := make([]string, 0, len(toks))
 
+	docNames := c.docNameTokens()
+
 	for _, tok := range toks {
-		if !slices.Contains(c.docNameTokens(), tok) {
+		if !slices.Contains(docNames, tok) && !slices.Contains(routeGrammarTokens, tok) {
 			kept = append(kept, tok)
 		}
 	}
@@ -385,26 +395,19 @@ func routeLines(route Route, living Corpus, genericDF int, indent string) []stri
 
 // routeDetail is what the route check found, one clause per line.
 func routeDetail(route Route, living Corpus, genericDF int) []string {
-	if !route.checkable() {
-		lead := "names no quoted row title — the item's own words are judged, the arrow's never count"
+	if !route.exact() {
+		lead := "loose route, names no quoted row title — verified while its own words point at one living row, else the item's own words are judged"
 		if route.Doc == "" {
-			lead = fmt.Sprintf("names no living doc (%s) — the item's own words are judged, the arrow's never count",
+			lead = fmt.Sprintf("loose route, names no living doc (%s) — verified while its own words point at one living row, else the item's own words are judged",
 				strings.Join(living.docs, ", "))
 		}
 
-		detail := []string{lead}
-
-		// The hint names a row to quote INTO the arrow; a route that
-		// leaves the living docs needs another remedy (the reason says
-		// which), so it gets none.
-		if route.Doc != "" {
-			if line, ok := living.arrowPointsAt(route, genericDF); ok {
-				detail = append(detail, "arrow words point at a living line — quote its row title: "+
-					gatecli.Truncate(line, reasonMax))
-			}
+		if line, ok := living.arrowPointsAt(route, genericDF); ok {
+			return []string{lead, "arrow words point at a living row — quote its title to pin it: " +
+				gatecli.Truncate(line, reasonMax)}
 		}
 
-		return detail
+		return []string{lead, "arrow words point at no living row — the destination is missing, reworded, or named too generically"}
 	}
 
 	line, found := living.RouteLine(route.Title)
