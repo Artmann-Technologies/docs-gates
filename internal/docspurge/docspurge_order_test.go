@@ -14,9 +14,9 @@ import (
 // verdict`) must draft a bullet from the TASK TEXT, not from the raw
 // pipe-laden span — the pre-fix draft read the whole row as one pipe
 // string and a CHANGELOG bullet rendered as a broken table row.
+//
+//nolint:paralleltest // process-global capture, serialized on purpose
 func TestSplitStrikeToleratesSwallowedPipe(t *testing.T) {
-	t.Parallel()
-
 	line := "~~| Write the note: the sweep broke the hash, the remedy is documented | 🔴 `TODO` | P3 | S | evidence cell |~~ done by reference: the note landed"
 
 	row, ok := splitStrike(line, 7)
@@ -43,9 +43,9 @@ func TestSplitStrikeToleratesSwallowedPipe(t *testing.T) {
 
 // TestDraftBulletsStayPipeFree walks a whole corrupted-row corpus through
 // the collector: no drafted bullet may contain a table pipe.
+//
+//nolint:paralleltest // process-global capture, serialized on purpose
 func TestDraftBulletsStayPipeFree(t *testing.T) {
-	t.Parallel()
-
 	body := "## 1) Board\n\n" +
 		"~~| Struck before the pipe | 🔴 `TODO` | P3 | S | ev |~~ verdict one\n" +
 		"| ~~healthy strike~~ | ✅ DONE | P2 | M | ev two |\n" +
@@ -73,9 +73,9 @@ func TestDraftBulletsStayPipeFree(t *testing.T) {
 // bullets land in the CHANGELOG FIRST, the TODO rows leave SECOND — a
 // crash between the writes must never leave the board purged with the
 // verdicts lost (the two-write window keeps the evidence side).
+//
+//nolint:paralleltest // process-global capture, serialized on purpose
 func TestApplyPurgeWritesChangelogBeforeTodo(t *testing.T) {
-	t.Parallel()
-
 	dir := t.TempDir()
 
 	todo := filepath.Join(dir, "TODO_LIST.md")
@@ -131,9 +131,9 @@ func TestApplyPurgeWritesChangelogBeforeTodo(t *testing.T) {
 // TestApplyPurgeStillPurgesWhenBothWritesSucceed pins the happy path
 // through the same seam: rows leave the TODO, bullets join the
 // CHANGELOG, exit clean.
+//
+//nolint:paralleltest // process-global capture, serialized on purpose
 func TestApplyPurgeStillPurgesWhenBothWritesSucceed(t *testing.T) {
-	t.Parallel()
-
 	dir := t.TempDir()
 
 	todo := filepath.Join(dir, "TODO_LIST.md")
