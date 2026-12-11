@@ -1,4 +1,6 @@
 docs-freshness --pre-flight: 1 candidate line(s), replayed over 1 report(s)
   binds: [{{DATE}}_10-00_routed.md] 2. the offset recalibration watchrow retrospective **→ routed to NOTES.md the "zephyr-quartz widget home" row**
          via candidate: - the zephyr-quartz widget home docks soon
+  binds: [{{DATE}}_10-00_routed.md] 10. the cobalt-latch drift recheck **→ TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row**
+         via candidate: - the zephyr-quartz widget home docks soon
 docs-freshness --pre-flight: SAFE — no historical item flips to DRIFT

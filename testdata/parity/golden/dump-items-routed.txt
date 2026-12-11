@@ -1,4 +1,4 @@
-docs-freshness --dump-items: <corpus>/reports/{{DATE}}_10-00_routed.md — 7 open item(s) extracted
+docs-freshness --dump-items: <corpus>/reports/{{DATE}}_10-00_routed.md — 10 open item(s) extracted
   item 1: 1. the Google T1 credentials setup **→ routed to NOTES.md CV pipeline section, the "lighthouse lens calibration watchr
     route: → routed to NOTES.md CV pipeline section, the "lighthouse lens calibration watchrow ships this cycle" row
       exact: passes while the quoted title is in the living docs
@@ -27,3 +27,15 @@ docs-freshness --dump-items: <corpus>/reports/{{DATE}}_10-00_routed.md — 7 ope
     route: → routed to NOTES.md Nightly section, the "beacon prism alignment matrix soaks" row
       exact: passes while the quoted title is in the living docs
     tokens: [] (the quoted route title decides)
+  item 8: 8. the cobalt drift recheck **→ TODO_LIST Routed from the 11-30 sweep the beacon prism alignment matrix waits row**
+    route: → TODO_LIST Routed from the 11-30 sweep the beacon prism alignment matrix waits row
+      loose: names no living doc — passes while the arrow's words point at one living row, else the item's own tokens are judged
+    tokens: [cobalt drift recheck todo_list 11-30 sweep beacon prism alignment matrix waits]
+  item 9: 9. the hull rivets pass in the dock window **→ TODO_LIST Ideas lighthouse lens calibration watchrow ships this cycle r
+    route: → TODO_LIST Ideas lighthouse lens calibration watchrow ships this cycle row for the cobalt-latch drift recheck
+      loose: names no living doc — passes while the arrow's words point at one living row, else the item's own tokens are judged
+    tokens: [hull rivets pass dock window todo_list ideas lighthouse lens calibration watchrow ships cycle cobalt-latch drift recheck]
+  item 10: 10. the cobalt-latch drift recheck **→ TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row**
+    route: → TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row
+      loose: names no living doc — passes while the arrow's words point at one living row, else the item's own tokens are judged
+    tokens: [cobalt-latch drift recheck todo_list 11-30 audit zephyr-quartz widget home]

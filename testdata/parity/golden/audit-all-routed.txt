@@ -14,5 +14,10 @@ UNHARVESTED [{{DATE}}_10-00_routed.md]: 7. the beacon prism alignment matrix wai
   route: → routed to NOTES.md Nightly section, the "beacon prism alignment matrix soaks" row
     title "beacon prism alignment matrix soaks" found nowhere in the living docs (the arrow names NOTES.md)
     nearest living line: - the beacon prism alignment matrix waits for dock space
-docs-freshness --audit-all: 1 report(s) replayed, 3 unharvested open item(s)
-docs-freshness --audit-all: REGRESSION — 3 unharvested past the pinned --audit-max=0. Harvest them (docs-health) or annotate them resolved, then re-pin.
+UNHARVESTED [{{DATE}}_10-00_routed.md]: 10. the cobalt-latch drift recheck **→ TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row**
+             route names no living doc and its words point at no living row; missing tokens: cobalt-latch drift recheck; harvest the item into one, or exempt it with <!-- fresh:skip -->
+  route: → TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row
+    loose route, names no living doc (NOTES.md) — verified while its own words point at one living row, else the item's own words are judged
+    arrow words point at no living row — the destination is missing, reworded, or named too generically
+docs-freshness --audit-all: 1 report(s) replayed, 4 unharvested open item(s)
+docs-freshness --audit-all: REGRESSION — 4 unharvested past the pinned --audit-max=0. Harvest them (docs-health) or annotate them resolved, then re-pin.

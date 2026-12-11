@@ -48,3 +48,21 @@
     route: → routed to NOTES.md Nightly section, the "beacon prism alignment matrix soaks" row
       title "beacon prism alignment matrix soaks" found nowhere in the living docs (the arrow names NOTES.md)
       nearest living line: - the beacon prism alignment matrix waits for dock space
+--explain-item [{{DATE}}_10-00_routed.md]: 8. the cobalt drift recheck **→ TODO_LIST Routed from the 11-30 sweep the beacon prism alignment matrix waits row**
+             verdict: harvested
+    route: → TODO_LIST Routed from the 11-30 sweep the beacon prism alignment matrix waits row
+      loose route, names no living doc (NOTES.md) — verified while its own words point at one living row, else the item's own words are judged
+      arrow words point at a living row — quote its title to pin it: - the beacon prism alignment matrix waits for dock space
+    token table (3 tokens):
+      cobalt                       DF=0    missing  DISTINCTIVE
+      drift                        DF=0    missing  DISTINCTIVE
+      recheck                      DF=0    missing  DISTINCTIVE
+--explain-item [{{DATE}}_10-00_routed.md]: 10. the cobalt-latch drift recheck **→ TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row**
+             verdict: UNHARVESTED (route names no living doc and its words point at no living row; missing tokens: cobalt-latch drift recheck; harvest the item into one, or exempt it with <!-- fresh:skip -->)
+    route: → TODO_LIST Routed from the 11-30 audit the zephyr-quartz widget home row
+      loose route, names no living doc (NOTES.md) — verified while its own words point at one living row, else the item's own words are judged
+      arrow words point at no living row — the destination is missing, reworded, or named too generically
+    token table (3 tokens):
+      cobalt-latch                 DF=0    missing  DISTINCTIVE
+      drift                        DF=0    missing  DISTINCTIVE
+      recheck                      DF=0    missing  DISTINCTIVE
