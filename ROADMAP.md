@@ -156,3 +156,10 @@ Small tooling ideas surfaced by the same-line freshness bar replay — unschedul
 - BuildFlow failure detector: auto-quarantine a step after N consecutive identical failures instead of warning forever (11-14 15-52 report §f.39; foreign-repo fuel, no BuildFlow issue tracks it yet, filed here so the idea has a home).
 - Unify the strike mechanic: docs-strike verb parity with safe-strike's `--batch`/`--cell` (one tool, one mechanic) (11-04 16-45 report §f.34).
 - **Sandbox-safe full battery** — the run verb env-gated so nix-sandbox builds can execute the battery against a synthetic corpus without the verdict-hash evidence going red by construction (today the docs-battery pre-commit leg is devShell-only by policy); a feature, not a policy split (11-14 15-52 report §f.37, routed here 2026-11-25).
+
+## Issues #13/#14 follow-up ideas (2026-12-11)
+
+Unscheduled ideas from the routed-arrow work; the route check already knows which arrows it verified.
+
+- A freshness summary line per replay (`closed: X done · Y routed · W not-do`), the docs-health `upstream-notes.md` proposal (12-11 15-37 report §f.17).
+- Count the loose routes verified by words per replay, so arrows can be tightened to quoted titles over time (12-11 15-37 report §f.18).
