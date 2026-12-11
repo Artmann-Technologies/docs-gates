@@ -353,7 +353,10 @@ func TestRouteShapeSaysWhatTheCheckMakesOfAnArrow(t *testing.T) {
 		want  string
 	}{
 		{Route{Doc: "TODO_LIST.md", Title: "T"}, "exact: passes while the quoted title is in the living docs"},
-		{Route{Doc: "TODO_LIST.md"}, "loose: names no quoted row title — passes while the arrow's words point at one living row"},
+		{
+			Route{Doc: "TODO_LIST.md"},
+			"loose: names no quoted row title — passes while the arrow's words point at one living row",
+		},
 		{Route{}, "loose: names no living doc — passes while the arrow's words point at one living row"},
 	}
 

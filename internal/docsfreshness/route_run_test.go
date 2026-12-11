@@ -384,7 +384,7 @@ func TestPreFlightBindsALooseRouteByItsWords(t *testing.T) {
 
 	for _, want := range []string{
 		"binds: [2026-09-02_00-00_ROUTES.md]",
-		"via candidate: " + issueRouteRow,
+		"via candidate: " + strings.ToLower(issueRouteRow),
 	} {
 		if !strings.Contains(bind.Stdout, want) {
 			t.Fatalf("the bind leg must report %q, got:\n%s", want, bind.Stdout)
@@ -394,7 +394,14 @@ func TestPreFlightBindsALooseRouteByItsWords(t *testing.T) {
 	pointed := routeRoot(t, item, issueRouteRow)
 
 	rewrite := gatecli.CaptureOutput(func() int {
-		return PreFlight(pointed, []string{"- [ ] the contact sync, rewritten"}, []string{issueRouteRow}, false, false, DefaultSettings())
+		return PreFlight(
+			pointed,
+			[]string{"- [ ] the contact sync, rewritten"},
+			[]string{issueRouteRow},
+			false,
+			false,
+			DefaultSettings(),
+		)
 	})
 
 	if rewrite.Code != gatecli.ExitFindings {
