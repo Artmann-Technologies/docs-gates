@@ -54,7 +54,7 @@ every verb:
 | Verb        | `0`                                 | `1`                                                  | `2`                                                        |
 | ----------- | ----------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
 | `run`       | every gate PASS or SKIP             | ≥ 1 gate FAIL (a gate's own rc=2 becomes a FAIL row) | bad repo root / bad config only                            |
-| `freshness` | FRESH                               | DRIFT — unharvested §f items, stale routed arrows     | usage error, malformed config                              |
+| `freshness` | FRESH                               | DRIFT — unharvested §f items, stale routed arrows    | usage error, malformed config                              |
 | `annotate`  | clean or within the ratchet         | annotation findings past the pin                     | usage error, malformed config                              |
 | `rows`      | every table complete / no bare rows | PARTIAL or mixed rows (`--bare`: bare rows)          | usage error, unreadable file                               |
 | `routing`   | no routing gaps                     | open rows no living doc represents                   | usage error, malformed config                              |
@@ -231,8 +231,7 @@ Marker vocabulary (case-insensitive, word-boundary matched): `done`,
 `moot`, `no longer`. `routed` counts so striking a routed row —
 `~~item~~ **→ routed to TODO_LIST #32**` — closes it the same way the
 routing gate does; the unstruck routed marker stays the rows gate's
-jurisdiction and the freshness gate's route check (see [Freshness
-diagnostics](#freshness-diagnostics)). Annotate never strikes an open
+jurisdiction and the freshness gate's route check (see [Freshness diagnostics](#freshness-diagnostics)). Annotate never strikes an open
 item: the D rule reports
 the smell, the A rule refuses the bare strike. Exempt one §f item from
 harvest with `<!-- fresh:skip: reason -->`; the ratchet
