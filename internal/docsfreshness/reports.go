@@ -132,7 +132,7 @@ func isStruckItem(item string) bool {
 // this predicate — it is a claim the harvest check holds to its quoted
 // row title (routeVerdict), not an exemption.
 func isExemptItem(item string) bool {
-	return strings.Contains(item, "~~") || strings.Contains(item, SkipMarker)
+	return isStruckItem(item) || strings.Contains(item, SkipMarker)
 }
 
 // ExtractOpenItems returns the §f items still owing a harvest: every
@@ -143,7 +143,7 @@ func ExtractOpenItems(section string) []string {
 	var open []string
 
 	for _, item := range ExtractItems(section) {
-		if strings.Contains(item, "~~") {
+		if isStruckItem(item) {
 			continue
 		}
 
