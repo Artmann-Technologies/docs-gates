@@ -78,26 +78,19 @@ usage_test.go.
 ## Non-obvious facts (paid for)
 
 - **A routed arrow is a checked closure, never an exemption** (#14):
-  `docsfreshness.RoutedArrow` is THE definition (the writer's bold
-  `**→ …**` marker or a `→ routed` tail; a prose pipeline arrow is not
-  a route) and the rows gate reads the same function. Checkable = names
-  a configured living doc AND quotes a row title: then the title
-  decides ALONE, searched across every living doc (a purged or parked
-  row keeps its arrows valid; a doc-restricted search would red
-  `purge`'s own pre-flight). Uncheckable: the item's head meets the
-  token bar and the arrow's words never count. Strike/skip still win.
-  The day it landed it flagged four of this repo's own items that had
-  passed on arrow vocabulary — dogfood means annotating them, never
-  pinning them.
-- **The battery always passes `--verbose` to annotate** (#13): each
-  finding prints its offending line (byte-pinned by the
-  `battery-findings` golden); the bare verb stays one line per finding
-  because scripts grep `A/evidence:` lines.
+  `docsfreshness.RoutedArrow` is THE definition (bold `**→ …**` or
+  `→ routed`; a prose pipeline arrow is no route); the rows gate reads
+  it too. Checkable (names a living doc AND quotes a row title): the
+  title decides ALONE, across every living doc (a purged or parked row
+  keeps its arrows valid). Uncheckable: the item's head meets the token
+  bar, the arrow's words never count. Strike/skip still win.
+- **The battery always passes `--verbose` to annotate** (#13): every
+  finding prints its offending line (`battery-findings` golden); the
+  bare verb stays one line per finding (scripts grep `A/evidence:`).
 - **Config decode errors are `*jsontext.SyntacticError`** (json/v2
-  since 2026-11-29): `ByteOffset` is the offending byte's index (v1's
-  `SyntaxError.Offset` counted bytes read). The line:column decoration
-  matches the v2 type; a match on the v1 type is dead code that keeps
-  `TestLoadParseRefusalNamesLineColumn` red.
+  since 2026-11-29): `ByteOffset` is the offending byte's index. The
+  line:column decoration matches the v2 type only; the v1 match is dead
+  code that keeps `TestLoadParseRefusalNamesLineColumn` red.
 - **`routed` counts as a rule-A marker** (#3): docsrouting treats a
   struck routed row as closed; markers_test pins both contracts.
 - **Near-miss §f headings WARN on gate STDOUT** (#9): the canon-rejected
