@@ -136,26 +136,23 @@ func printBindings(
 }
 
 // bindViaCandidate returns the first candidate line the item's verdict
-// hangs on: the line carrying a checkable route's quoted title, otherwise
-// the first candidate line carrying one of the item's judged tokens, using
-// the same raw-substring-then-squash match the harvest verdict itself
-// applies, restricted to the candidate lines.
+// hangs on: the line carrying an exact route's quoted title, otherwise
+// the first candidate line carrying one of the item's judged tokens (its
+// own words, and behind a loose route the arrow's), using the same
+// raw-substring-then-squash match the harvest verdict itself applies,
+// restricted to the candidate lines.
 func bindViaCandidate(item string, livingDocs []string, candLower, candSquashed []string) string {
-	if head, route, routed := splitRoute(item, livingDocs); routed {
-		if route.checkable() {
-			for _, line := range candLower {
-				if lineCarriesTitle(line, route.Title) {
-					return line
-				}
+	if _, route, routed := splitRoute(item, livingDocs); routed && route.exact() {
+		for _, line := range candLower {
+			if lineCarriesTitle(line, route.Title) {
+				return line
 			}
-
-			return ""
 		}
 
-		item = head
+		return ""
 	}
 
-	for _, t := range Tokens(item) {
+	for _, t := range Tokens(judgedText(item, livingDocs)) {
 		for _, line := range candLower {
 			if strings.Contains(line, t) {
 				return line

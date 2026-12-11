@@ -61,7 +61,7 @@ func DumpItems(report string, settings Settings) int {
 			gatecli.Outf("    route: → %s\n", route.Tail)
 			gatecli.Outf("      %s\n", routeShape(route))
 
-			if route.checkable() {
+			if route.exact() {
 				judgedWords += " (the quoted route title decides)"
 			}
 		}
@@ -77,16 +77,16 @@ func DumpItems(report string, settings Settings) int {
 	return gatecli.ExitClean
 }
 
-// routeShape says in one line what the harvest check makes of an arrow:
-// the three verdicts routeVerdict can reach, before the living docs are
-// consulted.
+// routeShape says in one line what the harvest check makes of an arrow
+// before the living docs are consulted: an exact route hangs on its
+// quoted title, a loose one on its own words or the item's.
 func routeShape(route Route) string {
 	switch {
-	case route.checkable():
-		return "checkable: passes while the quoted title is in the living docs"
+	case route.exact():
+		return "exact: passes while the quoted title is in the living docs"
 	case route.Doc == "":
-		return "not checkable: names no living doc — the item's own tokens are judged"
+		return "loose: names no living doc — passes while the arrow's words point at one living row, else the item's own tokens are judged"
 	default:
-		return "not checkable: names no quoted row title — the item's own tokens are judged"
+		return "loose: names no quoted row title — passes while the arrow's words point at one living row, else the item's own tokens are judged"
 	}
 }

@@ -67,16 +67,28 @@ func itemVerdict(item string, living Corpus, genericDF int) string {
 	return tokenVerdict(item, living, genericDF)
 }
 
-// routeVerdict is issue #14's third exemption, and it is a CHECK: a
-// route that names a living doc and quotes a row title passes only while
-// that title is in the living docs — otherwise the row was renamed or
-// never harvested, and an arrow pointing nowhere must not read as
-// harvested. An arrow that quotes no title (or leaves the living docs)
-// claims something this gate cannot verify, so the item's own words must
-// harvest; the arrow's words never count toward the quorum — they used
-// to carry whole §f sections to FRESH on their own vocabulary.
+// routeVerdict is issue #14's third closure, and the only one with a
+// check behind it: the arrow is a claim, and the item passes only while
+// the claim holds.
+//
+// An EXACT route (a living doc plus a quoted row title) is judged by that
+// title alone: it passes while a living-doc line carries the title and is
+// a finding the day the row is renamed or gone, whatever the item's own
+// words do — an arrow pointing nowhere must not read as harvested.
+//
+// A LOOSE route (no quoted title, or no living doc named: the fleet's
+// writers name section and row in prose) is verified while its own words
+// point at ONE living line under the harvest bar: the destination is
+// findable, though not pinned to a row. The item's words are never mixed
+// into that quorum, and the arrow's are never mixed into the item's — the
+// mix was the coincidence pass, whole §f sections reaching FRESH on arrow
+// vocabulary.
+//
+// A loose route that verified nothing leaves the item an ordinary open
+// item: its own words must harvest, or the finding names their verdict
+// and the arrow shape that would pin the row.
 func routeVerdict(head string, route Route, living Corpus, genericDF int) string {
-	if route.checkable() {
+	if route.exact() {
 		if _, found := living.RouteLine(route.Title); found {
 			return ""
 		}
@@ -84,27 +96,36 @@ func routeVerdict(head string, route Route, living Corpus, genericDF int) string
 		return route.staleReason()
 	}
 
+	if _, pointed := living.arrowPointsAt(route, genericDF); pointed {
+		return ""
+	}
+
 	if reason := tokenVerdict(head, living, genericDF); reason != "" {
-		return route.uncheckedReason(reason)
+		return route.looseReason(reason)
 	}
 
 	return ""
 }
 
-// judgedText is the text the token bar judges for an open item: the item
-// itself, minus the words of a route arrow (a claim, not item text), and
-// nothing at all when a checkable route's quoted title decides alone.
+// judgedText is the text the token bar can judge for an open item: the
+// item itself; behind a loose route its head and the arrow's words (each
+// side can carry the verdict alone, so both are claimed); nothing at all
+// when an exact route's quoted title decides alone.
 func judgedText(item string, livingDocs []string) string {
 	head, route, routed := splitRoute(item, livingDocs)
 	if !routed {
 		return item
 	}
 
-	if route.checkable() {
+	if route.exact() {
 		return ""
 	}
 
-	return head
+	if head == "" {
+		return route.Tail
+	}
+
+	return head + " " + route.Tail
 }
 
 // tokenVerdict is the drift reason for one text under the token bar, ""
@@ -168,9 +189,9 @@ const culpritLimit = 6
 // harvestAttributions names, for a FAILING item, where its anchors live
 // instead of naming bare tokens — the preflight's culprit attribution
 // (preflight-culprit) extended to the harvest findings themselves. A
-// routed item shows its route check (its tokens decide nothing, or only
-// the item's own words do); any other item shows each matched token with
-// its living-docs DF and up to two example lines.
+// routed item shows its route check (and, behind a loose route, the
+// token table of the item's own words); any other item shows each
+// matched token with its living-docs DF and up to two example lines.
 func harvestAttributions(
 	item string,
 	living Corpus,
@@ -182,7 +203,7 @@ func harvestAttributions(
 	}
 
 	out := routeLines(route, living, genericDF, "  ")
-	if route.checkable() {
+	if route.exact() {
 		return out
 	}
 

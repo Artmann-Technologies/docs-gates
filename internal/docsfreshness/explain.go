@@ -111,9 +111,9 @@ func TokenTable(item string, living Corpus, genericDF int) []string {
 }
 
 // itemTable is the table every --explain surface prints for one open
-// item: a routed item shows its route check (the arrow's words decide
-// nothing, and a checkable route leaves the item's own words out too),
-// any other item its token table.
+// item: a routed item shows its route check (an exact route leaves the
+// item's own words out, a loose one adds their token table), any other
+// item its token table.
 func itemTable(item string, living Corpus, genericDF int) []string {
 	head, route, routed := splitRoute(item, living.docs)
 	if !routed {
@@ -121,7 +121,7 @@ func itemTable(item string, living Corpus, genericDF int) []string {
 	}
 
 	out := routeLines(route, living, genericDF, "    ")
-	if route.checkable() {
+	if route.exact() {
 		return out
 	}
 
