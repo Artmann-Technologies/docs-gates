@@ -136,7 +136,7 @@ func TestArrowAndItemWordsNeverShareAQuorum(t *testing.T) {
 
 	report := routeReport(
 		t,
-		`1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Owner decisions section**`,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Vendor decisions section**`,
 	)
 
 	living := routeCorpus([]string{"# todo list", "- relay decisions pending"}, routeDocs...)
