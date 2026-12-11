@@ -1,7 +1,7 @@
 package config
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
 	"errors"
 	"io"
 	"os"
@@ -84,33 +84,51 @@ func TestLoadErrorMessageBytes(t *testing.T) {
 
 // TestLoadParseRefusalNamesLineColumn pins the UX refusal: a malformed
 // config surfaces the decoder's byte offset as a human line:column, and
-// the *json.SyntaxError stays reachable through both carriers for
+// the *jsontext.SyntacticError stays reachable through both carriers for
 // classification.
 func TestLoadParseRefusalNamesLineColumn(t *testing.T) {
 	t.Parallel()
 
-	root := t.TempDir()
-	writeConfig(t, root, "{\n  \"report_dir\": \"docs/status\",\n  \"generic_df\": tru\n}\n")
-
-	_, _, err := Load(root)
-	if err == nil {
-		t.Fatal("Load succeeded on malformed JSON, want an error")
+	cases := map[string]struct {
+		body       string
+		wantSuffix string
+	}{
+		"newline ends the bad literal at the literal's last column": {
+			body:       "{\n  \"report_dir\": \"docs/status\",\n  \"generic_df\": tru\n}\n",
+			wantSuffix: " (line 3, column 20)",
+		},
+		"truncated document names its last byte": {
+			body:       "{\n  \"report_dir\": \"docs/status\",\n  \"generic_df\": tru",
+			wantSuffix: " (line 3, column 19)",
+		},
 	}
 
-	const wantSuffix = " (line 3, column 20)"
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 
-	if !strings.HasSuffix(err.Error(), wantSuffix) {
-		t.Fatalf("Error() must end with %q, got: %s", wantSuffix, err.Error())
-	}
+			root := t.TempDir()
+			writeConfig(t, root, tc.body)
 
-	le, ok := errors.AsType[*loadError](err)
-	if !ok || le.step != loadParse {
-		t.Fatalf("the parse refusal must carry a loadParse loadError, got: %v", err)
-	}
+			_, _, err := Load(root)
+			if err == nil {
+				t.Fatal("Load succeeded on malformed JSON, want an error")
+			}
 
-	syn, ok := errors.AsType[*json.SyntaxError](err)
-	if !ok || syn.Offset == 0 {
-		t.Fatalf("*json.SyntaxError must stay reachable through the carriers, got: %v", err)
+			if !strings.HasSuffix(err.Error(), tc.wantSuffix) {
+				t.Fatalf("Error() must end with %q, got: %s", tc.wantSuffix, err.Error())
+			}
+
+			le, ok := errors.AsType[*loadError](err)
+			if !ok || le.step != loadParse {
+				t.Fatalf("the parse refusal must carry a loadParse loadError, got: %v", err)
+			}
+
+			syn, ok := errors.AsType[*jsontext.SyntacticError](err)
+			if !ok || syn.ByteOffset == 0 {
+				t.Fatalf("*jsontext.SyntacticError must stay reachable through the carriers, got: %v", err)
+			}
+		})
 	}
 }
 
