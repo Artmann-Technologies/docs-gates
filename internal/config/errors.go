@@ -1,17 +1,17 @@
 package config
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
 	"errors"
 	"fmt"
 )
 
 // syntaxError decorates a malformed-JSON refusal with the 1-based line
-// and column the decoder's byte Offset names — a raw offset is useless
+// and column the decoder's ByteOffset names — a raw offset is useless
 // to a human editing the file. Unwrap keeps the underlying
-// *json.SyntaxError reachable for classification.
+// *jsontext.SyntacticError reachable for classification.
 type syntaxError struct {
-	cause  *json.SyntaxError
+	cause  *jsontext.SyntacticError
 	line   int
 	column int
 }
@@ -23,25 +23,29 @@ func (e *syntaxError) Error() string {
 func (e *syntaxError) Unwrap() error { return e.cause }
 
 // withSyntaxLocation passes a decode error through unchanged, unless it
-// is a *json.SyntaxError — the one decode failure carrying a byte
-// offset a human can act on — decorated with its line/column.
+// is a *jsontext.SyntacticError (the encoding/json/v2 decoder's one
+// failure carrying a byte offset a human can act on): that one is
+// decorated with its line/column. ByteOffset is the offending byte's own
+// index, or the document length at EOF; byteLineColumn counts bytes read,
+// hence the +1.
 func withSyntaxLocation(data []byte, err error) error {
-	syn, ok := errors.AsType[*json.SyntaxError](err)
+	syn, ok := errors.AsType[*jsontext.SyntacticError](err)
 	if !ok {
 		return err
 	}
 
-	line, column := byteLineColumn(data, syn.Offset)
+	line, column := byteLineColumn(data, syn.ByteOffset+1)
 
 	return &syntaxError{cause: syn, line: line, column: column}
 }
 
 // byteLineColumn names the position of a decode error over the raw
-// file bytes: Go's SyntaxError.Offset counts the bytes READ, so the
-// offending byte is the one before it — a newline there means the
-// failing literal ended at the previous line's last column. Columns
-// count bytes since the last newline (a tab is one column, the JSON
-// decoder's own convention).
+// file bytes: offset counts the bytes READ up to and including the
+// offending one, so the offending byte is the one before it (the
+// encoding/json/v1 decoder's SyntaxError.Offset convention) — a newline
+// there means the failing literal ended at the previous line's last
+// column. Columns count bytes since the last newline (a tab is one
+// column, the JSON decoder's own convention).
 func byteLineColumn(data []byte, offset int64) (int, int) {
 	if offset > int64(len(data)) {
 		offset = int64(len(data))
