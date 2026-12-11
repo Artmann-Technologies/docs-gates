@@ -153,5 +153,6 @@ Small tooling ideas surfaced by the same-line freshness bar replay — unschedul
 - Flake-check naming: one meta-check aggregating the three erraudit checks for single-invocation fleets (11-12 07-33 report §f.32; weighs against per-check failure signals — the generalized T17 tripwire is the adjacent pattern).
 - `docs-gates purge --group` mode or canonicalizing one-bullet-per-row (11-04 05-38 report §f.14).
 - BuildFlow starvation accounting: tag run summaries when a lane reports lost-to-starvation so downstream readers do not misread coverage (11-14 18-31 report §f.41).
+- BuildFlow failure detector: auto-quarantine a step after N consecutive identical failures instead of warning forever (11-14 15-52 report §f.39; foreign-repo fuel, no BuildFlow issue tracks it yet, filed here so the idea has a home).
 - Unify the strike mechanic: docs-strike verb parity with safe-strike's `--batch`/`--cell` (one tool, one mechanic) (11-04 16-45 report §f.34).
 - **Sandbox-safe full battery** — the run verb env-gated so nix-sandbox builds can execute the battery against a synthetic corpus without the verdict-hash evidence going red by construction (today the docs-battery pre-commit leg is devShell-only by policy); a feature, not a policy split (11-14 15-52 report §f.37, routed here 2026-11-25).
