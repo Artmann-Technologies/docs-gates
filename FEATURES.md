@@ -15,7 +15,12 @@ built.
   `--land-parity` (every SAFE pre-flight batch records its lines to a
   gitignored stamp; the verb verifies the landed bytes byte-exact — a
   retyped edit that sailed through on a verdict earned by different
-  bytes is refused). Ported from the
+  bytes is refused). A routed arrow is a checked closure, not an
+  exemption: an arrow naming a living doc and quoting a row title
+  passes only while a living-doc line carries that title (stale arrows
+  are findings that name the likely renamed row), and an arrow that
+  quotes no title leaves the item's own words to the token bar — the
+  arrow's words never count toward the quorum. Ported from the
   source fleet with identical output semantics; config-plumbed (report
   dir, living docs, distinctive-token bar).
 - **audit-all cost model** — the prepared Corpus memoizes token presence
@@ -30,7 +35,9 @@ built.
   globs + rule-F toggle, and the `annotate_max` adoption ratchet (born
   from the 2026-11-03 pilots: repos with pre-doctrine strike corpora seed
   the measured count and drain down; strict -1 default preserves the
-  pre-extraction behavior byte-for-byte).
+  pre-extraction behavior byte-for-byte). Under `docs-gates run` every
+  finding prints the line that violated it (the battery passes
+  `--verbose`); the bare verb stays one line per finding.
 - **docs-routing gate** — non-§f routing-gap lint (`--strict`), pointer
   convention, generic-token bar shared with freshness.
 - **docs-cadence gate** — struck-row purge threshold + archive cadence
@@ -98,9 +105,10 @@ built.
   contract (Repair nil). Released as `pkg/provider/v0.1.1`; HealthCheck
   covered by its own test; the module's suite rides a flake `provider`
   check and its e2e leg runs the REAL binary.
-- **Parity goldens** — TestParityGolden pins fifteen invocations (the
-  five gates + battery + battery-json + the margins/dump-items/preflight
-  arms, including their intended non-clean exits) byte-for-byte over
+- **Parity goldens** — TestParityGolden pins twenty-four invocations (the
+  gates + battery + battery-json + the margins/dump-items/preflight/
+  routed-arrow arms, including their intended non-clean exits)
+  byte-for-byte over
   the fixture corpora testdata/parity/* (custom config, `{{DATE}}`
   date-token substitution so ages stay stable); goldens under
   testdata/parity/golden; re-pin via `PARITY_UPDATE=1`; a gitignore-trap
