@@ -49,7 +49,11 @@ const routeMajority = 2
 // routeGrammarTokens are an arrow's own grammar: the relation it asserts
 // and the shape it names, never the destination. Like the living docs'
 // names they are no evidence of a row.
-var routeGrammarTokens = []string{"routed", "row", "section"}
+var routeGrammarTokens = []string{
+	"routed",
+	"row",
+	"section",
+} //nolint:gochecknoglobals // the arrow grammar's fixed vocabulary, same class as the stopword table
 
 // Route is the claim a routed arrow makes about an item: it now lives at
 // a row of a living doc.
@@ -373,13 +377,8 @@ func arrowEvidenceTokens(route Route, livingDocs []string) []string {
 	return kept
 }
 
-// docNameTokens lists the tokens a living doc's file name and stem
-// produce, lowercased.
-func (c *Corpus) docNameTokens() []string {
-	return livingDocNameTokens(c.docs)
-}
-
-// livingDocNameTokens is docNameTokens over a living-docs name list.
+// livingDocNameTokens lists the tokens each living doc's file name and
+// stem produce, lowercased: the names an arrow must not be credited for.
 func livingDocNameTokens(names []string) []string {
 	out := make([]string, 0, docNameForms*len(names))
 
@@ -410,10 +409,11 @@ func routeLines(route Route, living Corpus, genericDF int, indent string) []stri
 // routeDetail is what the route check found, one clause per line.
 func routeDetail(route Route, living Corpus, genericDF int) []string {
 	if !route.exact() {
-		lead := "loose route, names no quoted row title — verified while its own words point at one living row, else the item's own words are judged"
+		lead := "loose route, names no quoted row title — verified while its own words " +
+			"point at one living row, else the item's own words are judged"
 		if route.Doc == "" {
-			lead = fmt.Sprintf("loose route, names no living doc (%s) — verified while its own words point at one living row, else the item's own words are judged",
-				strings.Join(living.docs, ", "))
+			lead = fmt.Sprintf("loose route, names no living doc (%s) — verified while its own words "+
+				"point at one living row, else the item's own words are judged", strings.Join(living.docs, ", "))
 		}
 
 		if line, ok := living.arrowPointsAt(route, genericDF); ok {
@@ -421,7 +421,8 @@ func routeDetail(route Route, living Corpus, genericDF int) []string {
 				gatecli.Truncate(line, reasonMax)}
 		}
 
-		return []string{lead, "arrow words point at no living row — the destination is missing, reworded, or named too generically"}
+		return []string{lead, "arrow words point at no living row — " +
+			"the destination is missing, reworded, or named too generically"}
 	}
 
 	line, found := living.RouteLine(route.Title)
