@@ -85,8 +85,8 @@ usage: docs-freshness [repo-root] [--audit-all] [--audit-max=N] [--explain-token
                    batch) — deliberate-divergence escape hatch
 
 An item owes no harvest when it is struck, skip-marked, or ROUTED by an
-arrow that holds: **→ routed to TODO_LIST <section> section, the "<row
-title>" row** (a living doc plus a quoted row title) passes only while
+arrow that holds: **→ routed to TODO_LIST <section> section, the
+"<row title>" row** (a living doc plus a quoted row title) passes only while
 the living docs carry the quoted title; any other arrow passes while its
 own words point at one living line. An arrow that verifies nothing
 exempts nothing: the item's own words are judged, never mixed with the
