@@ -8,11 +8,13 @@ match the annotated git tags; anything after the newest tag sits under
 
 ### Fixed
 
-- Nothing yet.
+- **`docs-gates run` prints the offending line under every annotate finding**: the battery never passed `--verbose`, so the surface a session actually opens named a rule and a line number but never the words that violated it (26 arrow-only verdicts on quotaboard cost a detour a glance would have cut). The bare `annotate` verb stays one line per finding for scripts; `--verbose` remains the opt-in there. (#13)
+
+- **a malformed config refusal names line:column again**: the 2026-11-29 move to `encoding/json/v2` left the line:column decoration matching the v1 `json.SyntaxError`, so the FATAL line lost its `(line N, column M)` suffix. It now matches `*jsontext.SyntacticError` (`ByteOffset` is the offending byte's own index).
 
 ### Changed
 
-- Nothing yet.
+- **a routed arrow is a checked closure, not an exemption**: an open §f item closed with `→ routed to TODO_LIST <section>, the "<row title>" row` (or the writer's bold `**→ …**` marker) used to ride the token match like any open item, arrow words included: it passed when the arrow's own vocabulary happened to be distinctive and failed when every token was generic, with the row never consulted. The freshness gate now holds the arrow to its claim: an arrow naming a living doc and quoting a row title passes exactly while a living-doc line carries that title (a missing title is a finding that names the row's likely new home); an arrow that quotes no title or leaves the living docs leaves the item's own words to the token bar, and the arrow's words never count toward the quorum. Strikes and `<!-- fresh:skip -->` still close an item first. Finding attributions, `--explain-item`, the extraction dump, `--margins`, the pre-flight bind and the audit DRIFT hint all speak route; `docs-gates rows` shares the same arrow definition. A red audit can grow on corpora that passed on arrow vocabulary: annotate the flagged items (quote the row title, harvest them, or add the skip marker) — never pin them. (#14)
 
 - TODO_LIST purge (2026-11-25): Cut the release that carries the judge-integrity fixes (fail-closed freshness, the struck-row check, the purge fixes, the panic guard): CHANGELOG section, both annotated tags, proxy check — done at tag v0.6.0 + pkg/provider/v0.6.0 — pushed, both live on the module proxy
 
