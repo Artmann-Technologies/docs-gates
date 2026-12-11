@@ -54,7 +54,7 @@ every verb:
 | Verb        | `0`                                 | `1`                                                  | `2`                                                        |
 | ----------- | ----------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
 | `run`       | every gate PASS or SKIP             | ≥ 1 gate FAIL (a gate's own rc=2 becomes a FAIL row) | bad repo root / bad config only                            |
-| `freshness` | FRESH                               | DRIFT — unharvested §f items                         | usage error, malformed config                              |
+| `freshness` | FRESH                               | DRIFT — unharvested §f items, stale routed arrows     | usage error, malformed config                              |
 | `annotate`  | clean or within the ratchet         | annotation findings past the pin                     | usage error, malformed config                              |
 | `rows`      | every table complete / no bare rows | PARTIAL or mixed rows (`--bare`: bare rows)          | usage error, unreadable file                               |
 | `routing`   | no routing gaps                     | open rows no living doc represents                   | usage error, malformed config                              |
@@ -120,8 +120,10 @@ it into history:
 Then adopt the rituals the gates enforce: strike landed TODO rows
 (`docs-gates strike`, or `scripts/safe-strike.sh` copied from this repo
 for the guarded mechanics), archive resolved reports, purge struck rows
-into CHANGELOG (`docs-gates purge`). A red gate is the docs ritual
-due — fix the docs, never loosen the gate.
+into CHANGELOG (`docs-gates purge`), and quote the row title when
+routing an item (`→ routed to TODO_LIST <section>, the "<row title>"
+row`) — the freshness gate checks that arrow. A red gate is the docs
+ritual due — fix the docs, never loosen the gate.
 
 **The library audit.** `docs/review/libs/index.html` records the
 2026-11-23 fleet audit (16 LarsArtmann libraries NOT-APPLICABLE, 7
@@ -229,11 +231,20 @@ Marker vocabulary (case-insensitive, word-boundary matched): `done`,
 `moot`, `no longer`. `routed` counts so striking a routed row —
 `~~item~~ **→ routed to TODO_LIST #32**` — closes it the same way the
 routing gate does; the unstruck routed marker stays the rows gate's
-jurisdiction. Annotate never strikes an open item: the D rule reports
+jurisdiction and the freshness gate's route check (see [Freshness
+diagnostics](#freshness-diagnostics)). Annotate never strikes an open
+item: the D rule reports
 the smell, the A rule refuses the bare strike. Exempt one §f item from
 harvest with `<!-- fresh:skip: reason -->`; the ratchet
 (`annotate_max`) tolerates a pinned finding count green-but-named
 while a corpus drains.
+
+Under `docs-gates run` every annotate finding is followed by the line
+that violated it — `A/evidence` shows the struck item, `F/spacing` the
+glued line — because a line number without the words costs every
+repairer a detour. The battery passes `--verbose` for that; the bare
+`annotate` verb stays one line per finding for scripts that grep them
+(pass `--verbose` there for the same snippets).
 
 ## Scripts
 
@@ -258,6 +269,26 @@ bullet line that reads like a next step but is not a harvestable item
 (only numbered lines and table rows are). The routing gate judges
 open-row binding with the same per-line bar, so the two gates cannot
 disagree about whether a row is represented.
+
+**Routed arrows are checked, never exempted.** An open §f item closed
+with a routed arrow — `→ routed to TODO_LIST <section>, the "<row title>"
+row`, or the docs-health writer's bold `**→ …**` marker — makes a claim
+the gate holds it to:
+
+- The arrow names a configured living doc and quotes a row title: the
+  item passes exactly while a living-doc line carries that title. Every
+  living doc is searched, so a row purged into CHANGELOG or parked in
+  ROADMAP keeps its arrows valid. A missing title is a finding
+  (`routed title not found in TODO_LIST: "<title>"`), and its
+  attributions name the living lines carrying most of the title when the
+  row looks renamed.
+- The arrow quotes no title, or leaves the living docs
+  (`**→ foreign-repo fuel**`): nothing can check it, so the item's own
+  words must meet the token bar. The arrow's words never count toward
+  the quorum — they used to carry whole §f sections to FRESH on the
+  arrow's vocabulary alone.
+- A strike or a `<!-- fresh:skip -->` marker still wins; the arrow is
+  the third closure, and the only one with a check behind it.
 
 Three read-only inspection modes on the freshness verb:
 
