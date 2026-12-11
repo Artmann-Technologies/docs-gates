@@ -246,9 +246,9 @@ these are ROADMAP fuel, not promises.
 11. Answer §g-3 of 07:33 + g-3 here: which SURFACED ruling first <!-- fresh:skip: routed — the ruling rows live in TODO §4/§4b; the 11-24 plan T8 decision sheet sequences them -->
     (OWNER).
 12. ~~Ruling: dependabot PR #1 (owner-gated).~~ done at `c8e8fbc`
-13. Ruling: D1 (owner-gated). **→ routed TODO_LIST 4 (D1 row)**
-14. Ruling: D2 (owner-gated). **→ routed TODO_LIST 4 (D2 row)**
-15. Ruling: io-surface adoption (owner-gated). **→ routed TODO_LIST 4 (io-surface adoption row)**
+13. Ruling: D1 (owner-gated). **→ routed TODO_LIST 4 (D1 row), the "Decide battery adoption on hosts" row**
+14. ~~Ruling: D2 (owner-gated).~~ done at `1502031` — the root floor is 1.27 and AGENTS carries the one-floor sentence; the TODO_LIST row purged to CHANGELOG 2026-11-25
+15. Ruling: io-surface adoption (owner-gated). **→ routed TODO_LIST 4 (io-surface adoption row), the "io-surface adoption into docs-gates" row**
 16. Push erraudit `5c841cf2` upstream, then bump this repo's flake input +
     re-pin `scripts/check-erraudit-rev.sh` expected_rev (run the erraudit
     checks on the new rev first) — TODO_LIST line 54 (blocked on
