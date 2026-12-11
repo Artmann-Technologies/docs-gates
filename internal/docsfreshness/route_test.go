@@ -195,8 +195,8 @@ func TestParseRouteReadsTheClaim(t *testing.T) {
 			t.Errorf("%s: title = %q, want %q", tc.name, route.Title, tc.title)
 		}
 
-		if checkable := route.checkable(); checkable != (tc.doc != "" && tc.title != "") {
-			t.Errorf("%s: checkable = %v, want %v", tc.name, checkable, tc.doc != "" && tc.title != "")
+		if exact := route.exact(); exact != (tc.doc != "" && tc.title != "") {
+			t.Errorf("%s: exact = %v, want %v", tc.name, exact, tc.doc != "" && tc.title != "")
 		}
 	}
 }
@@ -295,6 +295,29 @@ func TestArrowPointsAtNamesTheRowTheOperatorMeant(t *testing.T) {
 	}
 }
 
+// TestArrowGrammarIsNoEvidence: an arrow's grammar words name the
+// relation and the shape, never the destination. A living line carrying
+// only "routed", "row" and "section" verifies no route — otherwise every
+// arrow would resolve to any TODO line that says "row".
+func TestArrowGrammarIsNoEvidence(t *testing.T) {
+	t.Parallel()
+
+	living := routeCorpus([]string{
+		"# todo",
+		"- routed row for the section sweep",
+	}, "TODO_LIST.md")
+
+	_, grammar, _ := splitRoute("4. Lens soak **→ routed: TODO_LIST row section**", living.docs)
+	if _, ok := living.arrowPointsAt(grammar, GenericDF); ok {
+		t.Fatal("an arrow made of grammar words alone must point nowhere")
+	}
+
+	_, one, _ := splitRoute("4. Lens soak **→ routed: TODO_LIST sweep row**", living.docs)
+	if line, ok := living.arrowPointsAt(one, GenericDF); !ok || !strings.Contains(line, "sweep") {
+		t.Fatalf("one content word naming one living line resolves, got %q ok=%v", line, ok)
+	}
+}
+
 func TestRouteReasonsNameDocTitleAndRemedy(t *testing.T) {
 	t.Parallel()
 
@@ -309,14 +332,15 @@ func TestRouteReasonsNameDocTitleAndRemedy(t *testing.T) {
 	}
 
 	unquoted := Route{Tail: "routed: TODO_LIST Google rows", Doc: "TODO_LIST.md"}
-	if reason := unquoted.uncheckedReason("missing tokens: gcp people"); reason !=
-		`route names no quoted row title; missing tokens: gcp people; make it checkable: → routed to TODO_LIST.md <section> section, the "<row title>" row` {
+	if reason := unquoted.looseReason("missing tokens: gcp people"); reason !=
+		`route names no quoted row title and its words point at no living row; missing tokens: gcp people; pin the row: → routed to TODO_LIST.md <section> section, the "<row title>" row` {
 		t.Fatalf("unquoted reason = %q", reason)
 	}
 
 	outside := Route{Tail: "routed: InboxClean repo debt"}
-	if reason := outside.uncheckedReason("missing tokens: timer skew"); reason !=
-		"route names no living doc; missing tokens: timer skew; harvest the item into one, or exempt it with <!-- fresh:skip -->" {
+	if reason := outside.looseReason("missing tokens: timer skew"); reason !=
+		"route names no living doc and its words point at no living row; missing tokens: timer skew; "+
+			"harvest the item into one, or exempt it with <!-- fresh:skip -->" {
 		t.Fatalf("no-living-doc reason = %q", reason)
 	}
 }
@@ -328,9 +352,9 @@ func TestRouteShapeSaysWhatTheCheckMakesOfAnArrow(t *testing.T) {
 		route Route
 		want  string
 	}{
-		{Route{Doc: "TODO_LIST.md", Title: "T"}, "checkable: passes while the quoted title is in the living docs"},
-		{Route{Doc: "TODO_LIST.md"}, "not checkable: names no quoted row title"},
-		{Route{}, "not checkable: names no living doc"},
+		{Route{Doc: "TODO_LIST.md", Title: "T"}, "exact: passes while the quoted title is in the living docs"},
+		{Route{Doc: "TODO_LIST.md"}, "loose: names no quoted row title — passes while the arrow's words point at one living row"},
+		{Route{}, "loose: names no living doc — passes while the arrow's words point at one living row"},
 	}
 
 	for _, tc := range tests {
