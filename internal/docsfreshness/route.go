@@ -49,11 +49,13 @@ const routeMajority = 2
 // routeGrammarTokens are an arrow's own grammar: the relation it asserts
 // and the shape it names, never the destination. Like the living docs'
 // names they are no evidence of a row.
+//
+//nolint:gochecknoglobals // the arrow grammar's fixed vocabulary, same class as the stopword table
 var routeGrammarTokens = []string{
 	"routed",
 	"row",
 	"section",
-} //nolint:gochecknoglobals // the arrow grammar's fixed vocabulary, same class as the stopword table
+}
 
 // Route is the claim a routed arrow makes about an item: it now lives at
 // a row of a living doc.
