@@ -95,17 +95,17 @@ func TestRunRouteIsACheck(t *testing.T) {
 		}
 	}
 
-	if !strings.Contains(out.Stderr, "make a routed arrow checkable") {
+	if !strings.Contains(out.Stderr, "re-point a routed arrow") {
 		t.Fatalf("the DRIFT summary must name the routed closure, stderr:\n%s", out.Stderr)
 	}
 }
 
-// TestRunUncheckableRouteFindingTeachesTheShape: the finding for an arrow
-// that quotes no title carries the item's own token verdict and the exact
-// arrow shape that would make it checkable.
+// TestRunUnverifiedLooseRouteFindingTeachesTheShape: the finding for a
+// loose arrow whose words point at no living row carries the item's own
+// token verdict and the arrow shape that would pin the row.
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
-func TestRunUncheckableRouteFindingTeachesTheShape(t *testing.T) {
+func TestRunUnverifiedLooseRouteFindingTeachesTheShape(t *testing.T) {
 	root := routeRoot(t,
 		"1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST CV pipeline sync section row**\n",
 		"- [ ] **Google Contacts one-way sync (v1) — live tail**",
@@ -116,14 +116,61 @@ func TestRunUncheckableRouteFindingTeachesTheShape(t *testing.T) {
 	})
 
 	if out.Code != gatecli.ExitFindings {
-		t.Fatalf("an unharvested item behind an uncheckable arrow must be DRIFT, got rc %d; stdout:\n%s",
+		t.Fatalf("an unharvested item behind an unverified arrow must be DRIFT, got rc %d; stdout:\n%s",
 			out.Code, out.Stdout)
 	}
 
 	for _, want := range []string{
-		"route names no quoted row title; missing tokens: wire zaphod-beeblebrox relay; " +
-			`make it checkable: → routed to TODO_LIST.md <section> section, the "<row title>" row`,
+		"route names no quoted row title and its words point at no living row; missing tokens: wire zaphod-beeblebrox relay; " +
+			`pin the row: → routed to TODO_LIST.md <section> section, the "<row title>" row`,
 		"  route: → routed to TODO_LIST CV pipeline sync section row",
+		"    arrow words point at no living row",
+	} {
+		if !strings.Contains(out.Stdout, want) {
+			t.Fatalf("the finding must carry %q, stdout:\n%s", want, out.Stdout)
+		}
+	}
+}
+
+// TestRunLooseRouteIsVerifiedByItsWords is the fleet's dominant arrow on
+// the default gate: the writer named section and row in prose (no
+// quotes), the item's own words harvest nowhere, and the row exists —
+// FRESH. Replace the row by one the arrow's words no longer name and
+// the SAME item is DRIFT naming both gaps. The old gate judged the first
+// shape by arrow vocabulary alone.
+//
+//nolint:paralleltest // stdout swap is unsafe under t.Parallel()
+func TestRunLooseRouteIsVerifiedByItsWords(t *testing.T) {
+	const item = "1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Nightly section, the Google Contacts live-tail row**\n"
+
+	verified := routeRoot(t, item, issueRouteRow)
+
+	out := gatecli.CaptureOutput(func() int {
+		return Run([]string{verified})
+	})
+
+	if out.Code != gatecli.ExitClean {
+		t.Fatalf("a loose route whose words name the living row must be FRESH, got rc %d; stdout:\n%s",
+			out.Code, out.Stdout)
+	}
+
+	if !strings.Contains(out.Stdout, "0 unharvested open §f item(s)") {
+		t.Fatalf("the verified loose route must not count as unharvested, stdout:\n%s", out.Stdout)
+	}
+
+	stale := routeRoot(t, item, "- [ ] an unrelated backlog row")
+
+	out = gatecli.CaptureOutput(func() int {
+		return Run([]string{stale})
+	})
+
+	if out.Code != gatecli.ExitFindings {
+		t.Fatalf("a loose route naming no living row must be DRIFT, got rc %d; stdout:\n%s", out.Code, out.Stdout)
+	}
+
+	for _, want := range []string{
+		"route names no quoted row title and its words point at no living row; missing tokens: wire zaphod-beeblebrox relay",
+		"arrow words point at no living row",
 	} {
 		if !strings.Contains(out.Stdout, want) {
 			t.Fatalf("the finding must carry %q, stdout:\n%s", want, out.Stdout)
@@ -132,9 +179,10 @@ func TestRunUncheckableRouteFindingTeachesTheShape(t *testing.T) {
 }
 
 // TestExplainItemShowsTheRouteCheck: the diagnostic answers "why does
-// this routed item pass or fail" with the route check itself — a verified
-// route names the line its title lives on, a stale one the row it
-// probably moved to, an uncheckable one the token table of the item's OWN
+// this routed item pass or fail" with the route check itself — an exact
+// route names the line its title lives on (or the row it probably moved
+// to), a loose one says whether its words point at a living row and
+// which, and an unverified one adds the token table of the item's OWN
 // words (the arrow's words are absent from it).
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
@@ -143,7 +191,8 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 		t,
 		"1. Ratify the modularization verdict **→ routed to TODO_LIST Hygiene section, the \"Ratify the modularization verdict\" row**\n"+
 			"2. Ratify the old defaults batch **→ routed to TODO_LIST Hygiene section, the \"Ratify the 2026-09-28 recorded defaults\" row**\n"+
-			"3. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Hygiene runbooks section row**\n",
+			"3. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Hygiene runbooks section row**\n"+
+			"4. Wire the cobalt-latch prism **→ routed to TODO_LIST Nightly section, the ratify modularization verdict row**\n",
 		"- [ ] **ratify the modularization verdict** (owner lane)",
 		"- [ ] **ratify the recorded defaults batch** (renamed row)",
 	)
@@ -166,8 +215,10 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 		`    title "Ratify the modularization verdict" found in the living docs: - [ ] **ratify the modularization verdict** (owner lane)`,
 		"verdict: UNHARVESTED (routed title not found in TODO_LIST.md: \"Ratify the 2026-09-28 recorded defaults\"",
 		"      nearest living line: - [ ] **ratify the recorded defaults batch** (renamed row)",
-		"      names no quoted row title — the item's own words are judged, the arrow's never count",
+		"      loose route, names no quoted row title — verified while its own words point at one living row",
+		"      arrow words point at no living row — the destination is missing, reworded, or named too generically",
 		"    token table (3 tokens):",
+		"      arrow words point at a living row — quote its title to pin it: - [ ] **ratify the modularization verdict** (owner lane)",
 	} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("explain-item must print %q, got:\n%s", want, got)
@@ -179,14 +230,15 @@ func TestExplainItemShowsTheRouteCheck(t *testing.T) {
 	}
 }
 
-// TestTokenMarginsLeavesArrowWordsUnclaimed: the margins report is the
-// budget of UNCLAIMED vocabulary, and an arrow's words claim nothing once
-// they stop counting toward the quorum. A verified route claims none of
-// the item's words either (its title decides); an uncheckable one still
-// claims the item's own.
+// TestTokenMarginsClaimWhatTheVerdictHangsOn: the margins report is the
+// budget of UNCLAIMED vocabulary. An exact route's quoted title is a
+// substring check that no document frequency moves, so the item claims
+// nothing and its title words stay in the report; a loose route's
+// verdict hangs on the arrow's destination words or on the item's own,
+// so both are claimed and leave it.
 //
 //nolint:paralleltest // stdout swap is unsafe under t.Parallel()
-func TestTokenMarginsLeavesArrowWordsUnclaimed(t *testing.T) {
+func TestTokenMarginsClaimWhatTheVerdictHangsOn(t *testing.T) {
 	const (
 		nearBarLines = 6 // the [bar-2, bar) window at the default bar of 8
 		totalRows    = 1 + 2*nearBarLines
@@ -218,18 +270,15 @@ func TestTokenMarginsLeavesArrowWordsUnclaimed(t *testing.T) {
 		t.Fatalf("the margins report is informational and must stay clean, got rc %d", out.Code)
 	}
 
-	for _, want := range []string{"watchrow", "zephyr"} {
-		if !strings.Contains(out.Stdout, want) {
-			t.Fatalf(
-				"an arrow's words are unclaimed and must make the budget report (%s), stdout:\n%s",
-				want,
-				out.Stdout,
-			)
-		}
+	if !strings.Contains(out.Stdout, "watchrow") {
+		t.Fatalf("an exact route claims nothing: its title words must make the budget report, stdout:\n%s", out.Stdout)
 	}
 
-	if strings.Contains(out.Stdout, "widget") {
-		t.Fatalf("the judged words of an uncheckable route stay claimed, stdout:\n%s", out.Stdout)
+	for _, claimed := range []string{"widget", "zephyr"} {
+		if strings.Contains(out.Stdout, claimed) {
+			t.Fatalf("a loose route claims the item's and the arrow's words (%s must be absent), stdout:\n%s",
+				claimed, out.Stdout)
+		}
 	}
 }
 
@@ -310,5 +359,54 @@ func TestPreFlightRenamingARowStalesItsArrows(t *testing.T) {
 		if !strings.Contains(rewrite.Stdout, want) {
 			t.Fatalf("the rewrite-mode replay must report %q, got:\n%s", want, rewrite.Stdout)
 		}
+	}
+}
+
+// TestPreFlightBindsALooseRouteByItsWords: the bind leg of a pre-flight
+// for the fleet's prose arrow. A candidate line that the arrow's words
+// name turns a DRIFT item into a harvested one and is reported as the
+// line that did it; replacing the row a loose arrow points at with one
+// its words no longer name is refused BEFORE it lands.
+//
+//nolint:paralleltest // stdout swap is unsafe under t.Parallel()
+func TestPreFlightBindsALooseRouteByItsWords(t *testing.T) {
+	const item = "1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Nightly section, the Google Contacts live-tail row**\n"
+
+	drift := routeRoot(t, item, "- [ ] an unrelated backlog row")
+
+	bind := gatecli.CaptureOutput(func() int {
+		return PreFlight(drift, []string{issueRouteRow}, nil, false, false, DefaultSettings())
+	})
+
+	if bind.Code != gatecli.ExitClean {
+		t.Fatalf("a line the arrow's words name must be SAFE, got rc %d (output:\n%s)", bind.Code, bind.Stdout)
+	}
+
+	for _, want := range []string{
+		"binds: [2026-09-02_00-00_ROUTES.md]",
+		"via candidate: " + issueRouteRow,
+	} {
+		if !strings.Contains(bind.Stdout, want) {
+			t.Fatalf("the bind leg must report %q, got:\n%s", want, bind.Stdout)
+		}
+	}
+
+	pointed := routeRoot(t, item, issueRouteRow)
+
+	rewrite := gatecli.CaptureOutput(func() int {
+		return PreFlight(pointed, []string{"- [ ] the contact sync, rewritten"}, []string{issueRouteRow}, false, false, DefaultSettings())
+	})
+
+	if rewrite.Code != gatecli.ExitFindings {
+		t.Fatalf(
+			"replacing the row a loose arrow points at must be UNSAFE, got rc %d (output:\n%s)",
+			rewrite.Code,
+			rewrite.Stdout,
+		)
+	}
+
+	if !strings.Contains(rewrite.Stdout,
+		"route names no quoted row title and its words point at no living row") {
+		t.Fatalf("the rewrite-mode replay must name the unverified route, got:\n%s", rewrite.Stdout)
 	}
 }
