@@ -55,7 +55,7 @@ func TestVerifiedRouteNeedsNoTokenHarvest(t *testing.T) {
 	}
 }
 
-// TestStaleRouteIsAFindingEvenWhenTheItemHarvests: a checkable route is
+// TestStaleRouteIsAFindingEvenWhenTheItemHarvests: an exact route is
 // judged by its title ALONE. The row it names was renamed, so the arrow
 // points nowhere and must be re-pointed — even though the item's own
 // words still harvest (a route that fails on words it never named would
@@ -79,72 +79,133 @@ func TestStaleRouteIsAFindingEvenWhenTheItemHarvests(t *testing.T) {
 	}
 }
 
-// TestArrowWordsNoLongerCarryTheQuorum is issue #14's coincidence pass:
-// an arrow that quotes no title is no exemption. Its section and row
-// words are distinctive and DO sit on one living line, which carried this
-// item to FRESH for months — the item's own words are judged now, and
-// the finding teaches the shape that makes a route checkable.
-func TestArrowWordsNoLongerCarryTheQuorum(t *testing.T) {
+// TestLooseRouteIsVerifiedByItsWords is the fleet's dominant arrow and
+// issue #14's headline: a routed item whose row exists must not count as
+// unharvested. The writer names section and row in prose, no quotes —
+// `→ TODO_LIST <section> <row> row` — and the item's own words appear
+// NOWHERE in the living docs. The arrow's words point at the row, so the
+// route is verified.
+func TestLooseRouteIsVerifiedByItsWords(t *testing.T) {
 	t.Parallel()
 
 	report := routeReport(
 		t,
-		`1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
 	)
 
 	findings := CheckReport(report, routeLiving(), DefaultSettings())
+	if len(findings) != 0 {
+		t.Fatalf("a loose route whose words point at the living row must pass, got %v", findings)
+	}
+}
+
+// TestStaleLooseRouteIsAFinding: the same loose arrow over living docs
+// that no longer carry the row (renamed, or never harvested) verifies
+// nothing. With the item's own words absent too it is a finding whose
+// reason names both gaps and the arrow shape that pins the row.
+func TestStaleLooseRouteIsAFinding(t *testing.T) {
+	t.Parallel()
+
+	report := routeReport(
+		t,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
+	)
+
+	living := routeCorpus([]string{"# todo list", "- filler backlog row"}, routeDocs...)
+
+	findings := CheckReport(report, living, DefaultSettings())
 	if len(findings) != 1 {
-		t.Fatalf("an uncheckable route over unharvested words must be one finding, got %v", findings)
+		t.Fatalf("a loose route over unharvested words must be one finding, got %v", findings)
+	}
+
+	want := "route names no quoted row title and its words point at no living row; " +
+		"missing tokens: wire zaphod-beeblebrox relay; " +
+		`pin the row: → routed to TODO_LIST.md <section> section, the "<row title>" row`
+	if findings[0][1] != want {
+		t.Fatalf("reason =\n%q\nwant\n%q", findings[0][1], want)
+	}
+}
+
+// TestArrowAndItemWordsNeverShareAQuorum is issue #14's coincidence pass:
+// one token of the item and one token of the arrow sitting on the same
+// living line carried the item to FRESH — neither vocabulary reached the
+// quorum alone. Each side is judged alone now (the arrow as a route, the
+// item as an open item), so two half-matches are a finding.
+func TestArrowAndItemWordsNeverShareAQuorum(t *testing.T) {
+	t.Parallel()
+
+	report := routeReport(
+		t,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: TODO_LIST Owner decisions section**`,
+	)
+
+	living := routeCorpus([]string{"# todo list", "- relay decisions pending"}, routeDocs...)
+
+	findings := CheckReport(report, living, DefaultSettings())
+	if len(findings) != 1 {
+		t.Fatalf("a mixed head+arrow quorum must be one finding, got %v", findings)
 	}
 
 	reason := findings[0][1]
 
-	if !strings.HasPrefix(reason, "route names no quoted row title; missing tokens: wire zaphod-beeblebrox relay; ") {
+	if !strings.HasPrefix(
+		reason,
+		"route names no quoted row title and its words point at no living row; missing tokens: wire zaphod-beeblebrox",
+	) {
 		t.Fatalf("the reason must lead with the route problem and the item's own token verdict, got %q", reason)
 	}
 
 	if !strings.HasSuffix(
 		reason,
-		`make it checkable: → routed to TODO_LIST.md <section> section, the "<row title>" row`,
+		`pin the row: → routed to TODO_LIST.md <section> section, the "<row title>" row`,
 	) {
-		t.Fatalf("the reason must teach the checkable arrow shape, got %q", reason)
+		t.Fatalf("the reason must teach the arrow shape that pins the row, got %q", reason)
 	}
 }
 
-// TestUncheckedRoutePassesWhenTheItemHarvests: an arrow this gate cannot
-// check claims nothing it can hold the item to, so the ordinary token bar
-// decides — and an item whose own words harvest is harvested, arrow or
-// not.
-func TestUncheckedRoutePassesWhenTheItemHarvests(t *testing.T) {
+// TestUnverifiedLooseRoutePassesWhenTheItemHarvests: a loose arrow whose
+// words point at no living row claims nothing the gate can hold the item
+// to, so the ordinary token bar decides — and an item whose own words
+// harvest is harvested, arrow or not.
+func TestUnverifiedLooseRoutePassesWhenTheItemHarvests(t *testing.T) {
 	t.Parallel()
 
 	report := routeReport(t, `1. Ratify the modularization verdict **→ routed: TODO_LIST owner-decisions row**`)
 
 	findings := CheckReport(report, routeLiving(), DefaultSettings())
 	if len(findings) != 0 {
-		t.Fatalf("an uncheckable route whose item words harvest must pass, got %v", findings)
+		t.Fatalf("an unverified loose route whose item words harvest must pass, got %v", findings)
 	}
 }
 
 // TestRouteOutsideTheLivingDocsIsJudgedOnTheItem: an arrow naming a doc
-// that is no living doc here (a sibling repo, a planning file) cannot be
-// checked even when it quotes a title the living docs happen to carry.
-// The item's own words decide; when they do not harvest, the finding
-// names the way out.
+// that is no living doc here (a sibling repo, a planning file) is loose.
+// It is verified when its words point at a living row — the way an
+// "external" TODO row tracks sibling-repo work — and otherwise leaves
+// the item's own words to decide; when those do not harvest either, the
+// finding names the way out.
 func TestRouteOutsideTheLivingDocsIsJudgedOnTheItem(t *testing.T) {
 	t.Parallel()
 
 	harvests := routeReport(
 		t,
-		`1. Ratify the modularization verdict **→ routed: SystemNix "Ratify the modularization verdict" row**`,
+		`1. Ratify the modularization verdict **→ routed: SystemNix "Vogon poetry reading" row**`,
 	)
 	if findings := CheckReport(harvests, routeLiving(), DefaultSettings()); len(findings) != 0 {
-		t.Fatalf("a route outside the living docs must fall through to the token bar, got %v", findings)
+		t.Fatalf("an unverified outside route must fall through to the token bar, got %v", findings)
+	}
+
+	tracked := routeReport(
+		t,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Ratify the modularization verdict" row**`,
+	)
+	if findings := CheckReport(tracked, routeLiving(), DefaultSettings()); len(findings) != 0 {
+		t.Fatalf("an outside route whose words point at a living row is verified, got %v", findings)
 	}
 
 	unharvested := routeReport(
 		t,
-		`1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Ratify the modularization verdict" row**`,
+		`1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Vogon poetry reading" row**`,
 	)
 
 	findings := CheckReport(unharvested, routeLiving(), DefaultSettings())
@@ -152,7 +213,7 @@ func TestRouteOutsideTheLivingDocsIsJudgedOnTheItem(t *testing.T) {
 		t.Fatalf("unharvested words behind an outside route must be one finding, got %v", findings)
 	}
 
-	want := "route names no living doc; missing tokens: wire zaphod-beeblebrox relay; " +
+	want := "route names no living doc and its words point at no living row; missing tokens: wire zaphod-beeblebrox relay; " +
 		"harvest the item into one, or exempt it with <!-- fresh:skip -->"
 	if findings[0][1] != want {
 		t.Fatalf("reason = %q, want %q", findings[0][1], want)
@@ -195,10 +256,11 @@ func TestProseArrowItemKeepsItsWholeText(t *testing.T) {
 	}
 }
 
-// TestRouteAttributionsShowTheCheckNotTheTokens: under a routed finding
-// the reader gets the arrow and what the check made of it — a stale route
-// names the row it most likely moved to, an uncheckable one names the
-// line its own words point at — instead of token DFs that decide nothing.
+// TestRouteAttributionsShowTheCheckNotTheTokens: under a routed item the
+// reader gets the arrow and what the check made of it — a stale exact
+// route names the row it most likely moved to, a loose one says whether
+// its words point at a living row and which — instead of token DFs that
+// decide nothing for the route.
 func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 	t.Parallel()
 
@@ -221,7 +283,7 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 	}
 
 	if strings.Contains(joined, "matched:") {
-		t.Fatalf("token attributions decide nothing for a checkable route, got:\n%s", joined)
+		t.Fatalf("token attributions decide nothing for an exact route, got:\n%s", joined)
 	}
 
 	lost := harvestAttributions(
@@ -235,20 +297,32 @@ func TestRouteAttributionsShowTheCheckNotTheTokens(t *testing.T) {
 		t.Fatalf("a title no line shares must say so, got:\n%s", joined)
 	}
 
-	unchecked := harvestAttributions(
+	pointed := harvestAttributions(
 		`1. Wire the zaphod-beeblebrox relay **→ routed to TODO_LIST Company family hygiene runbooks section, the ratify modularization verdict row**`,
 		routeLiving(),
 		DefaultSettings().df(),
 	)
 
-	joined = strings.Join(unchecked, "\n")
+	joined = strings.Join(pointed, "\n")
 
 	for _, want := range []string{
-		"names no quoted row title — the item's own words are judged, the arrow's never count",
-		"arrow words point at a living line — quote its row title: - [ ] **ratify the modularization verdict** (owner lane)",
+		"loose route, names no quoted row title — verified while its own words point at one living row",
+		"arrow words point at a living row — quote its title to pin it: - [ ] **ratify the modularization verdict** (owner lane)",
 	} {
 		if !strings.Contains(joined, want) {
-			t.Fatalf("an uncheckable route's attributions must contain %q, got:\n%s", want, joined)
+			t.Fatalf("a pointed loose route's attributions must contain %q, got:\n%s", want, joined)
 		}
+	}
+
+	unpointed := harvestAttributions(
+		`1. Wire the zaphod-beeblebrox relay **→ routed: SystemNix "Vogon poetry reading" row**`,
+		routeLiving(),
+		DefaultSettings().df(),
+	)
+
+	if joined = strings.Join(unpointed, "\n"); !strings.Contains(joined,
+		"loose route, names no living doc (TODO_LIST.md, ROADMAP.md, CHANGELOG.md)") ||
+		!strings.Contains(joined, "arrow words point at no living row") {
+		t.Fatalf("an unpointed outside route must say both, got:\n%s", joined)
 	}
 }
