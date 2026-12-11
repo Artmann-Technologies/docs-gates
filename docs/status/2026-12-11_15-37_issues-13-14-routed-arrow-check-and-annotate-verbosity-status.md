@@ -236,7 +236,7 @@ Verified at `d359844` and unchanged in `42e76de` unless named in section b.
 ## f) Up to 50 things we should get done next
 
 Items 1 to 9 were the in-flight work of this session; each is struck with
-evidence now, except item 9, which waits for the owner. Items 11 to 22 are
+evidence now, item 9 too, on the owner's instruction. Items 11 to 22 are
 harvested into TODO_LIST section 13 and ROADMAP.
 
 1. Re-wrap the freshness Usage paragraph so `"<row title>" row` sits on one line (fixes `TestUsageDocumentsTheRoutedClosure`). <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
@@ -247,7 +247,7 @@ harvested into TODO_LIST section 13 and ROADMAP.
 6. Re-run `go test -race` on the touched packages on an idle machine and compare `TestReplaySpeedGuard` against a `db10ea8` worktree. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
 7. Re-sync README, FEATURES, AGENTS.md, DOMAIN_LANGUAGE, the CHANGELOG line (rewrite-mode pre-flight with `--replace`) and the docs-health skill to the exact/loose semantic. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
 8. Run the whole quality loop again at the final HEAD (lint, fmt, vet, erraudit, nolint-audit, stack-drift, provider suite, dprint) and the dogfood battery. <!-- fresh:skip: in-flight in the tree at 42e76de, resumed on owner instruction, then struck with evidence -->
-9. Close #13 and #14 with an evidence comment each, on the owner's word. <!-- fresh:skip: owner-gated — the issues close on the owner's word, not this session's -->
+9. ~~Close #13 and #14 with an evidence comment each, on the owner's word. <!-- fresh:skip: owner-gated — the issues close on the owner's word, not this session's -->~~ done at `a1929a2` — closed on the owner's instruction 2026-12-11 22:35 with an evidence comment each (issuecomment-7635681720, issuecomment-7635683023)
 10. ~~Harvest items 10 and below of this section into TODO_LIST or ROADMAP (the newest-report freshness gate is red until then).~~ done at `TODO_LIST.md` — items 11 to 16, 19, 20 and 22 sit in TODO_LIST.md section 13, items 17 and 18 in ROADMAP.md; pre-flight SAFE
 11. Run the cadence ritual properly: annotate the 209 open §f items of the six skipped reports dated 11-12 and 11-14, harvest the bullet next steps of the four reports without a `## f)` heading, then `docs-gates archive . --apply` until cadence is green.
 12. Repair the nix devShell (erraudit go-modules `vendorHash` at `3daae9f`), then run `nix flake check --all-systems --no-build`, `buildflow --build-mode dev` and the pre-commit `docs-battery` leg.
