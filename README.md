@@ -281,11 +281,14 @@ the gate holds it to:
   (`routed title not found in TODO_LIST: "<title>"`), and its
   attributions name the living lines carrying most of the title when the
   row looks renamed.
-- The arrow quotes no title, or leaves the living docs
-  (`**→ foreign-repo fuel**`): nothing can check it, so the item's own
-  words must meet the token bar. The arrow's words never count toward
-  the quorum — they used to carry whole §f sections to FRESH on the
-  arrow's vocabulary alone.
+- Every other arrow is a loose route (`**→ TODO_LIST Nightly,
+  the Google Contacts sync row**`, or `**→ foreign-repo fuel**`): its
+  own words must point at one living line under the harvest bar (the
+  same quorum an item's tokens meet, never counting the living docs'
+  names or the arrow's grammar). One that points at no living row
+  verifies nothing, so the item's own words must meet the token bar.
+  The item's words and the arrow's never share a quorum — mixed, they
+  used to carry whole §f sections to FRESH on coincidence.
 - A strike or a `<!-- fresh:skip -->` marker still wins; the arrow is
   the third closure, and the only one with a check behind it.
 

@@ -80,10 +80,13 @@ usage_test.go.
 - **A routed arrow is a checked closure, never an exemption** (#14):
   `docsfreshness.RoutedArrow` is THE definition (bold `**→ …**` or
   `→ routed`; a prose pipeline arrow is no route); the rows gate reads
-  it too. Checkable (names a living doc AND quotes a row title): the
+  it too. EXACT (names a living doc AND quotes a row title): the
   title decides ALONE, across every living doc (a purged or parked row
-  keeps its arrows valid). Uncheckable: the item's head meets the token
-  bar, the arrow's words never count. Strike/skip still win.
+  keeps its arrows valid). LOOSE (every other arrow): passes while the
+  arrow's own words point at one living row under the harvest bar,
+  else the item's head meets the token bar. The two vocabularies are
+  never mixed into one quorum (crm's replay: strict flagged 41 true
+  routes, loose 7 arrows naming no findable row). Strike/skip win.
 - **The battery always passes `--verbose` to annotate** (#13): every
   finding prints its offending line (`battery-findings` golden); the
   bare verb stays one line per finding (scripts grep `A/evidence:`).

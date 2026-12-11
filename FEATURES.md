@@ -18,9 +18,10 @@ built.
   bytes is refused). A routed arrow is a checked closure, not an
   exemption: an arrow naming a living doc and quoting a row title
   passes only while a living-doc line carries that title (stale arrows
-  are findings that name the likely renamed row), and an arrow that
-  quotes no title leaves the item's own words to the token bar — the
-  arrow's words never count toward the quorum. Ported from the
+  are findings that name the likely renamed row), and any other arrow
+  is verified by its own words: it passes while they point at one
+  living row, else the item's own words must harvest. The item's and
+  the arrow's vocabularies never share a quorum. Ported from the
   source fleet with identical output semantics; config-plumbed (report
   dir, living docs, distinctive-token bar).
 - **audit-all cost model** — the prepared Corpus memoizes token presence
