@@ -24,7 +24,12 @@ This is an exploration, not a design. #14 is one piece of it (the routed arrow).
 `docs/planning/2026-12-10_11-06_SUPERB-three-measured-numbers-decide-local-vs-hosted/meta.json` plus one `tasks-<workstream>.json` per workstream, as of `master` at `21a2473`. A task names the backlog items it covers (`"sources": ["todo13", "plan-G1", "plan-G2", "plan-G3", "next5", "next6", "next7"]`). `meta.json` lists every source as key, universe, description and file, and the universe is a count:
 
 ```json
-["next", 37, "items of 'What to do next, in order' (2026-12-09 14:44)", "`docs/status/2026-12-09_14-44_load-sweeps-in-dashboard-aimeter-deploy-open.md`"]
+[
+  "next",
+  37,
+  "items of 'What to do next, in order' (2026-12-09 14:44)",
+  "`docs/status/2026-12-09_14-44_load-sweeps-in-dashboard-aimeter-deploy-open.md`"
+]
 ```
 
 Items without a task are ledger rows `[item, disposition, target, reason]`, with `question`, `done`, `declined`, `roadmap` or `rule` as the disposition. A validator in that repo refuses the plan unless every declared item is in a task or in the ledger, never both (`validate()` in `tools/plan_data.py`).
@@ -33,14 +38,14 @@ Items without a task are ledger rows `[item, disposition, target, reason]`, with
 
 Installed `docs-gates 36c8a7c`, 2026-12-10 16:48 CET, over the working tree of that repo: 22 unarchived reports, no `.docs-gates.json`. A point in time, the tree is being edited.
 
-| Command | Result |
-| --- | --- |
-| `docs-gates freshness . --audit-all` | 22 reports, 116 unharvested §f items, DRIFT |
-| `docs-gates freshness . --dump-items docs/status/2026-12-09_14-44_...md` | 0 open item(s) extracted |
-| `docs-gates routing .` | 22 reports, 0 unrouted open row(s) |
-| `docs-gates rows <plan.md>` | clean |
-| `docs-gates rows --strict <plan.md>` | every table UNTOUCHED |
-| `docs-gates rows --bare <plan.md>` | every data row BARE |
+| Command                                                                  | Result                                      |
+| ------------------------------------------------------------------------ | ------------------------------------------- |
+| `docs-gates freshness . --audit-all`                                     | 22 reports, 116 unharvested §f items, DRIFT |
+| `docs-gates freshness . --dump-items docs/status/2026-12-09_14-44_...md` | 0 open item(s) extracted                    |
+| `docs-gates routing .`                                                   | 22 reports, 0 unrouted open row(s)          |
+| `docs-gates rows <plan.md>`                                              | clean                                       |
+| `docs-gates rows --strict <plan.md>`                                     | every table UNTOUCHED                       |
+| `docs-gates rows --bare <plan.md>`                                       | every data row BARE                         |
 
 **A list the extractor never sees.** That report holds its next tasks as a numbered list of 50 items under `## 4. What to do next, in order`: no status marker, no checkbox, none struck. Its only `## f)` heading is "Done-verbatim check", one blockquote. Freshness extracts nothing and prints no WARN for the file. The WARNs fire on an `f`-shaped heading that misses the canon shape, on a report with no `## f)` heading at all, and on a §f section whose items are bullets (`internal/docsfreshness/nearmiss.go:23`, `:80-88`, `:105`). Routing skips the rows: `isOpenActionable` wants a status marker, an unticked checkbox or a `TODO`/`BLOCKED` cell (`internal/docsrouting/docsrouting.go:40-42`, `:135-141`).
 
