@@ -6,11 +6,27 @@ match the annotated git tags; anything after the newest tag sits under
 
 ## [Unreleased]
 
+### Added
+
+- **a static guard against parallel capture tests**: `TestNoParallelTestReachesCaptureOutput` in `internal/gatecli` builds a name-based call graph of the root module and fails on any test that calls `t.Parallel()` on a path to `gatecli.CaptureOutput` or `CaptureOutputWithTimeout`. The race detector sees that race only while two captures overlap, so the docspurge tests lived with it for two weeks; the guard's first run over the repo turned up a fifth, in `internal/docsannotate`, now serialized.
+
+- **the nix package build runs the whole root suite**: `buildGoModule`'s default checkPhase tests the `subPackages` only, which left `cmd/docs-gates` as the one package the flake's `package` check ever tested; the package now pins `checkPhase = go test ./...`, so all seventeen packages run in the sandbox.
+
 ### Fixed
 
 - **`docs-gates run` prints the offending line under every annotate finding**: the battery never passed `--verbose`, so the surface a session actually opens named a rule and a line number but never the words that violated it (26 arrow-only verdicts on quotaboard cost a detour a glance would have cut). The bare `annotate` verb stays one line per finding for scripts; `--verbose` remains the opt-in there. (#13)
 
 - **a malformed config refusal names line:column again**: the 2026-11-29 move to `encoding/json/v2` left the line:column decoration matching the v1 `json.SyntaxError`, so the FATAL line lost its `(line N, column M)` suffix. It now matches `*jsontext.SyntacticError` (`ByteOffset` is the offending byte's own index).
+
+- **the nix devShell and every flake check build again**: two root-level `inputs.erraudit.inputs.<dep>.url` overrides in `flake.nix` (added 2026-11-21) held two of erraudit's Go dependencies at revs that differ from erraudit's own lock. erraudit bakes every dependency into its go-modules fixed-output derivation, so the mismatch hashed `sha256-+kucVhyG…` against the pinned `sha256-xOh5adav…` and took `nix develop`, the `lychee`, `vulnix` and `nix-build` steps and three flake checks down with it. The overrides are gone, `nix flake update erraudit` re-locked `go-composable-business-types` (2169c6a2 to b06b8f56) and `go-ndjson` (2a150dbb to 96d0f337), and `flake.nix` and AGENTS.md say why those inputs are never overridden here.
+
+- **the erraudit-rev tripwire and the pre-commit check pass again**: the revs pinned in `scripts/check-erraudit-rev.sh` follow the lock again (erraudit `3daae9f3`, go-filewatcher `3c074add`, go-nix-helpers `7309f0df`, gogenfilter `052fc556`), pinned after the erraudit checks and the package build passed on that rev.
+
+- **`golangci-drift` passes again**: CI's `golangci-lint-action` follows the nixpkgs pin (v2.15.0 to v2.16.0, moved by a lockfile rewrite); the dead `isStruckItem` that the newer linter flagged in `internal/docsfreshness/reports.go` is deleted.
+
+- **`ruff-check-fix` passes again**: `scripts/citation-sweep.py` and `scripts/replay-verify.py` are executable again, and the `git` call in `replay-verify.py` declares its ignored exit status (`check=False`).
+
+- **`test-race` passes again**: the docspurge tests that captured output under `t.Parallel()` are serialized (2026-12-11); the guard above covers the fifth.
 
 ### Changed
 
