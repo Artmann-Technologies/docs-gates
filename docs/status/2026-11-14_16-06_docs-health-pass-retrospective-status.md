@@ -117,24 +117,24 @@ GitHub (branch ahead 6, unpushed — per repo rule).
 The board IS the routed backlog (TODO_LIST §1–§8, 40+ open rows); the
 top of it, as of this session's close:
 
-| #  | Item                                                                                 | Routes to             |
-| -- | ------------------------------------------------------------------------------------ | --------------------- |
-| 1  | Owner: push the 6-ahead docs-gates train (restore + audit + close)                   | this repo, one push   |
-| 2  | Owner: v0.3.1 cut ruling (land-parity fix rides it; cmdguard pin follows)            | TODO_LIST 4b          |
-| 3  | Owner: cross-repo pushes (erraudit f5a40b3a, BuildFlow train)                        | TODO_LIST 4b          |
-| 4  | Watch first CI run of test (race) on 9005c5d-class pushes                            | TODO_LIST 6           |
-| 5  | SystemNix float/deploy/switch window                                                 | TODO_LIST 3           |
-| 6  | pbx-artmann pin bump off v0.1.0                                                      | TODO_LIST 3           |
-| 7  | Purge verdict-tail tool fix (§e.4)                                                   | TODO_LIST 5 candidate |
-| 8  | Refusal `--` matcher + near-bar push hints (§e.2-3)                                  | TODO_LIST 5           |
-| 9  | Carrier tests + FATAL UX trio + refusal UX                                           | TODO_LIST 5           |
-| 10 | Land-parity parity golden + --clear-stamp + provider hints                           | TODO_LIST 5           |
-| 11 | Consumer-facing "adopting docs-gates" README section                                 | TODO_LIST 5           |
-| 12 | Investigate the io-surface regression (+962%); the adoption ruling rides TODO_LIST 4 | TODO_LIST 6           |
-| 13 | Arm local pre-commit hooks (still unexercised)                                       | TODO_LIST 6           |
-| 14 | Tripwire generalization to master-tracking inputs                                    | TODO_LIST 6           |
-| 15 | skill↔repo archive-canon reconciliation (crush-config lesson)                        | §e.5 above            |
-| 16 | AGENTS distill decision for this session's three lessons                             | TODO_LIST 6           |
+| #      | Item                                                                                                                                                                                                                            | Routes to             |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| ~~1~~  | ~~Owner: push the 6-ahead docs-gates train (restore + audit + close)~~ done: the train reached origin/main (fb35564, that day's docs commit, is an ancestor of origin/main, checked 2026-12-12)                                 | this repo, one push   |
+| ~~2~~  | ~~Owner: v0.3.1 cut ruling (land-parity fix rides it; cmdguard pin follows)~~ done: tag `v0.3.1` was cut 2026-11-14 and cmdguard's pin has since moved on (v0.6.0)                                                              | TODO_LIST 4b          |
+| ~~3~~  | ~~Owner: cross-repo pushes (erraudit f5a40b3a, BuildFlow train)~~ done: erraudit f5a40b3a sits on erraudit's origin master and the BuildFlow fix train was pushed (1d474a028), checked 2026-12-12                               | TODO_LIST 4b          |
+| ~~4~~  | ~~Watch first CI run of test (race) on 9005c5d-class pushes~~ done: CI runs the test (race) step green on later pushes (the go job passed on 8357a8f, run 49023228194)                                                          | TODO_LIST 6           |
+| ~~5~~  | ~~SystemNix float/deploy/switch window~~ routed to TODO_LIST.md section 3, the "Float SystemNix to the hardened flake" row (the deploy and switch rows sit beside it)                                                           | TODO_LIST 3           |
+| ~~6~~  | ~~pbx-artmann pin bump off v0.1.0~~ done: pbx-artmann bumped to v0.5.0 on 2026-11-23 (their commit 8f7ac739, on their origin master)                                                                                            | TODO_LIST 3           |
+| ~~7~~  | ~~Purge verdict-tail tool fix (§e.4)~~ done: the purge collector keeps the verdict tail after the strike pair and safe-strike's --purge mode strikes and purges in one pass (the 2026-12-12 purge bullets carry their verdicts) | TODO_LIST 5 candidate |
+| 8      | Refusal `--` matcher + near-bar push hints (§e.2-3)                                                                                                                                                                             | TODO_LIST 5           |
+| ~~9~~  | ~~Carrier tests + FATAL UX trio + refusal UX~~ done: tag `v0.3.1` carries it (the carrier tests, the FATAL UX trio and the refusal UX)                                                                                          | TODO_LIST 5           |
+| ~~10~~ | ~~Land-parity parity golden + --clear-stamp + provider hints~~ done at `d2ced1f`: the land-parity goldens; --clear-stamp landed at a8c2cff and the pinned provider hint at 88b04d1, all inside tag `v0.3.1`                     | TODO_LIST 5           |
+| ~~11~~ | ~~Consumer-facing "adopting docs-gates" README section~~ done: tag `v0.3.1` carries it (the README adopting section)                                                                                                            | TODO_LIST 5           |
+| ~~12~~ | ~~Investigate the io-surface regression (+962%); the adoption ruling rides TODO_LIST 4~~ routed to TODO_LIST.md section 6, the "Investigate the io-surface regression" row                                                      | TODO_LIST 6           |
+| ~~13~~ | ~~Arm local pre-commit hooks (still unexercised)~~ done: hooks armed and the docs-battery pre-commit leg ran end to end (CHANGELOG v0.6.0 purge bullet, tag `v0.6.0`)                                                           | TODO_LIST 6           |
+| ~~14~~ | ~~Tripwire generalization to master-tracking inputs~~ done at `1ab5d32`: the tripwire pins every master-tracking input (erraudit, go-filewatcher, go-nix-helpers, gogenfilter)                                                  | TODO_LIST 6           |
+| ~~15~~ | ~~skill↔repo archive-canon reconciliation (crush-config lesson)~~ decided: accepted, freshness owns that jurisdiction (AGENTS.md, the rows note)                                                                                | §e.5 above            |
+| ~~16~~ | ~~AGENTS distill decision for this session's three lessons~~ done at `39bed4d`: the AGENTS.md distill to the 220-line budget settled where the three lessons live                                                               | TODO_LIST 6           |
 
 ## g) Questions I can NOT figure out myself
 
