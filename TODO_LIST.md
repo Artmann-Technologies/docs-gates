@@ -167,7 +167,7 @@ owner questions in §5.
 | Clear the flake nits: the two statix repeated-key warnings (`flake.nix:4` and `flake.nix:107`) and the `maintainers` attribute flake-meta-checker misses in the meta block (needs the owner's handle)                                                                                | 🔴 `TODO` | P3       | S      | 12-12 20-02 report §f.18 |
 | Read the govulncheck warnings (14, led by GO-2026-7038 in encoding/json): bump the Go pins or record them as toolchain-level                                                                                                                                                         | 🔴 `TODO` | P3       | S      | 12-12 20-02 report §f.19 |
 
-## 15) Pulled from the 2026-11-12..11-23 ledgers by the 2026-12-12 cadence ritual (the items no verdict and no row covered)
+## 15) Pulled by the 2026-12-12 cadence ritual: the 2026-11-12..11-23 ledger items no verdict and no row covered, plus one row the ritual exposed
 
 | Task                                                                                                                                                                                         | Status      | Priority | Effort | Evidence                    |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------- | ------ | --------------------------- |
