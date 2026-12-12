@@ -102,14 +102,14 @@ documented ritual, tripwire green before and after.
 ## 7) Next up (candidate board, owner-filtered)
 
 - ~~Verify the agents gate's CHANGELOG/FEATURES/README rows are complete
-  and honest (daemon-committed, unreviewed).~~ routed to TODO_LIST.md section 9, the "Fleet `agents_enforce` flip: flip to `true` one week after the release" row
+  and honest (daemon-committed, unreviewed).~~ done at `2809eab`: FEATURES coverage completed for the vocabulary and agents gates with the battery count fixed, the review the item asked for
 - ~~Release train: cut v0.3.0 (eight-issue wave + vocabulary + agents
-  gates, parity re-pins).~~ routed to TODO_LIST.md section 11, the "Land the BuildFlow#115 fix for the `nix-flake-update` blind repairer" row
+  gates, parity re-pins).~~ done: tag `v0.5.0` carries it (the eight-issue wave plus the vocabulary and agents gates cut as v0.5.0 on 2026-11-23; the v0.3.0 name was already tagged on 2026-11-12)
 - ~~Decide the enforce flips for this repo: `vocabulary_enforce`,
-  `agents_enforce`.~~ done: both owner-gated trains pushed, the pbx-artmann and go-taskqueue commits ride origin master in their sibling checkouts, verified with git branch --contains
-- ~~go-taskqueue: adopt the `annotate_corpus` knob (draft exists).~~ routed to TODO_LIST.md section 3, the "run the switch so the per-process golangci analysis-cache wrapper goes live" row
+  `agents_enforce`.~~ done at `92a7151`: vocabulary_enforce and agents_enforce flipped true in .docs-gates.json, the battery proven exit-0 under enforcement first
+- ~~go-taskqueue: adopt the `annotate_corpus` knob (draft exists).~~ done: go-taskqueue flipped the annotate gate on via the annotate_corpus unarchived scope with a measured 144 ratchet, its commit verified in the sibling checkout and origin master carries it
 - ~~go-verdict: relocate the OUT_OF_SCOPE prose so the vocabulary gate
-  goes green under enforcement.~~ done: both ratchets drained, pbx-artmann's audit_max and go-taskqueue's annotate_max each sit at 0 in their sibling configs, down from the measured 95 and 144
+  goes green under enforcement.~~ decided: no-op, the OUT_OF_SCOPE prose already sits inside go-verdict's status legend section so the gate is already green under enforcement and nothing needed to move
 - ~~Archive-ritual helper verb candidate: banner + git mv as one gated
   command (dry-run default, like purge).~~ done at `473cc46`: the archive verb landed as the fourteenth verb, banner plus git mv for zero-open reports with dry-run default and six tests
 - ~~BuildFlow upstream: the lockfile-rewrite repair damage is now a

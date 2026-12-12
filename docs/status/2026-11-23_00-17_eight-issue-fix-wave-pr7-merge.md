@@ -64,28 +64,28 @@ item #1). Not a regression: the session produced the 16th report.
 ## Next up (plain list, deliberately unharvested — see questions)
 
 1. ~~Archive ritual: oldest reports (11-05 era) → archived/ after
-   check-rows verifies every item struck/routed; battery re-green.~~ routed to TODO_LIST.md section 9, the "Fleet `agents_enforce` flip: flip to `true` one week after the release" row
+   check-rows verifies every item struck/routed; battery re-green.~~ done at `b0987e7`: the eight 11-05/11-06 era reports bannered and moved to archived after an audit-all proof of 0 unharvested, battery 10/10 after
 2. ~~Close issues #2–#11 with terse evidence comments (commits named in
    the table above) once gh API returns; verify CI on main (go /
-   provider / dogfood) for the pushed train.~~ routed to TODO_LIST.md section 11, the "Land the BuildFlow#115 fix for the `nix-flake-update` blind repairer" row
-3. ~~Push 11b8bc9 + 46a1b59 (with the report).~~ done: both owner-gated trains pushed, the pbx-artmann and go-taskqueue commits ride origin master in their sibling checkouts, verified with git branch --contains
+   provider / dogfood) for the pushed train.~~ decided: the owner closed issues #2 to #11 himself at 23:05Z, gh confirms all eight CLOSED, and the pushed train verified CI success on b0987e7 and 443a065 (the 11-23 02-39 report, sections 1 and 2)
+3. ~~Push 11b8bc9 + 46a1b59 (with the report).~~ done at `46a1b59`: the vocabulary tokenRe fix and the AGENTS.md memory commit are both ancestors of origin/main, pushed by the daemon past f9965c4
 4. ~~nextd: mark the docs-gates items done IF the queue tracks this org
-   (Artmann-Technologies is not a LarsArtmann/* repo — verify first).~~ routed to TODO_LIST.md section 3, the "run the switch so the per-process golangci analysis-cache wrapper goes live" row
+   (Artmann-Technologies is not a LarsArtmann/* repo — verify first).~~ decided: the nextd queue tracks zero docs-gates items and the eight closures registered as drift-closed, so there was nothing to mark there (the 11-23 02-39 report, section 2)
 5. ~~Fleet rollout decisions: vocabulary_enforce flip timing;
-   annotate_corpus adoption for go-taskqueue (drop its skip_gates).~~ done: both ratchets drained, pbx-artmann's audit_max and go-taskqueue's annotate_max each sit at 0 in their sibling configs, down from the measured 95 and 144
+   annotate_corpus adoption for go-taskqueue (drop its skip_gates).~~ decided: both calls landed same-day, vocabulary_enforce and agents_enforce true here at commit 92a7151 and go-taskqueue adopted the annotate_corpus knob (the 11-23 05-40 report, sections 2 and 3)
 6. ~~go-verdict: move the OUT_OF_SCOPE prose definition under its
    "## Status legend" heading so the vocabulary gate judges it as
    legend, not usage (their file, their call — the INFO lines already
-   name the asymmetry).~~ done at `473cc46`: the archive verb landed as the fourteenth verb, banner plus git mv for zero-open reports with dry-run default and six tests
+   name the asymmetry).~~ decided: no-op, the OUT_OF_SCOPE prose already sits inside go-verdict's status legend section so the vocabulary gate is green and enforcement changes nothing (the 11-23 05-40 report, section 4)
 7. ~~io-surface / timesheets / storbi: re-run their batteries to feel
-   #9/#5/#3 land on the corpora that paid for the fixes.~~ done at `b65a611`: the blind-repair live repro draft landed here and BuildFlow issue 115 was filed upstream with it, issue state closed since 2026-11-27
+   #9/#5/#3 land on the corpora that paid for the fixes.~~ done: timesheets ran a docs-health drain archiving 14 reports on 2026-12-11 and storbi logged all nine gates green on 2026-11-27, both sibling commits post-v0.5.0; io-surface shows no verifiable re-run
 8. ~~Consider an ARCHIVE ritual helper verb (the manual git-mv + banner
-   dance is the last un-tooled ritual) — candidate for TODO_LIST.~~ done at `a1a95f2`: struck the erraudit AGENTS-note incident row as done by reference, their AGENTS.md landed the nix-hash-fix remedy on 2026-11-14
+   dance is the last un-tooled ritual) — candidate for TODO_LIST.~~ done at `473cc46`: the archive verb landed as the fourteenth verb, banner plus git mv for zero-open reports with dry-run default and six tests
 9. ~~FEATURES.md of this repo: prose-only sections today; if it ever
    grows status tables, give it a "## Status legend" or the vocabulary
-   gate stays SKIP (honest, but worth a decision).~~ done at `d0f8270`: the flake.nix pre-commit leg now runs `scripts/check-erraudit-rev.sh` whenever `flake.lock` is staged, bash and jq only, sandbox-safe
+   gate stays SKIP (honest, but worth a decision).~~ decided: FEATURES.md grew its verb matrix table without a Status column, so the vocabulary gate has no status tokens to judge there and no Status legend section was needed
 10. ~~CHANGELOG cut + version bump when the owner wants a release train
-    (nine-gate battery is the headline).~~ decided: the golangci-lint-analysis session caches were purged and both LSPs restarted with clean diagnostics after (the 11-23 05-40 report, section 2)
+    (nine-gate battery is the headline).~~ done: tag `v0.5.0` carries it (the CHANGELOG v0.5.0 section cut the release train with the ten-gate battery as headline, both tags pushed at commit 34c7c5f and proxy-indexed)
 
 ## Session metrics
 
