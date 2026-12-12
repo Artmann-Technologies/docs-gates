@@ -403,3 +403,13 @@ rule where one is needed, this file keeps the detail.
   synthetic repo makes verdict-hash evidence red by construction.
 - **Variables named `s` fail varnamelen once their scope grows**
   (docsstrike paid it).
+
+## 2026-12-12 — three 2026-11-14 near-misses, relocated from the 18-31 report
+
+The 2026-11-14 18-31 self-review report (section d) carries these three
+narratives; its next-step 22 asked for them to live here as well. Moved
+verbatim by the 2026-12-12 cadence ritual:
+
+1. **CHANGELOG purge-bullet data-loss near-miss**: my first v0.3.1 cut draft REPLACED the [Unreleased] section with text that silently DROPPED the seven historical purge bullets (a replace that deletes memory). Saved ONLY by the edit tool's mtime guard tripping. I then rewrote the cut via python with byte-precise anchors preserving every bullet. A replace that drops existing lines without carrying their content is the exact anti-pattern the memory rules name; I almost did it anyway.
+2. **AGENTS.md glue corruption (twice)**: trimming to the 220-line cap, my blank-line removals GLUED bullet pairs together (`…reinstall.- **The nix-fmt…`) — corrupted markdown committed to the tree before I noticed via grep. Repaired with a split pass, but the corruption existed in the working tree across several edits. Blind trimming against a numeric budget is how this happened.
+3. **provider_test.go split catastrophe**: my cut() helper's end marker resolved BEFORE the start marker → duplicated `TestHealthCheckReportsMissingBinary` and an empty hints_test.go. Repaired by hand, but the split generator had no ordering assertion — a one-line `assert j > i` would have prevented it.
