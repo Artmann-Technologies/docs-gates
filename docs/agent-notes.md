@@ -358,3 +358,46 @@ was shifted by the T2 living-doc edits; the pre-flight showed the
 candidate BINDING that exact item (item 37 of the 15-52 report), SAFE,
 landed — the routed row re-bound legitimately instead of gaining a
 skip marker.
+
+## 2026-12-12 — second AGENTS.md distill (relocation, nothing deleted)
+
+The buildflow go-structure-linter bar is 220 lines and AGENTS.md stood at
+264 after the BuildFlow repair session. The entries below moved here
+unchanged or shortened only in their lead sentence; AGENTS.md keeps the
+rule where one is needed, this file keeps the detail.
+
+- **Config decode errors are `*jsontext.SyntacticError`** (json/v2 since
+  2026-11-29): `ByteOffset` is the offending byte's index. The line:column
+  decoration matches the v2 type only; the v1 match is dead code that
+  keeps `TestLoadParseRefusalNamesLineColumn` red.
+- **`routed` counts as a rule-A marker** (#3): docsrouting treats a struck
+  routed row as closed; markers_test pins both contracts.
+- **Near-miss §f headings WARN on gate STDOUT** (#9): the canon-rejected
+  `## §f` shape fires `WarnSectionFNearMiss` in freshness/audit-all/routing
+  — stdout, because the battery swallows a PASS row's stderr.
+- **The purge collector refuses struck rows whose status cell reads
+  OPEN** (#10): `IsOpenCell`/`IsDoneCell` are the shared predicates;
+  refusal = exit 2, nothing written.
+- **The tokenizer splits tokens on `/`** (#5): a split spelling of a
+  slash-joined token BINDS; path-like tokens match as segments (no
+  golden moved — the parity corpus carries none).
+- **`annotate_corpus`** mirrors `audit_corpus` ("all" default /
+  "unarchived" drops the archived subdir) — validateCorpus guards both.
+- **The routed-arrow readings, measured** (#14): strict flagged 41 true
+  routes on crm, loose flags 7 arrows that name no findable row. Under
+  EXACT a purged or parked row keeps its arrows valid, and the arrow
+  shapes are the bold `**→ …**` marker and `→ routed` (a prose pipeline
+  arrow is no route).
+- **The pre-flight refusal is a lowercased substring test**, so a
+  rewrapped removed line still collides with its `--replace` target.
+- **The deadline that hid three red checks** (2026-12-11): the 10m
+  `nix-build` deadline fired on a host at load 145 while
+  `erraudit-rev`, `pre-commit-check` and `golangci-drift` were red behind
+  it. Read the check log, not the rc: one `ok` line is not a suite.
+- **The override repair, in full**: drop the override, run `nix flake
+  update erraudit`, compare the subtree with erraudit's own `flake.lock`.
+  `nixpkgs.follows` is harmless only while both pins carry the same
+  `go_1_27` derivation. A green build on a host that already holds the
+  expected store path proves nothing.
+- **The docs-battery leg is devShell-ONLY** because the sandbox's
+  synthetic repo makes verdict-hash evidence red by construction.
