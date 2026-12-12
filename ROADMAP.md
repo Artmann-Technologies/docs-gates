@@ -161,3 +161,7 @@ Small tooling ideas surfaced by the same-line freshness bar replay — unschedul
 
 - A freshness summary line per replay (`closed: X done · Y routed · W not-do`), the upstream-notes proposal (12-11 15-37 report §f.17).
 - Report how many loose routes were verified by their own vocabulary per replay, so arrows can be tightened to quoted titles over time (12-11 15-37 report §f.18).
+
+## BuildFlow repair follow-up ideas (2026-12-12)
+
+- Make the vulnix step scan a built flake output instead of a `./result` link: without that link the step is a no-op, with it the scan carries 17 advisories in build-tool derivations (binutils, bison, gcc) that only a channel bump clears (foreign-repo fuel, no BuildFlow issue tracks it yet; 12-12 20-02 report §f.20).
