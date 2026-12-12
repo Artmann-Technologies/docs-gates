@@ -73,7 +73,7 @@ zero-install.
 
 ## Adopting docs-gates
 
-A repo adopts in three steps; [cmdguard](https://github.com/Artmann-Technologies/cmdguard)
+A repo adopts in three steps; [cmdguard](https://github.com/LarsArtmann/cmdguard)
 is the worked example — its adoption is exactly this section, verbatim.
 
 **1. Run the battery once.** No config needed: the defaults are the
