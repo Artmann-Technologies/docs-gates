@@ -169,6 +169,12 @@ usage_test.go.
   and `golangci-drift`). After any `buildflow … --fix`, read
   `git diff flake.lock`: the repair phase runs a bare `nix flake update`,
   which can move nixpkgs and open `golangci-drift`.
+- **`buildGoModule`'s default checkPhase tests the `subPackages` only**
+  (found 2026-12-12): with `subPackages = [ "cmd/docs-gates" ]` the package
+  build ran one package's tests and called itself the test gate. The
+  package now pins its own `checkPhase` (`go test ./...`); drop that
+  override and the seventeen `internal/` suites silently leave the nix
+  build. Read the check log, not the rc: one `ok` line is not a suite.
 - **`buildflow format` does NOT cover golangci fmt** (golines/gci) —
   finish with `nix develop -c golangci-lint fmt ./...` and re-run the
   drill. **Pre-commit stashes unstaged edits** — stage every ritual edit

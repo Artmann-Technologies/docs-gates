@@ -237,7 +237,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         {
-          # buildGoModule's default checkPhase runs `go test ./...` — the
+          # The package's own checkPhase runs the whole root suite — the
           # package build IS the test gate, stdlib-only suites included.
           package = self.packages.${system}.docs-gates;
 
