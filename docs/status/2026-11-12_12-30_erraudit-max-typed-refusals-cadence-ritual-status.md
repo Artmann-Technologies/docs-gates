@@ -221,82 +221,82 @@ repeat until everything works.
 Sorted roughly by impact; owner-gated and blocked items marked. Most of
 these are ROADMAP fuel, not promises.
 
-1. Execute the cadence ritual for THIS report (it re-crosses 16 > 15 on
+1. ~~Execute the cadence ritual for THIS report (it re-crosses 16 > 15 on
    daemon commit): pre-archive one more report or get the policy answer
-   (g-1) first.
-2. Decide the `max_unarchived` policy: raise threshold vs
-   archive-on-report cadence vs keep ritual churn (g-1).
-3. Wire `erraudit lint ./... --max` as a standing gate — flake check
+   (g-1) first.~~ done: the 2026-12-12 cadence ritual drained this ledger (the 12-12 20-02 report's addendum)
+2. ~~Decide the `max_unarchived` policy: raise threshold vs
+   archive-on-report cadence vs keep ritual churn (g-1).~~ routed to TODO_LIST.md section 4b, the "Cadence policy ruling: every new status report re-crosses max_unarchived 15" row
+3. ~~Wire `erraudit lint ./... --max` as a standing gate — flake check
    `erraudit-max` (red-control: plant a generic-return, prove red) +
-   devShell Commands entry (g-2).
-4. Add direct carrier tests: `errors.AsType` classification round-trips
+   devShell Commands entry (g-2).~~ routed to TODO_LIST.md section 4b, the "erraudit --max enforcement ruling: standing flake check" row
+4. ~~Add direct carrier tests: `errors.AsType` classification round-trips
    for `loadError` (step+path+cause), `missingAnchorError` (scope),
-   `strikeInputsError` (kind+opener).
-5. Add byte-exact `Error()` table tests for all three carriers (pin the
-   FATAL contract explicitly, not transitively).
-6. HARVEST the 07:33 report's 50-item §f ledger into TODO_LIST (manual —
-   header invisible to the extractor).
-7. HARVEST THIS report's §f into TODO_LIST (docs-health HARVEST).
-8. Normalize the status-report §f header shape so ledgers become
-   freshness-visible (extractor vs template — pick ONE definition).
+   `strikeInputsError` (kind+opener).~~ done: tag `v0.3.1` carries it (typed refusal carriers got errors.AsType classification round-trips for loadError, missingAnchorError and strikeInputsError)
+5. ~~Add byte-exact `Error()` table tests for all three carriers (pin the
+   FATAL contract explicitly, not transitively).~~ done: tag `v0.3.1` carries it (byte-exact Error() table tests pin all three carriers: TestLoadErrorMessageBytes, TestMissingAnchorErrorMessageBytes, TestStrikeInputsErrorMessageBytes)
+6. ~~HARVEST the 07:33 report's 50-item §f ledger into TODO_LIST (manual —
+   header invisible to the extractor).~~ done at `2cb4076`: the harvest diff adds the 07-33 report rows to TODO_LIST.md (release-claim ruling, freshness refusal UX, safe-strike UX and more)
+7. ~~HARVEST THIS report's §f into TODO_LIST (docs-health HARVEST).~~ done at `2cb4076`: the harvest diff adds this report's rows to TODO_LIST.md (cadence policy, --max enforcement, carrier tests, FATAL UX trio, duplicates-implicit)
+8. ~~Normalize the status-report §f header shape so ledgers become
+   freshness-visible (extractor vs template — pick ONE definition).~~ routed to ROADMAP.md, the "Status-report ledger shape" bullet
 9. ~~Answer §g-1 of 07:33: release-ownership/claim protocol after the~~ done — answered — v0.2.0 and v0.3.0 cut; the claim-protocol ruling rides TODO_LIST 4b
    ~~two-session v0.2.0 tag collision (OWNER).~~
 10. ~~Answer §g-2 of 07:33: v0.2.1 fast-follow for the tag's stale README~~ done — resolved — v0.3.0 (eb2fa6b) republished clean docs
     ~~line vs ride to next MINOR (OWNER).~~
-11. Answer §g-3 of 07:33 + g-3 here: which SURFACED ruling first <!-- fresh:skip: routed — the ruling rows live in TODO §4/§4b; the 11-24 plan T8 decision sheet sequences them -->
-    (OWNER).
+11. ~~Answer §g-3 of 07:33 + g-3 here: which SURFACED ruling first <!-- fresh:skip: routed — the ruling rows live in TODO §4/§4b; the 11-24 plan T8 decision sheet sequences them -->
+    (OWNER).~~ routed to TODO_LIST.md section 4, the "Decide battery adoption on hosts" row
 12. ~~Ruling: dependabot PR #1 (owner-gated).~~ done at `c8e8fbc`
-13. Ruling: D1 (owner-gated). **→ routed TODO_LIST 4 (D1 row), the "Decide battery adoption on hosts" row**
+13. ~~Ruling: D1 (owner-gated). **→ routed TODO_LIST 4 (D1 row), the "Decide battery adoption on hosts" row**~~ routed to TODO_LIST.md section 4, the "Decide battery adoption on hosts" row
 14. ~~Ruling: D2 (owner-gated).~~ done at `1502031` — the root floor is 1.27 and AGENTS carries the one-floor sentence; the TODO_LIST row purged to CHANGELOG 2026-11-25
-15. Ruling: io-surface adoption (owner-gated). **→ routed TODO_LIST 4 (io-surface adoption row), the "io-surface adoption into docs-gates" row**
-16. Push erraudit `5c841cf2` upstream, then bump this repo's flake input +
+15. ~~Ruling: io-surface adoption (owner-gated). **→ routed TODO_LIST 4 (io-surface adoption row), the "io-surface adoption into docs-gates" row**~~ routed to TODO_LIST.md section 4, the "io-surface adoption into docs-gates" row
+16. ~~Push erraudit `5c841cf2` upstream, then bump this repo's flake input +
     re-pin `scripts/check-erraudit-rev.sh` expected_rev (run the erraudit
     checks on the new rev first) — TODO_LIST line 54 (blocked on
-    erraudit repo).
-17. Arm pre-commit hooks locally: `git config --unset core.hooksPath`,
-    verify the nolint-audit + docs-battery legs install and fire.
-18. Evaluate an erraudit CI leg (needs the binary on runners; private
+    erraudit repo).~~ done at `257505d`: restore of the verified flake lock and a working rev tripwire; 5c841cf2 sits on erraudit origin/master and this flake pins a newer descendant rev
+17. ~~Arm pre-commit hooks locally: `git config --unset core.hooksPath`,
+    verify the nolint-audit + docs-battery legs install and fire.~~ verified core.hooksPath points at .git/hooks and the generated pre-commit hook is present; the CHANGELOG purge row records the end-to-end docs-battery run on `b152739`
+18. ~~Evaluate an erraudit CI leg (needs the binary on runners; private
     input today) — decide public-launcher vs local-only posture, record
-    it.
-19. Decide whether pkg/provider gets ANY erraudit gate (currently
-    nothing pins its clean `--max`).
-20. Config FATAL UX: surface `json.SyntaxError` offset as line:column in
-    the parse refusal.
-21. Purge FATAL UX: missing-anchor refusal names the nearest heading line
-    number.
-22. Strike FATAL UX: missing `--row`/`--verdict` refusal prints a correct
-    example invocation.
-23. Add an out-of-range enum test (construct an invalid `loadStep`/
+    it.~~ decided: local-only posture; ROADMAP.md Non-goals rules public-repo erraudit tooling out of README/CI (the flake input is private git+ssh by design)
+19. ~~Decide whether pkg/provider gets ANY erraudit gate (currently
+    nothing pins its clean `--max`).~~ decided: pkg/provider stays outside the erraudit gates by contract (flake.nix nolint-audit comment: module-scoped, provider carries no erraudit directives)
+20. ~~Config FATAL UX: surface `json.SyntaxError` offset as line:column in
+    the parse refusal.~~ done: tag `v0.3.1` carries it (a malformed config names the decoder byte offset as line:column; syntaxError and byteLineColumn live in internal/config)
+21. ~~Purge FATAL UX: missing-anchor refusal names the nearest heading line
+    number.~~ done: tag `v0.3.1` carries it (the purge missing-anchor refusal names the nearest same-level heading line; locateAnchors feeds nearestH2 and nearestH3)
+22. ~~Strike FATAL UX: missing `--row`/`--verdict` refusal prints a correct
+    example invocation.~~ done: tag `v0.3.1` carries it (strike missing-input refusals print the retypable docs-strike example with a leading-word-free verdict)
+23. ~~Add an out-of-range enum test (construct an invalid `loadStep`/
     `anchorScope`/`strikeRefusal` via unsafe cast or internal constructor)
-    pinning the loud default branch (tiny, optional).
-24. Split the AGENTS.md erraudit bullet into a dedicated subsection <!-- fresh:skip: declined — AGENTS.md sits over its 220-line ceiling; plan T11 distills instead of splitting -->
-    (scanability).
+    pinning the loud default branch (tiny, optional).~~ done: tag `v0.3.1` carries it (the carrier bullet names loud out-of-range defaults; loud default cases exist for loadStep, strikeRefusal and anchorScope)
+24. ~~Split the AGENTS.md erraudit bullet into a dedicated subsection <!-- fresh:skip: declined — AGENTS.md sits over its 220-line ceiling; plan T11 distills instead of splitting -->
+    (scanability).~~ decided: declined, overtaken by the AGENTS distill at `39bed4d` (docs(agents): distill AGENTS.md to the 220-line budget; the 11-14 16-02 harvest ledger)
 25. erraudit repo (own): quiet the "promoting directory to package
     pattern" notice under scripted use.
-26. erraudit repo (own): consider emitting the live directive count in a
+26. ~~erraudit repo (own): consider emitting the live directive count in a
     machine-readable form so the AGENTS count line can be checked, not
-    retyped.
-27. docs-freshness (own): pre-flight special-case structural repeat
+    retyped.~~ verified erraudit ships nolint-audit --audit-format json (sibling checkout) and AGENTS.md forbids retyped directive counts since `05c4870`
+27. ~~docs-freshness (own): pre-flight special-case structural repeat
     headings (`### Changed` second copy) so `--duplicates` is implicit
-    for them.
-28. Keep the release ritual: next tag must cut the now-non-empty
-    `[Unreleased]`; nested provider tag rides the same commit.
-29. After any HARVEST lands: re-run the dogfood battery BEFORE the commit
+    for them.~~ done: tag `v0.3.1` carries it (a repeated structural heading models as an implicit --duplicates; structuralRepeat gate in the v0.3.1 preflight_refusals.go)
+28. ~~Keep the release ritual: next tag must cut the now-non-empty
+    `[Unreleased]`; nested provider tag rides the same commit.~~ verified every later release cut its [Unreleased] into a dated CHANGELOG heading and nested provider tags ride the same pushes (latest tag `v0.6.0`)
+29. ~~After any HARVEST lands: re-run the dogfood battery BEFORE the commit
     (the docs-battery pre-commit leg would do it if hooks were armed —
-    see 17).
-30. Record the typed-refusal pattern as the convention for ALL future
+    see 17).~~ not-do: docs/agent-notes.md, Non-obvious facts (paid for), carries the standing rule (pre-flight before any living-docs edit batch, then the dogfood battery before the commit)
+30. ~~Record the typed-refusal pattern as the convention for ALL future
     refusals (AGENTS bullet exists; verify the next new refusal follows
-    it).
+    it).~~ done at `afe7eab`: the AGENTS.md Critical constraints bullet records the typed refusal carrier convention (unexported struct, newXxxError, Unwrap, error return kept)
 31. Consider `--max --disable generic_return` posture docs: if a genuine
     FP ever appears (identity-callback class), the disable is per-module
     and must be recorded, not silent (skill canon).
-32. CI visibility: make a red dogfood row louder (job summary step or
+32. ~~CI visibility: make a red dogfood row louder (job summary step or
     annotation) so "docs ritual due" is unmistakable in the PR/branch
-    view.
-33. Process: one status report per train (two same-day reports inflated <!-- fresh:skip: folded into the cadence-policy ruling row (TODO §4b) and the T8 sheet -->
-    the archive corpus today).
-34. Archived-banner pointers: make "owning sections live in TODO_LIST §N
-    and ROADMAP.md" specific (§ numbers) at the next archive.
+    view.~~ routed to TODO_LIST.md section 12, the "CI visibility trio: make a red dogfood row loud" row
+33. ~~Process: one status report per train (two same-day reports inflated <!-- fresh:skip: folded into the cadence-policy ruling row (TODO §4b) and the T8 sheet -->
+    the archive corpus today).~~ routed to TODO_LIST.md section 4b, the "raise the threshold, adopt archive-on-report cadence" row
+34. ~~Archived-banner pointers: make "owning sections live in TODO_LIST §N
+    and ROADMAP.md" specific (§ numbers) at the next archive.~~ routed to TODO_LIST.md section 12, the "docsarchive: the archived banner should name the owning TODO_LIST/ROADMAP" row
 35. TODO_LIST bookkeeping: completed ad-hoc work (this train) had no
     board row — decide whether ad-hoc trains get struck-row records or
     CHANGELOG-only records is the accepted bookkeeping.
@@ -306,40 +306,40 @@ these are ROADMAP fuel, not promises.
 37. ROADMAP fuel: one typed FATAL seam across gatecli (`FatalUsage` +
     config FATALs + carrier Error()) — large, only if refusal taxonomy
     keeps growing.
-38. ROADMAP fuel: config parse refusals could carry the offending JSON
+38. ~~ROADMAP fuel: config parse refusals could carry the offending JSON
     key (decoded from `json.UnmarshalTypeError.Field`) — structured
-    carrier already has the slot shape for it.
-39. Verify AGENTS claims after the next erraudit input bump: directive
-    count line (16 today) + rev — the docs-health VERIFY pass.
-40. Dependabot posture: grouped weekly PRs will keep arriving; the
-    ruling in 12 sets the triage template.
-41. Keep `golangci-drift` + `go-floors` checks in mind for the next
-    golangci action bump (existing checks; no action until then).
-42. When CHANGELOG's `[Unreleased]` grows further, re-run pre-flight per
-    batch (standing rule; noted so it isn't forgotten at cut time).
-43. Provider note for the next release train: provider strict-decoder
+    carrier already has the slot shape for it.~~ done at `36c8a7c`: the config decoder moved to encoding/json/v2, whose wrong-typed-value error names the JSON pointer (/audit_max in a planted config, checked 2026-12-12)
+39. ~~Verify AGENTS claims after the next erraudit input bump: directive
+    count line (16 today) + rev — the docs-health VERIFY pass.~~ done at `05c4870`: the AGENTS directive-count claim became run-nolint-audit-yourself (nothing hand-retyped to drift); the rev claim rides the erraudit-rev tripwire
+40. ~~Dependabot posture: grouped weekly PRs will keep arriving; the
+    ruling in 12 sets the triage template.~~ verified dependabot.yml ships weekly grouped updates and the PR #1 ruling stands (merged at `0bbced2`; the in-report strike cites `c8e8fbc`)
+41. ~~Keep `golangci-drift` + `go-floors` checks in mind for the next
+    golangci action bump (existing checks; no action until then).~~ verified the golangci-drift and go-floors checks both exist in flake.nix and stay wired for the next golangci action bump
+42. ~~When CHANGELOG's `[Unreleased]` grows further, re-run pre-flight per
+    batch (standing rule; noted so it isn't forgotten at cut time).~~ not-do: docs/agent-notes.md, Non-obvious facts (paid for), carries the standing rule (run docs-freshness --pre-flight BEFORE ANY living-docs edit batch)
+43. ~~Provider note for the next release train: provider strict-decoder
     contract — any JSON-face knob means re-pin golden AND provider tests
-    together (standing rule, unchanged).
-44. Battery-watchdog idea: a synthetic slow-gate test proving the
+    together (standing rule, unchanged).~~ not-do: AGENTS.md, Verdict arithmetic (battery), carries the standing rule (a --json knob means re-pin golden AND provider together)
+44. ~~Battery-watchdog idea: a synthetic slow-gate test proving the
     half-budget warning + cap-abandon path still fire (the drainer fix's
-    guard rails; untested since 2026-11-05).
-45. `gatecli.LoadConfig` stays a pure forwarder (exempt); if callers ever
+    guard rails; untested since 2026-11-05).~~ verified both guard-rail tests exist in internal/battery (TestRunGateTimeoutBoundsTheBattery caps a planted slow gate; TestRunJSONTimeoutRow asserts the half-budget warning line)
+45. ~~`gatecli.LoadConfig` stays a pure forwarder (exempt); if callers ever
     need config-error classification, the typed seam is `loadError` —
-    document that path when it first matters.
+    document that path when it first matters.~~ verified gatecli.LoadConfig still forwards config.Load's pre-formatted error untouched (pure forwarder; the wrapcheck note records the classification seam)
 46. Consider whether `Load`'s `loadStep` should ALSO distinguish the two
     parse passes (raw-map vs typed decode) — same message today; a
     distinct step would sharpen classification if a consumer ever cares
     (tiny, opinion).
-47. Session hygiene: pin the baseline SHA at session start (done today
+47. ~~Session hygiene: pin the baseline SHA at session start (done today
     after one aborted probe — the aborted `nix eval` probe wasted a
-    background shell; avoid speculative nix evals in compound probes).
-48. README/FEATURES: no updates were needed this session (internal
+    background shell; avoid speculative nix evals in compound probes).~~ not-do: AGENTS.md, Critical constraints, carries the standing rule (pin your baseline before before/after diffs; HEAD moves mid-session)
+48. ~~README/FEATURES: no updates were needed this session (internal
     change) — VERIFY on the next docs-health pass that FEATURES still
-    matches reality.
-49. Next battery run over a foreign repo: keep the size-first discipline
-    (`ls docs/status | wc -l` before launching) — standing rule.
-50. When the SURFACED rulings (12–15) are decided, strike their TODO_LIST
-    rows via `scripts/safe-strike.sh --battery`, one batch each.
+    matches reality.~~ verified the 11-14 16-02 docs-health pass audited and fixed FEATURES drift (seven verbs, purge verb, parity invocations, releases through v0.3.0)
+49. ~~Next battery run over a foreign repo: keep the size-first discipline
+    (`ls docs/status | wc -l` before launching) — standing rule.~~ not-do: docs/agent-notes.md, Non-obvious facts (paid for), carries the standing rule (size a foreign corpus before launching the battery, ls docs/status | wc -l)
+50. ~~When the SURFACED rulings (12–15) are decided, strike their TODO_LIST
+    rows via `scripts/safe-strike.sh --battery`, one batch each.~~ routed to TODO_LIST.md section 4, the "Decide battery adoption on hosts" row: the strike batch waits on the SURFACED rulings (items 12 to 15 of this ledger)
 
 ## g) Questions I can NOT figure out myself
 

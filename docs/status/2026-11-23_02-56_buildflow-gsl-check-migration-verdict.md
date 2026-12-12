@@ -228,23 +228,23 @@ Migration implementation (docs-gates first):
 8. Stamp-phrasing test corpus: prove `stampRe` byte-behavior on
    BuildFlow's `verified via ... on` and `Last verified on` phrasings
    (including a table-row line, since this repo's regex excludes `|`).
-9. Parity re-pin after each gate change
+9. ~~Parity re-pin after each gate change
    (`PARITY_UPDATE=1 go test ./internal/battery/ -run TestParityGolden`,
-   then hand-diff — a golden bump is a contract change).
-10. Provider strict-decode proof after stamps/citations output-shape
+   then hand-diff — a golden bump is a contract change).~~ not-do: standing AGENTS.md rule covers it (Critical constraints, parity is enforced, re-pin via PARITY_UPDATE=1 then hand-diff)
+10. ~~Provider strict-decode proof after stamps/citations output-shape
     changes (new finding shapes must decode; the vocabulary/agents
-    joins are the precedent).
+    joins are the precedent).~~ decided: strict decode is standing provider doctrine and held through the v0.5.0 ten-gate join (the 11-23 05-40 report, provider rerun-hint row; AGENTS.md Critical constraints)
 11. New `integrity` gate: tracked `.md` husks (empty on disk, non-empty
     blob in git history), WARN naming the husk with the byte-exact
     recovery command (`git show <rev>:<path> > <path>`), SKIP outside
     a git repo, `integrity_enforce` warn-mode knob, legacy verb name
     decision (docs-integrity?) + parity goldens.
-12. `links` gate decision spike: hermetic file-existence markdown link
+12. ~~`links` gate decision spike: hermetic file-existence markdown link
     resolution + allowlist config; decide whether it earns a gate or
-    stays BuildFlow-side with lychee.
-13. Record the `claims`-gate HOLD decision (config-named ground-truth
+    stays BuildFlow-side with lychee.~~ routed to ROADMAP.md, the "a link/reference checker" bullet
+13. ~~Record the `claims`-gate HOLD decision (config-named ground-truth
     command; revisit on a second consumer) in ROADMAP so it stops
-    being re-derived.
+    being re-derived.~~ routed to ROADMAP.md, the "counts gate (claims in FEATURES vs the tree)" bullet
 14. Dogfood the citations absorption HERE first: this repo's AGENTS.md
     carries many `file:line` references — trial `citation_files`
     including AGENTS.md before proposing the BuildFlow delegation.
@@ -267,15 +267,15 @@ BuildFlow side (each needs its own PR; cross-repo, on instruction):
 20. BuildFlow: map FAIL classes after delegation (docs --check exits 1
     on benchmarks expiry today; stamps needs `stamp_enforce` flipped
     there to keep the hard-FAIL semantics — warn-mode rollout note).
-21. BuildFlow: verify-before-filing the lockfile-rewrite recurrence
+21. ~~BuildFlow: verify-before-filing the lockfile-rewrite recurrence
     upstream (3rd occurrence 11-23; carried from the 02:39 report,
-    still unfiled).
+    still unfiled).~~ decided: filed and verified upstream as BuildFlow issue 115, the nix-flake-update blind repairer proven the root cause live (the 11-23 05-40 report, the BuildFlow#115 filed row)
 
 gsl side (cross-repo, on instruction):
 
-22. gsl PR: shrink `agent-config` to existence (CRITICAL) + fixer;
+22. ~~gsl PR: shrink `agent-config` to existence (CRITICAL) + fixer;
     drop the mtime-14d and 220-line halves with a pointer to
-    docs-gates.
+    docs-gates.~~ routed to TODO_LIST.md section 11, the "conclude the go-structure-linter migration" row
 23. gsl: decide the fate of the now-unused `FileMustBeFresh` helper
     (delete or keep as test DSL) after the shrink.
 24. gsl: update the README rules table and per-rule docs pages after
@@ -283,32 +283,32 @@ gsl side (cross-repo, on instruction):
 
 Battery/dogfood ritual for THIS session's artifact:
 
-25. Run the battery over this repo after this report lands
+25. ~~Run the battery over this repo after this report lands
     (`go run ./cmd/docs-gates run .`) — expect a red point-in-time
-    until the board is triaged; timestamp the run.
-26. Triage the board above into TODO_LIST (short/mid-term rows) and
-    ROADMAP (long-term), then strike the landed rows here.
-27. Carry forward the 02:39 report's still-open rows (release train
+    until the board is triaged; timestamp the run.~~ decided: the battery ran over this repo after the report landed, all ten gates PASS at the 11-24 audit baseline (the 11-24 00-12 report, Scope section; the 11-23 05-33 report counts 9+ green runs)
+26. ~~Triage the board above into TODO_LIST (short/mid-term rows) and
+    ROADMAP (long-term), then strike the landed rows here.~~ done: the 2026-12-12 cadence ritual pulled this board into ROADMAP.md and TODO_LIST.md section 15 (the 12-12 20-02 report's addendum)
+27. ~~Carry forward the 02:39 report's still-open rows (release train
     v0.3.0, `vocabulary_enforce`/`agents_enforce` flip decisions,
-    TODO_LIST §9 strike) — do not re-derive, strike on completion.
-28. After any gate change: golangci 0-findings, `erraudit lint ./...
+    TODO_LIST §9 strike) — do not re-derive, strike on completion.~~ done at `4f99234`: the 02-39 carry-forward completed, the release-train row struck as v0.5.0 cut and verified; the enforce flips are live in this repo's config (tag `v0.5.0`)
+28. ~~After any gate change: golangci 0-findings, `erraudit lint ./...
     --type-aware`, `erraudit nolint-audit .`, `nix flake check
-    --all-systems --no-build`.
+    --all-systems --no-build`.~~ not-do: standing AGENTS.md Commands checklist covers it (golangci run, erraudit lint type-aware, erraudit nolint-audit, nix flake check)
 29. Decide whether AGENTS.md belongs in `citation_files` permanently
     (depends on items 5-7 and 14).
-30. docs/status corpus size check before the next audit-all
+30. ~~docs/status corpus size check before the next audit-all
     (`ls docs/status | wc -l`), archive-ritual cadence per
-    `max_unarchived`.
+    `max_unarchived`.~~ not-do: standing AGENTS.md rule covers it (Non-obvious facts, size a foreign corpus before launching the battery); the cadence half rides the cadence gate and the archive verb
 
 Housekeeping carried from earlier sessions (unchanged by this one):
 
-31. pre-commit leg candidate: fire `check-erraudit-rev.sh` whenever
-    flake.lock is staged (mechanical guard for the 3-time recurrence).
-32. Clear the LSP wrapper caches so typecheck ghosts stop seeding
-    distrust in future sessions.
-33. erraudit upstream: vendorHash-staleness incident row (from the
-    05-43 report remainder, TODO_LIST §3).
-34. go-taskqueue: adopt the `annotate_corpus` knob (draft exists).
+31. ~~pre-commit leg candidate: fire `check-erraudit-rev.sh` whenever
+    flake.lock is staged (mechanical guard for the 3-time recurrence).~~ done: tag `v0.5.0` carries it (the pre-commit rev-tripwire leg, staging flake.lock runs check-erraudit-rev.sh, sandbox-safe, refusing the lockfile damage at commit time)
+32. ~~Clear the LSP wrapper caches so typecheck ghosts stop seeding
+    distrust in future sessions.~~ decided: executed 11-23, the golangci-lint-analysis cache purge with both LSPs restarted, then made standing doctrine (the 11-23 05-33 report; AGENTS.md Non-obvious facts)
+33. ~~erraudit upstream: vendorHash-staleness incident row (from the
+    05-43 report remainder, TODO_LIST §3).~~ done at `a1a95f2`: the erraudit vendorHash incident row struck, done by reference, erraudit's own AGENTS.md landed the incident 11-14
+34. ~~go-taskqueue: adopt the `annotate_corpus` knob (draft exists).~~ decided: go-taskqueue adopted the knob, annotate on via annotate_corpus unarchived and annotate_max 144, gate script 8 PASS (the 11-23 05-33 report; their commit ea496f69)
 35. Land a `docs/planning/2026-11-23_check-migration-verdict.md` note
     carrying section 2 of this report (the durable home for the
     analysis).

@@ -76,70 +76,70 @@
 
 **Owner-window / rulings (unblock clusters):**
 
-1. SystemNix switch + evo-x2 deploy window (rows 28/34) — unblocks the purge, LSP-ghost rows, dprint env, live-PATH docs-gates.
-2. SystemNix sibling-train push ruling (row 35).
-3. Review + mark-ready nixpkgs#588265.
-4. Post-merge: reference `larsartmann` in flake meta.maintainers (new board row).
-5. Cadence policy ruling (max_unarchived 15 vs every-report crossing it) — the corpus is at headroom ~1 again after today's reports.
-6. Release-claim protocol ruling (two sessions driving one tag = the v0.2.0 collision class).
-7. Adoption path ruling (blessed consumer surface: system binary + pinned go run vs packages-only flake output).
-8. Battery-adoption ruling D1 (hosts timer/PMA lane vs PATH-only for a quarter).
-9. io-surface adoption ruling (manifest gating vs hold).
-10. Root go.mod floor unification (D2: 1.26 vs 1.27).
-11. golangci posture ruling (run.go 1.27 vs floor 1.26 — folds D2).
-12. cmdguard v4→v5 adjudication.
-13. Session-exclusivity ruling (parallel sessions during big recoveries).
-14. erraudit --max enforcement ruling (standing flake check vs manual strict audit).
-15. crm ratchet drain (needs the cross-repo harvest authority ruling).
+1. ~~SystemNix switch + evo-x2 deploy window (rows 28/34) — unblocks the purge, LSP-ghost rows, dprint env, live-PATH docs-gates.~~ routed to TODO_LIST.md section 3, the "Deploy evo-x2 to put docs-gates + the five wrappers on the live PATH" row
+2. ~~SystemNix sibling-train push ruling (row 35).~~ routed to TODO_LIST.md section 3, the "SystemNix push decision: master is 14 ahead of origin" row
+3. ~~Review + mark-ready nixpkgs#588265.~~ superseded: nixpkgs PR 588265 is CLOSED unmerged and still marked draft (gh pr view, 2026-12-12); the flake keeps the inline maintainer object and resubmit-or-drop is the recorded follow-up
+4. ~~Post-merge: reference `larsartmann` in flake meta.maintainers (new board row).~~ routed to TODO_LIST.md section 3, the "Reference `larsartmann` in flake meta.maintainers once" row
+5. ~~Cadence policy ruling (max_unarchived 15 vs every-report crossing it) — the corpus is at headroom ~1 again after today's reports.~~ routed to TODO_LIST.md section 4b, the "Cadence policy ruling: every new status report re-crosses max_unarchived 15" row
+6. ~~Release-claim protocol ruling (two sessions driving one tag = the v0.2.0 collision class).~~ routed to TODO_LIST.md section 4b, the "Release-claim protocol ruling: a claimed "release in flight" convention" row
+7. ~~Adoption path ruling (blessed consumer surface: system binary + pinned go run vs packages-only flake output).~~ routed to TODO_LIST.md section 4b, the "Adoption path ruling: blessed consumer surface = system binary" row
+8. ~~Battery-adoption ruling D1 (hosts timer/PMA lane vs PATH-only for a quarter).~~ routed to TODO_LIST.md section 4, the "Decide battery adoption on hosts (timer/PMA lane running gates over" row
+9. ~~io-surface adoption ruling (manifest gating vs hold).~~ routed to TODO_LIST.md section 4, the "io-surface adoption into docs-gates: commit the manifest" row
+10. ~~Root go.mod floor unification (D2: 1.26 vs 1.27).~~ done at `1502031`: the root go.mod floor raised 1.26 to 1.27 (the CHANGELOG 2026-11-25 purge bullet records the D2 row done, both modules say go 1.27)
+11. ~~golangci posture ruling (run.go 1.27 vs floor 1.26 — folds D2).~~ decided: folded into D2, whose floor raise to 1.27 obsoleted the posture question (CHANGELOG purge bullet marks it obsolete; both go.mod files and .golangci.yml run.go now read 1.27, hash `1502031`)
+12. ~~cmdguard v4→v5 adjudication.~~ done: cmdguard ships v5 now (sibling tags v5.1.0 at 2026-11-11; the 2026-12-10 05-50 report cut v5.2.0), so the v4-to-v5 adjudication resolved by the v5 update
+13. ~~Session-exclusivity ruling (parallel sessions during big recoveries).~~ routed to TODO_LIST.md section 4b, the "Session-exclusivity ruling: two sessions ran docs-gates in parallel" row
+14. ~~erraudit --max enforcement ruling (standing flake check vs manual strict audit).~~ routed to TODO_LIST.md section 4b, the "erraudit --max enforcement ruling: standing flake check" row
+15. ~~crm ratchet drain (needs the cross-repo harvest authority ruling).~~ routed to TODO_LIST.md section 3, the "Pilot ratchet drain in crm + go-appkit (rituals run; audit_max" row
 
 **Immediate hygiene (this repo, small):**
-16. Run `nix flake check --all-systems --no-build` (the gate set skipped in today's final sweep).
-17. Re-run pkg/provider golangci-lint after the hints_test.go repair.
-18. Watch the fb35564 CI run to completion (was queued at session end). <!-- fresh:skip: done — CI green on every push since b152739 (run 45295995224) -->
-19. Update FEATURES.md with the v0.3.1 features (`--clear-stamp`, `--batch`, refusal UX, land-parity goldens).
-20. Fix README's stale safe-strike-test case count ("11 cases" → 24).
-21. Add the new verbs/flags to docs/DOMAIN_LANGUAGE.md (`--clear-stamp`, `--batch`, outside-corpus naming, nearest-heading hint).
-22. Append this session's near-miss narratives to docs/agent-notes.md (CHANGELOG-drop near-miss, AGENTS glue, split catastrophe).
-23. Verify the `.gitignore` stamp negation actually landed in a commit (it rode a daemon sweep).
+16. ~~Run `nix flake check --all-systems --no-build` (the gate set skipped in today's final sweep).~~ done: the 2026-11-23 02-39 report's full local verification runs nix flake check --all-systems --no-build green, and that report records CI SUCCESS on b0987e7 and 443a065
+17. ~~Re-run pkg/provider golangci-lint after the hints_test.go repair.~~ done: pkg/provider golangci-lint is green after the hints_test.go repair (re-verified 2026-12-12 under golangci-lint 2.16.0, 0 issues)
+18. ~~Watch the fb35564 CI run to completion (was queued at session end). <!-- fresh:skip: done — CI green on every push since b152739 (run 45295995224) -->~~ done: the queued CI watch completed green; the report's own skip note records run 45295995224 success with every push green since b152739, confirmed via gh run view
+19. ~~Update FEATURES.md with the v0.3.1 features (`--clear-stamp`, `--batch`, refusal UX, land-parity goldens).~~ done at `b691821`: FEATURES.md (with CHANGELOG/README) synced the v0.3.1 train; the Releases bullet names v0.3.1 and --batch plus --land-parity are documented
+20. ~~Fix README's stale safe-strike-test case count ("11 cases" → 24).~~ fixed: README's harness row no longer hard-codes a case count (2026-12-12)
+21. ~~Add the new verbs/flags to docs/DOMAIN_LANGUAGE.md (`--clear-stamp`, `--batch`, outside-corpus naming, nearest-heading hint).~~ routed to TODO_LIST.md section 12, the "DOMAIN_LANGUAGE: document the strike mechanic safe-strike already implements" row
+22. ~~Append this session's near-miss narratives to docs/agent-notes.md (CHANGELOG-drop near-miss, AGENTS glue, split catastrophe).~~ done: docs/agent-notes.md carries the three narratives since the 2026-12-12 cadence ritual (relocated verbatim from section d)
+23. ~~Verify the `.gitignore` stamp negation actually landed in a commit (it rode a daemon sweep).~~ done at `88b04d1`: the .gitignore negation un-ignoring the parity corpus stamp fixtures landed 2026-11-14 (four lines) and sits in the tree
 24. Clean up or formally adopt ~/projects/nixpkgs (shallow jj clone left on disk; set up the Phase-4 sync loop for the PR's lifetime).
 
 **Release/tag debt:**
-25. Tag `pkg/provider/v0.2.1` (verb-map guard + pinned hint reach pinned consumers).
-26. Tag a go-finding/toolsdk release carrying `RaceEnabled`.
-27. Decide the v0.3.x cadence going forward (patch-per-batch vs accumulate) — feeds the release-claim ruling.
+25. ~~Tag `pkg/provider/v0.2.1` (verb-map guard + pinned hint reach pinned consumers).~~ done: tag `pkg/provider/v0.5.0` carries it (hints_test.go verb-map guard plus the @v0.5.0 pinned install hint are in the tagged tree; v0.2.1 was never cut, v0.6.0 shipped later)
+26. ~~Tag a go-finding/toolsdk release carrying `RaceEnabled`.~~ routed to TODO_LIST.md section 6, the "Promote the raceDetector build-tag const pattern to a fleet snippet" row
+27. ~~Decide the v0.3.x cadence going forward (patch-per-batch vs accumulate) — feeds the release-claim ruling.~~ routed to ROADMAP.md, the "(v0.3.1 vs riding to a minor) rides the owner ruling in TODO_LIST 4b;" bullet
 
 **Upstream follow-through:**
-28. Watch pre-commit#3797; prepare the one-line hint PR if accepted. <!-- fresh:skip: routed — TODO §5 carries the upstream filing row (BuildFlow tracking) -->
-29. Check ofborg/eval status on nixpkgs#588265.
-30. Confirm BuildFlow's treefmt roundtrip fix covers the filed diagnosis (re-run their format probe post-1d474a028).
+28. ~~Watch pre-commit#3797; prepare the one-line hint PR if accepted. <!-- fresh:skip: routed — TODO §5 carries the upstream filing row (BuildFlow tracking) -->~~ done: pre-commit/pre-commit#3797 is closed upstream as COMPLETED (gh issue view, closedAt 2026-11-14T16:47Z), so the watch ended
+29. ~~Check ofborg/eval status on nixpkgs#588265.~~ superseded: nixpkgs PR 588265 closed unmerged (gh pr view, state CLOSED, mergedAt null), so ofborg/eval status no longer applies; resubmit-or-drop rides the flake maintainer decision
+30. ~~Confirm BuildFlow's treefmt roundtrip fix covers the filed diagnosis (re-run their format probe post-1d474a028).~~ done: the format probe re-run post 1d474a028 is recorded green in the 2026-11-14 18-00 report (plant/remove oversized file, cache miss then fresh verdict); AGENTS.md keeps the Fixed upstream, do not re-litigate bullet
 
 **Tooling gaps noticed this session:**
 31. safe-strike: carry a per-batch dry-run diff summary (the after-loop only printed line 31 due to the bug; even fixed, a compact old→new table per batch would review better).
 32. safe-strike: extend the harness to assert OUTPUT (counts), not just exit codes — the count bug shipped past exit-code-only assertions.
 33. safe-strike `--batch`: support `--cell`/`--set-cell` per anchor (currently whole-line only).
-34. docs-strike verb: consider parity with safe-strike's `--batch` (one tool, one mechanic).
-35. Pre-flight: consider stamping "structural repeat" lines distinctly in output so operators see the implicit-duplicates decision.
-36. Config parse refusals: consider naming the offending KEY (JSON path), not just line:column, for type errors (`UnmarshalTypeError` carries the field).
-37. battery: gate-name → verb map should be shared vocabulary (provider table + dispatcher table drift guard is test-side only today).
+34. ~~docs-strike verb: consider parity with safe-strike's `--batch` (one tool, one mechanic).~~ routed to ROADMAP.md, the "Unify the strike mechanic: docs-strike verb parity" bullet
+35. ~~Pre-flight: consider stamping "structural repeat" lines distinctly in output so operators see the implicit-duplicates decision.~~ done at `37f665f`: pre-flight prints a distinct second-copy line for structural repeats (implicit duplicates modeled, the +1 DF push named), so operators see the decision
+36. ~~Config parse refusals: consider naming the offending KEY (JSON path), not just line:column, for type errors (`UnmarshalTypeError` carries the field).~~ done at `36c8a7c`: the config decoder moved to encoding/json/v2, whose wrong-typed-value SemanticError names the JSON pointer, so parse refusals now carry the offending key
+37. ~~battery: gate-name → verb map should be shared vocabulary (provider table + dispatcher table drift guard is test-side only today).~~ done: tag `v0.5.0` carries it (CHANGELOG: the rerun-hint covers all ten battery gates, the guard probes each matrix row's verb through the dispatcher --help face so the next gate catches itself)
 38. io-surface: the flagged small-N cold-path shapes (ReadFile in a bounded loop) have no suppression mechanism — decide: annotate-accept or an io-surface exemption syntax, else the findings count only grows.
-39. Add the safe-strike batch-mode mechanic to the DOMAIN_LANGUAGE doc once named.
+39. ~~Add the safe-strike batch-mode mechanic to the DOMAIN_LANGUAGE doc once named.~~ routed to TODO_LIST.md section 12, the "DOMAIN_LANGUAGE: document the strike mechanic safe-strike already implements" row
 
 **Fleet dogfood:**
 40. Run the v0.3.1 battery over the other floating consumers (rethread, sperrmuell-direct, ssh-key-monitor — the flattened-input cohort) before their next float.
-41. Verify business-networking's harvest reds (the --no-verify commit's justification debt) actually got harvested.
-42. pingen-spike: their wave-5 report §f.47 strike landed; check their next battery run stays green post-v0.3.1. <!-- fresh:skip: routed — TODO §5 pingen-spike row (plan T12.5 fixes their red) -->
+41. ~~Verify business-networking's harvest reds (the --no-verify commit's justification debt) actually got harvested.~~ routed to ROADMAP.md, the "BuildFlow starvation accounting" bullet
+42. ~~pingen-spike: their wave-5 report §f.47 strike landed; check their next battery run stays green post-v0.3.1. <!-- fresh:skip: routed — TODO §5 pingen-spike row (plan T12.5 fixes their red) -->~~ routed to TODO_LIST.md section 5, the "Fix pingen-spike's docs-gates red" row
 
 **Docs/doctrine:**
 43. Record the "probe-first" lesson (Go offset, parity sharing) in the project AGENTS non-obvious facts if it generalizes beyond today's files.
 44. Extend the CHANGELOG-drop near-miss into the memory rules' replace-anti-pattern example (crush-config lessons candidate).
-45. Document the fleet state db (`step_timings` failure-history) location + prune ritual in BuildFlow's docs or AGENTS — I found it by source-diving; it should be written down.
-46. Write the release-claim protocol PROPOSAL text (feeds ruling 6) — the tag-refusal guard is the only mechanism today.
+45. ~~Document the fleet state db (`step_timings` failure-history) location + prune ritual in BuildFlow's docs or AGENTS — I found it by source-diving; it should be written down.~~ superseded: BuildFlow's docs already carried it (GOTCHAS.md gotcha 170: state DB path, step_timings storage split; its AGENTS.md db-size section: VACUUM and timings --retention-days prune hints)
+46. ~~Write the release-claim protocol PROPOSAL text (feeds ruling 6) — the tag-refusal guard is the only mechanism today.~~ routed to TODO_LIST.md section 4b, the "Release-claim protocol ruling: a claimed "release in flight" convention" row
 
 **Watch items:**
-47. The accepted dprint-remote-plugins warning — revisit only if a cold-run hang ever actually bites (per AGENTS posture).
-48. vulnix/lychee findings flagged in buildflow runs (env-class warnings) — triage once, cheaply.
+47. ~~The accepted dprint-remote-plugins warning — revisit only if a cold-run hang ever actually bites (per AGENTS posture).~~ routed to TODO_LIST.md section 11, the "dprint.json still names remote plugin URLs although the local bundle is set" row
+48. ~~vulnix/lychee findings flagged in buildflow runs (env-class warnings) — triage once, cheaply.~~ routed to ROADMAP.md, the "Make the vulnix step scan a built flake output instead of a" bullet
 49. go-auto-upgrade's 32 root findings — the deliberate non-fixes are documented; keep the count from silently growing (nolint-audit-style ratchet idea).
-50. dependabot's grouped actions PRs — merge cadence check (one was merged 11-12; next wave due).
+50. ~~dependabot's grouped actions PRs — merge cadence check (one was merged 11-12; next wave due).~~ done: the awaited dependabot waves merged (gh pr list: actions group PR 1 merged 2026-11-21, provider-go group PR 7 merged 2026-11-22); the weekly grouped schedule stands in .github/dependabot.yml
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 
