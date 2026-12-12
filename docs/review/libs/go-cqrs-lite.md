@@ -47,7 +47,8 @@ Bare-name hits outside docs/review are exactly two: the audit scaffolding list
 (scripts/citation-sweep.py:49) and a status-report note that the race
 build-tag idiom (`RaceEnabled`) was contributed FROM go-cqrs-lite INTO
 go-finding/toolsdk — the dep pkg/provider already uses
-(docs/status/2026-11-14_18-00_whole-board-second-batch-ux-external-release.md:23).
+(docs/status/archived/2026-11-14_18-00_whole-board-second-batch-ux-external-release.md:28,
+archived 2026-12-13).
 The consumer itself uses that same idiom in its freshness tests
 (internal/docsfreshness/race_off_test.go:1-7) — a fleet-shared testing
 convention flowing through docs-gates' existing dep graph, not a go-cqrs-lite

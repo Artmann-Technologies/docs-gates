@@ -213,7 +213,7 @@ agents-md-size ratchet); nothing was deleted, only relocated.
   bites: `nix build .#dprint-plugins` in the BuildFlow repo +
   `BUILDFLOW_DPRINT_PLUGINS=<store>/share/dprint-plugins`.
 - **The six-layer masked-latent dig (2026-11-14; full narrative in
-  docs/status/2026-11-14_15-52_buildflow-green-recovery-six-masked-layers.md)**:
+  docs/status/archived/2026-11-14_15-52_buildflow-green-recovery-six-masked-layers.md)**:
   a `buildflow --fix --build-mode=full` failing at exit 69 hid six
   stacked faults, each invisible because the layer above aborted the run
   first — (1) the repair phase's `nix-flake-update` had rewritten
