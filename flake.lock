@@ -168,17 +168,18 @@
     "go-composable-business-types": {
       "flake": false,
       "locked": {
-        "lastModified": 1796740811,
-        "narHash": "sha256-XCvEu0P95sJ0GQqnAYcYGPdbx32NZ/YX+eEKWKLf9Mc=",
-        "ref": "refs/heads/master",
-        "rev": "2169c6a2af0e20c6182846a94209eaccb5b09068",
-        "revCount": 409,
-        "type": "git",
-        "url": "ssh://git@github.com/LarsArtmann/go-composable-business-types"
+        "lastModified": 1793813073,
+        "narHash": "sha256-lLKlXxmXLsm4H/KYjj1TW9mqDdwbYOPboTPa39Ei+aM=",
+        "owner": "LarsArtmann",
+        "repo": "go-composable-business-types",
+        "rev": "b06b8f56bc164e9d1e5a16175b61f8da94643246",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "ssh://git@github.com/LarsArtmann/go-composable-business-types"
+        "owner": "LarsArtmann",
+        "ref": "v0.7.1",
+        "repo": "go-composable-business-types",
+        "type": "github"
       }
     },
     "go-error-family": {
@@ -235,15 +236,16 @@
     "go-ndjson": {
       "flake": false,
       "locked": {
-        "lastModified": 1796565087,
-        "narHash": "sha256-0IbYKHFGy1slNRwshWKp1+Qeq1cSpR57ZWEgiVOrY38=",
+        "lastModified": 1796185487,
+        "narHash": "sha256-q5/bfxanxCjePhic9qdyoopCKibsCIxFGQGes0TGsqg=",
         "owner": "LarsArtmann",
         "repo": "go-ndjson",
-        "rev": "2a150dbb83d3560c76a4a30a4bea561954828265",
+        "rev": "96d0f33797162672112fb4167181278bf2b334d6",
         "type": "github"
       },
       "original": {
         "owner": "LarsArtmann",
+        "ref": "v0.1.0",
         "repo": "go-ndjson",
         "type": "github"
       }

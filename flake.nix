@@ -15,21 +15,25 @@
   inputs.erraudit.url = "git+ssh://git@github.com/LarsArtmann/erraudit";
 
   # Evaluate erraudit against THIS flake's nixpkgs instead of its own
-  # lock node (they sit on the same rev today, so behavior is identical;
-  # the follows keeps them from diverging and dedupes nixpkgs_2 from the
-  # lock). Verified: both erraudit checks still build green after the
-  # follows (2026-11-04).
+  # lock node (one nixpkgs instantiation; both erraudit checks built green
+  # after the follows, 2026-11-04). The two pins have diverged since, and
+  # that stays harmless only while both resolve the same go derivation:
+  # erraudit's go-modules FOD runs `go mod tidy && go mod vendor` under it,
+  # so a go bump here that erraudit's own lock does not share moves that
+  # FOD's inputs.
   inputs.erraudit.inputs.nixpkgs.follows = "nixpkgs";
 
-  # nix-checker's staleness policy (fail >90d, BuildFlow ADR 0003 §2)
-  # flags erraudit's two most dormant transitive pins; erraudit's own lock
-  # holds them old, so only a root-level override can track them here. The
-  # erraudit PACKAGE stays hermetic (its FOD pins its Go deps) — these
-  # nodes feed erraudit's eval, not its built bytes. Both erraudit checks
-  # re-verified green after the override (2026-11-21).
-  inputs.erraudit.inputs.go-ndjson.url = "github:LarsArtmann/go-ndjson";
-  inputs.erraudit.inputs.go-composable-business-types.url =
-    "git+ssh://git@github.com/LarsArtmann/go-composable-business-types";
+  # NEVER override erraudit's Go-dependency inputs here. erraudit's
+  # go-standard module materializes each `deps` entry as a `_local_deps/`
+  # replace directive, so a different pin changes the vendor tree and with
+  # it the go-modules FOD hash that erraudit's flake.nix pins. The two url
+  # overrides that stood here from 2026-11-21 (nix-checker staleness) did
+  # exactly that: go-composable-business-types four days newer than
+  # erraudit's own lock, its iban nested module in the replace block, FOD
+  # hash sha256-+kucVhyGekhDe6C1zibUzCQsSCM+9csLX6xyMX0mNBk= against the
+  # pinned sha256-xOh5adav+K85E/Yn+LonbH9F+DLSn2C64ot7l8oCv24=, and the
+  # devShell unbuildable from 2026-12-10 until the overrides went. A stale
+  # transitive pin is erraudit's lock to bump.
 
   # The commit-time nolint-audit leg (the bank-sync pre-commit pattern):
   # the flake checks keep directives honest per `nix flake check`; this

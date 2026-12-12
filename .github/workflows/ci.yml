@@ -31,13 +31,13 @@ jobs:
       # 2026-11-05).
 
       # The fleet lint (same .golangci.yml the flake's devShell runs at 0
-      # findings; v2.15.0 matches the flake pin). The //nolint:erraudit
+      # findings; v2.16.0 matches the flake pin). The //nolint:erraudit
       # directives make the runner WARN about an unknown linter — expected,
       # erraudit is a standalone binary, not a golangci plugin.
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.15.0
+          version: v2.16.0
 
       - name: stack drift (stdlib-only root module)
         run: |
@@ -91,7 +91,7 @@ jobs:
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.15.0
+          version: v2.16.0
           working-directory: pkg/provider
 
       # The provider execs the battery binary and decodes its streams;

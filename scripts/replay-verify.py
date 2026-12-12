@@ -108,6 +108,7 @@ def run(command: str, cwd: Path) -> tuple[int, str, str]:
     try:
         done = subprocess.run(
             ["bash", "-c", command],
+            check=False,
             cwd=cwd,
             capture_output=True,
             text=True,

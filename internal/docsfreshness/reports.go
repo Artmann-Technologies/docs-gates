@@ -119,14 +119,6 @@ func ExtractItems(section string) []string {
 	return items
 }
 
-// isStruckItem reports whether one extracted item is resolved: the
-// item text carries the strike marker. A struck prose item never
-// reaches ExtractItems' output (its leading number sits inside the
-// strike), while a struck table row does, with its ~~ marker kept.
-func isStruckItem(item string) bool {
-	return strings.Contains(item, "~~")
-}
-
 // isExemptItem reports whether an extracted §f item owes no harvest check
 // at all: resolved by strike, or skip-marked. A routed arrow is NOT in
 // this predicate — it is a claim the harvest check holds to its quoted

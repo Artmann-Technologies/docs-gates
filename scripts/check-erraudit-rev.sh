@@ -36,10 +36,10 @@ cd "$(dirname "$0")/.."
 # input-name=expected locked rev (the deliberate-bump pins)
 expected_rev() {
 	case "$1" in
-	erraudit) echo "dccfd10aa5294bbb7b8ec7a0ab36c8f9c60b1633" ;;
-	go-filewatcher) echo "26459bad4eadb48ad47d7c1e09d827b631d03aaf" ;;
-	go-nix-helpers) echo "e0c4b7002621c89e66ef977b7a13380c5c0365e2" ;;
-	gogenfilter) echo "51cf3eaaa3940c63754694371cad685c0eb4c8d8" ;;
+	erraudit) echo "3daae9f340fb294e67d2659c83d4fe4d7cd35457" ;;
+	go-filewatcher) echo "3c074addbe083d8061d47476e02867d3686c8b5b" ;;
+	go-nix-helpers) echo "7309f0df9da1920cd9d60e355c7fb7e562ca53b6" ;;
+	gogenfilter) echo "052fc556746b2384b6925477b2710f4253612353" ;;
 	*) return 1 ;;
 	esac
 }
