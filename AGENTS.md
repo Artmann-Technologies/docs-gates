@@ -149,6 +149,26 @@ usage_test.go.
   erraudit-rev tripwire pins every master-tracking input's rev — rules
   ARE behavior, so check on the new rev, THEN bump one input at a time.
 - **Buildflow's repair phase rewrites lockfiles**: incident + recovery in docs/agent-notes.md; stale binary = doctor, rebuild.
+- **NEVER override erraudit's Go-dependency inputs at the root of
+  `flake.nix`** (paid 2026-11-21 to 2026-12-12). erraudit's `go-standard`
+  module writes every `deps` entry into its prepared source as a
+  `_local_deps/` replace line, so those inputs are part of its go-modules
+  FOD bytes, not only of its eval. Two root-level
+  `inputs.erraudit.inputs.<dep>.url` overrides held two deps at revs that
+  differ from erraudit's own lock, and the FOD hashed `sha256-+kucVhyG…`
+  against the pinned `sha256-xOh5adav…` everywhere. Repair: drop the
+  override, run `nix flake update erraudit` (a bare `nix flake lock` keeps
+  the old nodes and changes nothing), then compare the subtree with
+  erraudit's own `flake.lock`. A green build on a host that already holds
+  the expected store path proves nothing. `nixpkgs.follows` is harmless
+  only while both pins carry the same `go_1_27` derivation.
+- **A `nix-build` step that dies at its deadline hides every red check
+  behind it.** Before trusting the step's verdict, build the checks by
+  hand: `nix build --no-link --keep-going -L .#checks.x86_64-linux.<name>`
+  (2026-12-11: the 10m deadline hid `erraudit-rev`, `pre-commit-check`
+  and `golangci-drift`). After any `buildflow … --fix`, read
+  `git diff flake.lock`: the repair phase runs a bare `nix flake update`,
+  which can move nixpkgs and open `golangci-drift`.
 - **`buildflow format` does NOT cover golangci fmt** (golines/gci) —
   finish with `nix develop -c golangci-lint fmt ./...` and re-run the
   drill. **Pre-commit stashes unstaged edits** — stage every ritual edit
