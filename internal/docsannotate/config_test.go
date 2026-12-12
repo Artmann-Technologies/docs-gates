@@ -12,8 +12,9 @@ import (
 // The config-driven corpus: a repo whose report dir lives elsewhere gets
 // its reports annotated from THERE, and rule_f: false silences the F
 // rules entirely (the toggle the dprint-less repos need).
+//
+//nolint:paralleltest // process-global capture swap, serialized on purpose
 func TestRunHonorsConfiguredReportDirAndRuleFToggle(t *testing.T) {
-	t.Parallel()
 	root := t.TempDir()
 
 	reports := filepath.Join(root, "notes", "audits")
