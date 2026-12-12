@@ -413,3 +413,16 @@ verbatim by the 2026-12-12 cadence ritual:
 1. **CHANGELOG purge-bullet data-loss near-miss**: my first v0.3.1 cut draft REPLACED the [Unreleased] section with text that silently DROPPED the seven historical purge bullets (a replace that deletes memory). Saved ONLY by the edit tool's mtime guard tripping. I then rewrote the cut via python with byte-precise anchors preserving every bullet. A replace that drops existing lines without carrying their content is the exact anti-pattern the memory rules name; I almost did it anyway.
 2. **AGENTS.md glue corruption (twice)**: trimming to the 220-line cap, my blank-line removals GLUED bullet pairs together (`…reinstall.- **The nix-fmt…`) — corrupted markdown committed to the tree before I noticed via grep. Repaired with a split pass, but the corruption existed in the working tree across several edits. Blind trimming against a numeric budget is how this happened.
 3. **provider_test.go split catastrophe**: my cut() helper's end marker resolved BEFORE the start marker → duplicated `TestHealthCheckReportsMissingBinary` and an empty hints_test.go. Repaired by hand, but the split generator had no ordering assertion — a one-line `assert j > i` would have prevented it.
+
+## 2026-12-13 — the verdict-sweep numbering collision (cadence ritual)
+
+- **A scripted strike sweep reads the disk back against its intent
+  before it moves on.** The 2026-12-12/13 cadence ritual struck 275
+  report entries with a small apply script driven by verdict JSON.
+  Three short reports came out of one triage file with item numbers
+  renumbered to 1..n per list; the script keyed its pending edits by
+  line, so the last entry for a number silently replaced the first and
+  15 items in two reports wore another report's verdict for about ten
+  minutes (two daemon commits). A read-back pass (every struck block's
+  tail against the intended verdict) found and repaired all 15 before
+  the archive. Print a sample of the result, never only the count.

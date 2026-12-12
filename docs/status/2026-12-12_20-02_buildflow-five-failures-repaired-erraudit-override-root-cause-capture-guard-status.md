@@ -283,3 +283,88 @@ carried over from the 12-11 22-44 report and were not re-verified here.
    Do you want them pushed as they are, split per fix first (still
    possible, `origin/main` has not seen them), and should v0.7.0 be cut so
    the host's `docs-gates` pin (`36c8a7c`) and CI move together?
+
+## Addendum 2026-12-13 00:55 — the cadence ritual, the CI read, and what the sweep got wrong
+
+Written after the body above; nothing above was rewritten. Section f
+items 1, 2, 4, 5 and 6 carry their verdicts inline. Question 2 of
+section g is answered by doing; question 3 is half answered: the train
+to `8357a8f` was pushed, by someone else.
+
+**CI, read for the first time.** `origin/main` sits at `8357a8f` since a
+push from this clone at 21:36 that I did not make. Its run 49023228194:
+the `go` and `provider` jobs pass, so the golangci 2.16.0 bump, the
+stack-drift check and the race suite hold on a real runner. The
+`dogfood` job failed on one gate, cadence, the ritual recorded below.
+
+**Two full-mode buildflow loops with a `result` link built from HEAD**
+(so the docs-gates provider judges with HEAD's rules and `vulnix` scans
+the real closure):
+
+- 22:33, tree `e364c20`: no failed step, exit 69 on exactly two error
+  findings, docs-gates cadence and the library-policy md5 error.
+- 00:49, tree `1454c88`: no failed step, 105 steps succeeded and 0
+  failed, the `docs-gates` step passes, exit 69 on exactly one error
+  finding, the library-policy md5 error in `internal/docsstub` (the
+  documented deliberate non-fix, left as it is). `vulnix` reports 17
+  advisories in build-tool derivations (binutils, bison, gcc), all
+  warnings; `lychee`, `test-race`, `nix-build` (29.9 s, the package's
+  own checkPhase runs `go test ./...`) and `go-structure-linter` pass.
+  The link was trashed after each loop.
+
+**The cadence ritual** (TODO_LIST section 13, the row the 12-11 15-37
+report asked for; now purged into CHANGELOG):
+
+- 275 next-step entries across thirteen reports carry a verdict: the
+  271 open entries of the ten 2026-11-12 to 11-23 reports, and four rows
+  in three archived 2026-11-04/06 reports that pre-flights flagged.
+  Every verdict names something checkable: a commit that resolves, a
+  tag that exists, a living-doc row whose title the gates resolve, or
+  the report that records the decision.
+- How the evidence was gathered: six read-only triage passes by
+  subagents against the living docs, the git history, the sibling
+  checkouts and gh; a script re-verified every hash, tag and quoted row;
+  I read every verdict and spot-checked the claims against the code and
+  the sibling repos. Twelve verdicts are mine rather than the triage's:
+  the four items that were the ritual itself, three the triage left open
+  that I closed against the code (the JSON pointer refusal, the dogfood
+  job's `go-version-file`, the modernize audit), one where a subagent
+  credited a later commit with an older item's work, three trivial
+  fixes I made on the spot, and one follow-on routed to its ruling row.
+- What had no verdict and no row was pulled, not dropped: 21 rows in
+  TODO_LIST section 15 (3 of them owner decisions, SURFACED) and 25
+  ROADMAP bullets (4 gate candidates, 4 fuel ideas, 17 foreign-repo
+  legs). Three pre-flights refused first, each on two historical items;
+  the fix was a reworded candidate or a struck row that was verifiably
+  done, never an edited old item.
+- Eight TODO rows whose work had already shipped were purged in the
+  ritual: the adopting README section, the FATAL UX trio, the freshness
+  refusal UX, the erraudit push, the tripwire generalization, the
+  pbx-artmann pin, the cmdguard v4-to-v5 question (moot, cmdguard ships
+  v5), and the ritual's own row.
+- Twelve reports moved to `docs/status/archived/` with the archive verb
+  (git records renames R096 to R099, the banner sits on each). The live
+  corpus is five reports; cadence reports ARCHIVE-HEALTHY (5 of 15, the
+  oldest 18 days of 21).
+- Fixed on sight: the README harness row no longer hard-codes a case
+  count; the v0.2.0 bullet no longer lists a dropped gofmt CI step; the
+  three 2026-11-14 near-miss narratives live in `docs/agent-notes.md`;
+  two path citations point into the archive again.
+
+**What the sweep got wrong.** My apply script keyed its pending edits by
+line, and three triaged lists shared the item numbers 1 to n. The last
+entry for a number silently replaced the first, so 15 items in two
+reports wore another report's verdict for about ten minutes (two daemon
+commits). A read-back pass that compares every struck block's tail with
+the intended verdict found and repaired all 15 before the archive; it
+is part of the sweep now, and the lesson sits in `docs/agent-notes.md`.
+Separately, a purge pre-flight refused the stale-row batch and the
+daemon committed the struck rows in the minutes before the purge landed
+by hand; the rows were purged one commit later and never reached a hook
+pass.
+
+**State at 00:55.** The battery is 10/10; nothing is pushed by me. The
+installed host binary is still `36c8a7c`, so a host run of the battery
+judges this corpus with the pre-#14 rules. Questions 1 and 3 of section
+g stand; one row was added for the noise the ritual exposed (audit-all
+prints 17 section-f gap WARNs for archived reports on every replay).
