@@ -4,53 +4,6 @@ import (
 	"testing"
 )
 
-const (
-	// captureFixtureModule is the module path of the synthetic module.
-	captureFixtureModule = "m"
-
-	// captureFixturePackage is the synthetic package that owns the capture helpers.
-	captureFixturePackage = "cap"
-
-	// captureFixtureSubject is the synthetic package under test.
-	captureFixtureSubject = "und"
-
-	// captureFixtureTestFile is the test file of the package under test.
-	captureFixtureTestFile = "und_test.go"
-
-	// captureHelperCount is how many capture helpers the gatecli package
-	// declares today.
-	captureHelperCount = 2
-
-	// captureFixtureHeader opens the package under test with its imports.
-	captureFixtureHeader = `package und
-
-import (
-	"testing"
-
-	"m/cap"
-)
-
-`
-
-	// captureFixtureHelpers stands in for the gatecli capture helpers.
-	captureFixtureHelpers = `package cap
-
-// CaptureOutput stands in for the process-global capture.
-func CaptureOutput(fn func() int) int {
-	return fn()
-}
-
-// CaptureOutputWithTimeout stands in for the timeout variant.
-func CaptureOutputWithTimeout(fn func() int) int {
-	return CaptureOutput(fn)
-}
-
-// Unrelated never captures.
-func Unrelated() {}
-`
-)
-
-// TestNoParallelTestReachesCaptureOutput is the static half of the
 // CaptureOutput contract. The helper swaps process-global streams, so a
 // test that calls t.Parallel() on any path to it races every other capture
 // in the suite, and the race detector sees that only while two captures
