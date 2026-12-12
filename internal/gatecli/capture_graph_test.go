@@ -62,10 +62,10 @@ type captureImport struct {
 type captureFunction struct {
 	pkg       string // module-relative key of the declaring package
 	name      string
-	location  string // "<package>/<file>:<line>"
-	fromTest  bool   // declared in a _test.go file
-	parallel  bool   // calls Parallel on a testing value
-	captures  bool   // is a capture helper
+	location  string            // "<package>/<file>:<line>"
+	fromTest  bool              // declared in a _test.go file
+	parallel  bool              // calls Parallel on a testing value
+	captures  bool              // is a capture helper
 	locals    []string          // unqualified calls, linked inside the declaring package
 	selectors []captureSelector // x.F calls, linked against imports, then same-package methods
 	callees   []*captureFunction
@@ -455,7 +455,11 @@ func captureCallee(expr ast.Expr) ast.Expr {
 // classifySelector reads one `x.F(...)` call. A testing receiver makes it
 // a t.Parallel() or a t.Run(...) and never an edge; an import identifier
 // is resolved at link time; anything else is a candidate method call.
-func (file *captureFile) classifySelector(node *captureFunction, call *ast.SelectorExpr, testingValues map[string]struct{}) {
+func (file *captureFile) classifySelector(
+	node *captureFunction,
+	call *ast.SelectorExpr,
+	testingValues map[string]struct{},
+) {
 	receiver, ok := call.X.(*ast.Ident)
 	if !ok {
 		return
