@@ -522,6 +522,9 @@
               pkgs.nixfmt-tree
               pkgs.actionlint
               pkgs.shellcheck
+              # The buildflow lychee step looks for the link checker here
+              # first; without it, it falls back to an unpinned nix run.
+              pkgs.lychee
               (errauditPkg system)
             ]
             ++ enabledPackages;
