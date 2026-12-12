@@ -216,10 +216,10 @@ reported.
 
 ## f) Up to 50 things we should get done next
 
-1. Strike the section 13 devShell row with evidence (`2472980`) and purge it into CHANGELOG: its work is verified in this report **→ routed to TODO_LIST.md section 13, the "Repair the nix devShell (go-modules" row**
-2. Finish the buildflow proof: one full-mode run on the repaired tree with a `result` link built from HEAD, so the docs-gates provider judges with HEAD's rules and vulnix scans the real closure **→ routed to TODO_LIST.md section 14, the "Finish the buildflow proof" row**
+1. ~~Strike the section 13 devShell row with evidence (`2472980`) and purge it into CHANGELOG: its work is verified in this report~~ done at `8d27f11` — the row is struck and purged into CHANGELOG **→ routed to TODO_LIST.md section 13, the "Repair the nix devShell (go-modules" row**
+2. ~~Finish the buildflow proof: one full-mode run on the repaired tree with a `result` link built from HEAD, so the docs-gates provider judges with HEAD's rules and vulnix scans the real closure~~ done at `e364c20` — full mode ran on that tree with a `result` link built from HEAD: no failed step, two recorded error findings left (the addendum has the numbers) **→ routed to TODO_LIST.md section 14, the "Finish the buildflow proof" row**
 3. Cut the next docs-gates release and bump the host pin: the installed binary is `36c8a7c`, so the buildflow docs-gates provider judges HEAD's corpus with the pre-#14 rules **→ routed to TODO_LIST.md section 14, the "Cut the next docs-gates release" row**
-4. Distill AGENTS.md back under the 220-line bar (264 lines today) **→ routed to TODO_LIST.md section 14, the "Distill AGENTS.md back under" row**
+4. ~~Distill AGENTS.md back under the 220-line bar (264 lines today)~~ done at `e364c20` — AGENTS.md is 216 lines; eleven entries moved verbatim to `docs/agent-notes.md` **→ routed to TODO_LIST.md section 14, the "Distill AGENTS.md back under" row**
 5. Run the cadence ritual for the 11-12 and 11-14 reports (209 open §f items, 16 live reports against 15, oldest 30 days against 21) **→ routed to TODO_LIST.md section 13, the "Run the cadence ritual for the 11-12 and 11-14 reports" row**
 6. Push the train and read the CI runs: 19 daemon commits sit on `main` ahead of `origin/main` **→ routed to TODO_LIST.md section 13, the "Push the train and read the CI runs" row**
 7. Add a flake check that refuses erraudit input overrides at the root of `flake.nix` **→ routed to TODO_LIST.md section 14, the "Add a flake check that fails while" row**
@@ -249,7 +249,7 @@ reported.
 Twenty-nine items, not fifty: the list was not padded. Items 21 to 29 are
 carried over from the 12-11 22-44 report and were not re-verified here.
 
-### Harvest ledger (this report's section f)
+## Harvest ledger (this report's section f)
 
 - §f.1: `existing row`, TODO_LIST.md section 13 (the row the item asks to
   strike); premise re-checked 2026-12-12.
