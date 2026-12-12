@@ -91,6 +91,18 @@ agents-md-size ratchet); nothing was deleted, only relocated.
   The upstream vendorHash root cause gets fixed in erraudit itself
   (`buildflow -s nix-hash-fix --fix` there — done 2026-11-14 at its
   f5a40b3a), never by hand-pasting a hash here.
+- **A vendorHash mismatch is not always upstream** (paid 2026-12-10 to
+  2026-12-12). The entry above sends every mismatch to erraudit. This
+  time the cause sat in THIS repo: two root-level
+  `inputs.erraudit.inputs.<dep>.url` overrides (added 2026-11-21) held two
+  of erraudit's Go dependencies at revs that differ from erraudit's own
+  lock, and erraudit bakes every dependency into its go-modules
+  fixed-output derivation, so the FOD hashed `sha256-+kucVhyG…` against
+  the pinned `sha256-xOh5adav…` on every host that lacked the expected
+  path. Removing the overrides and running `nix flake update erraudit`
+  (a bare `nix flake lock` keeps the old nodes) made every check build
+  again. Read the lock against erraudit's own before blaming upstream;
+  AGENTS.md carries the rule.
 - **The erraudit-rev tripwire** (`scripts/check-erraudit-rev.sh`, also a
   flake check + pre-commit leg): flake.lock's erraudit rev must equal
   `expected_rev` in the script. `nix flake update erraudit` bumps it
