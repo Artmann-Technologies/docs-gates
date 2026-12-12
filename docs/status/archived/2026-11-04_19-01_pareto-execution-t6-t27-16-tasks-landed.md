@@ -290,8 +290,8 @@ goldens byte-identical throughout.
     interesting for unclaimed vocabulary).
 40. DumpItems: add the struck-row arm (why a `~~row~~` is exempt) so the
     extraction decision is fully explainable.
-41. The 16:45 report's §g Q3 (CHANGELOG granularity): settle by doing
-    item 2 (release cut) rather than by prose decision.
+41. ~~The 16:45 report's §g Q3 (CHANGELOG granularity): settle by doing
+    item 2 (release cut) rather than by prose decision.~~ done at `3814e6a`: v0.2.0 was cut, so the question was settled by doing
 42. AGENTS.md: the Critical-constraints list is growing long — consider
     moving paid-for war stories to a docs/lessons file with one-line
     pointers.
