@@ -79,57 +79,37 @@ usage_test.go.
 
 - **A routed arrow is a checked closure, never an exemption** (#14):
   `docsfreshness.RoutedArrow` is THE definition (bold `**→ …**` or
-  `→ routed`; a prose pipeline arrow is no route); the rows gate reads
-  it too. EXACT (names a living doc AND quotes a row title): the
-  title decides ALONE, across every living doc (a purged or parked row
-  keeps its arrows valid). LOOSE (every other arrow): passes while the
-  arrow's own words point at one living row under the harvest bar,
-  else the item's head meets the token bar. The two vocabularies are
-  never mixed into one quorum (crm's replay: strict flagged 41 true
-  routes, loose 7 arrows naming no findable row). Strike/skip win.
+  `→ routed`); the rows gate reads it too. EXACT (a living doc named plus
+  a quoted row title): the title decides ALONE, across every living doc.
+  LOOSE (every other arrow): its own words point at one living row, else
+  the item's head meets the token bar; the two vocabularies never share
+  a quorum. Strike/skip win. Vocabulary: docs/DOMAIN_LANGUAGE.md.
 - **The battery always passes `--verbose` to annotate** (#13): every
   finding prints its offending line (`battery-findings` golden); the
   bare verb stays one line per finding (scripts grep `A/evidence:`).
-- **Config decode errors are `*jsontext.SyntacticError`** (json/v2
-  since 2026-11-29): `ByteOffset` is the offending byte's index. The
-  line:column decoration matches the v2 type only; the v1 match is dead
-  code that keeps `TestLoadParseRefusalNamesLineColumn` red.
-- **`routed` counts as a rule-A marker** (#3): docsrouting treats a
-  struck routed row as closed; markers_test pins both contracts.
-- **Near-miss §f headings WARN on gate STDOUT** (#9): the canon-rejected
-  `## §f` shape fires `WarnSectionFNearMiss` in freshness/audit-all/routing
-  — stdout, because the battery swallows a PASS row's stderr.
-- **The purge collector refuses struck rows whose status cell reads
-  OPEN** (#10): `IsOpenCell`/`IsDoneCell` are the shared predicates;
-  refusal = exit 2, nothing written.
 - **docs-strike locates Task/Status/Evidence BY HEADER NAME** (#6):
   fleet TODO_LISTs are 4-6 column with Status first, last or absent;
   cell count must equal the table's header count.
-- **The tokenizer splits tokens on `/`** (#5): a split spelling of a
-  slash-joined token BINDS; path-like tokens match as segments (no
-  golden moved — the parity corpus carries none).
-- **`annotate_corpus`** mirrors `audit_corpus` ("all" default /
-  "unarchived" drops the archived subdir) — validateCorpus guards both.
 - **A dependabot bump to pkg/provider does NOT carry the flake's
   vendorHash** (PR #7 lesson): the merge train must also bump
   flake.nix's `docs-gates-provider-suite` vendorHash.
 - **Pre-flight before ANY living-docs edit batch** (`docs-freshness
   --pre-flight`, stdin candidates, SAFE only, battery BEFORE the commit
   — paid twice; universe is exactly the trio; the refusal is a lowercased
-  substring test, so rewrapped removed lines still collide).
+  substring test). Judge the FORMATTED bytes against the PRE-edit tree:
+  dprint re-pads cells after the verdict (paid 2026-11-14).
 - **Root `./...` never sees `pkg/provider`** — test/lint it from its own
   directory. Floors: both go 1.27; the flake pins ONE toolchain (go_1_27
   - GOTOOLCHAIN=local, one `goPkgAttr` binding — never fork).
-- **gatecli.CaptureOutput is a process-global stdout swap** — its tests
-  must never be t.Parallel. **Freshness = newest report only (strict);
+- **gatecli.CaptureOutput is a process-global stdout swap** — a test
+  reaching it from `t.Parallel()` fails `go test` (static guard in
+  `internal/gatecli`). **Freshness = newest report only (strict);
   audit-all = whole corpus under the audit_max pin.** Ratchets are pins,
   not floors (tolerated findings print RATCHET).
-- **docsstrike's target file comes from config** (`todo_file`); vars
-  named `s` fail varnamelen when scope grows. **Report vocabulary is
-  shared, never re-copied**: docsfreshness exports
+- **Report vocabulary is shared, never re-copied**: docsfreshness exports
   `LivingDocsLines`/`SectionFRe`/`HeadingRe`/`Tokens`/`Squash`/`GenericDF`.
   **ExtractItems treats any line-start `\d+[.)]` as an item boundary** —
-  keep report continuation wraps away from a leading number+paren.
+  keep report wraps away from a leading number+paren.
 - **Known split brains** (2026-11-15): the marker grammar (writer renders
   `markerFor`, judge matches `markerRe`, bound by markers_test.go) and
   the docs-health binary (deleted; callers `go run`). See ADR 0001 + the
@@ -150,37 +130,21 @@ usage_test.go.
   ARE behavior, so check on the new rev, THEN bump one input at a time.
 - **Buildflow's repair phase rewrites lockfiles**: incident + recovery in docs/agent-notes.md; stale binary = doctor, rebuild.
 - **NEVER override erraudit's Go-dependency inputs at the root of
-  `flake.nix`** (paid 2026-11-21 to 2026-12-12). erraudit's `go-standard`
-  module writes every `deps` entry into its prepared source as a
-  `_local_deps/` replace line, so those inputs are part of its go-modules
-  FOD bytes, not only of its eval. Two root-level
-  `inputs.erraudit.inputs.<dep>.url` overrides held two deps at revs that
-  differ from erraudit's own lock, and the FOD hashed `sha256-+kucVhyG…`
-  against the pinned `sha256-xOh5adav…` everywhere. Repair: drop the
-  override, run `nix flake update erraudit` (a bare `nix flake lock` keeps
-  the old nodes and changes nothing), then compare the subtree with
-  erraudit's own `flake.lock`. A green build on a host that already holds
-  the expected store path proves nothing. `nixpkgs.follows` is harmless
-  only while both pins carry the same `go_1_27` derivation.
+  `flake.nix`**: they are baked into its go-modules FOD bytes (paid
+  2026-11-21 to 2026-12-12). Repair: docs/agent-notes.md.
 - **A `nix-build` step that dies at its deadline hides every red check
-  behind it.** Before trusting the step's verdict, build the checks by
-  hand: `nix build --no-link --keep-going -L .#checks.x86_64-linux.<name>`
-  (2026-12-11: the 10m deadline hid `erraudit-rev`, `pre-commit-check`
-  and `golangci-drift`). After any `buildflow … --fix`, read
-  `git diff flake.lock`: the repair phase runs a bare `nix flake update`,
-  which can move nixpkgs and open `golangci-drift`.
-- **`buildGoModule`'s default checkPhase tests the `subPackages` only**
-  (found 2026-12-12): with `subPackages = [ "cmd/docs-gates" ]` the package
-  build ran one package's tests and called itself the test gate. The
-  package now pins its own `checkPhase` (`go test ./...`); drop that
-  override and the seventeen `internal/` suites silently leave the nix
-  build. Read the check log, not the rc: one `ok` line is not a suite.
+  behind it.** Build the checks by hand:
+  `nix build --no-link --keep-going -L .#checks.x86_64-linux.<name>`; after
+  any `buildflow … --fix`, read `git diff flake.lock` (a bare
+  `nix flake update` runs there and can open `golangci-drift`).
+- **`buildGoModule`'s default checkPhase tests the `subPackages` only**:
+  the package pins its own `checkPhase` (`go test ./...`); drop it and the
+  seventeen `internal/` suites silently leave the nix build.
 - **`buildflow format` does NOT cover golangci fmt** (golines/gci) —
-  finish with `nix develop -c golangci-lint fmt ./...` and re-run the
-  drill. **Pre-commit stashes unstaged edits** — stage every ritual edit
-  before committing. **The daemon RACES staging** (paid 11-23 ×5): it
-  commits your just-written files mid-edit, so "nothing to commit"
-  usually means the daemon already landed it — check `git log`, then push.
+  finish with `nix develop -c golangci-lint fmt ./...`. **Pre-commit stashes
+  unstaged edits** — stage every ritual edit. **The daemon RACES staging**
+  (paid 11-23 ×5): "nothing to commit" usually means the daemon landed it;
+  check `git log`, then push.
 - **Annotated tags return the TAG OBJECT sha** from `git rev-parse
   <tag>`/`ls-remote` — compare commits via `<tag>^{commit}` before
   declaring a moved tag (the 11-23 false alarm).
@@ -193,10 +157,8 @@ usage_test.go.
   `inputs.<name>.url` false-FAIL (do not reformat flake.nix to dodge it).
 - **Pre-commit legs** (`preCommitCheckFor`): nolint-audit everywhere,
   docs-battery + erraudit-rev-tripwire on flake.lock staging; the
-  docs-battery leg is devShell-ONLY (the sandbox's synthetic repo makes
-  verdict-hash evidence red by construction). Auto-install needs
-  `core.hooksPath` unset; `.pre-commit-config.yaml` is a generated
-  store symlink — never commit.
+  docs-battery leg is devShell-ONLY. Auto-install needs `core.hooksPath`
+  unset; `.pre-commit-config.yaml` is a generated store symlink, never commit.
 - **go1.26+ rejects mixing literals with a slice spread in one variadic
   call**: build the argv with `append`. **LSP ghost diagnostics are a
   CACHE artifact**: prove with real gates, then clear
@@ -204,30 +166,21 @@ usage_test.go.
 - **Striking ledger rows by ROW NUMBER is a corruption machine**: use
   `scripts/safe-strike.sh` (unique ≥4-letter anchors, dry-run default,
   one strike per commit boundary, `--gate`/`--battery` per batch).
-- **dprint-managed tables × pre-flight: judge the FORMATTED bytes against
-  the PRE-edit tree** — the formatter re-aligns cells AFTER the verdict
-  (paid 2026-11-14).
 - **The --margins near-bar window is `[bar-2, bar)`**, counts LIVING-DOC
   LINES ONLY; the corpus-replace fixture's `generic_df: 2` is
-  load-bearing twice; headings are NOT excluded. The wedge class was
-  the capture-pipe deadlock (fixed by concurrent drainers;
-  `gate_timeout_sec` bounds it; a new wedge = suspect a NEW park).
-  Buildflow's managed `.gitignore` block swallows ANY `reports/` dir —
-  after adding testdata: `git check-ignore -v` (`--no-index` for
-  TRACKED files).
+  load-bearing twice; headings are NOT excluded. Buildflow's managed
+  `.gitignore` block swallows ANY `reports/` dir — after adding testdata:
+  `git check-ignore -v` (`--no-index` for TRACKED files).
 - **Size a foreign corpus BEFORE launching the battery** (`ls docs/status
   | wc -l`; memoized replays: one scan per DISTINCT token, hours → 49s).
   Gate verdicts are point-in-time under foreign daemons — timestamp the
   run; one run is not steady state.
-
 - **CHANGELOG prose is a living-doc edit — pre-flight it too** (paid
   2026-11-24): raw-substring matching makes "drafting" feed `draft` and
   "routing" feed `route`; two DF-7 tokens genericized and flipped two
   passing items mid-leg. Margins-first, then dodge the substring or
   mark the verifiably-done items — the tripwire precedent, now thrice.
-
 - **`rows` vs archived §f tables**: accepted — freshness owns that jurisdiction (notes in docs/agent-notes.md).
-
 - **Testing**: stdlib `testing` only; gates are exercised through their
   real `Run` functions with `gatecli.CaptureOutput`, never mocked
   output. Two parity layers: byte goldens + the defaults-are-historical
