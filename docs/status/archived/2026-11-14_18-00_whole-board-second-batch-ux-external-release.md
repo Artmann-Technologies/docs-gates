@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Whole-board execution, second batch — §5 code + external + release (2026-11-14, ~16:35–18:00 CET)
 
 **This session:** the entire remaining board executed — the §5 UX/test/provider batch, all host rows, all external legs, the v0.3.1 release with five pushed trains, and the board strike batch. Battery 5/5, root suite green, provider suite green, all lints 0-findings.

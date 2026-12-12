@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Whole-board second batch — self-review + full status (2026-11-14 18:31 CET)
 
 **Session scope:** the entire remaining TODO board (§5 code batch, host rows, external legs, v0.3.1 release, pushes, board hygiene), executed 16:35–18:20 CET after the owner's "WHOLE TODO LIST" directive. Everything below is from THIS session's run only.

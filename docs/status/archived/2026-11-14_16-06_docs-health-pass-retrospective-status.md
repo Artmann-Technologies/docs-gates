@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # docs-health superb pass — retrospective status (what I forgot, what to improve)
 
 **Scope line.** This report covers ONE session (≈12:57–16:05 CET, docs-gates

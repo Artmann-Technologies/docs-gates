@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Status Report — CI-red recovery, archive ritual, lockfile restore (docs-gates)
 
 > **Date:** 2026-11-23 02:39 CET · **Session:** resume of the eight-issue

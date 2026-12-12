@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Status Report — Full board completion: v0.5.0 shipped, archive verb, cross-repo legs, distill (docs-gates)
 
 > **Date:** 2026-11-23 05:33 CET · **Session:** the 02-39 report's §7

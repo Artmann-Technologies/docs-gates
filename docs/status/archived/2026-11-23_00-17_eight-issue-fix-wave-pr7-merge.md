@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-13 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Eight-issue fix wave + PR#7 merge — session status
 
 Session start 2026-11-22 ~22:40 CET, report cut 2026-11-23 00:17 CET.
