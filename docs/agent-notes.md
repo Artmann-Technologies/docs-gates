@@ -401,3 +401,5 @@ rule where one is needed, this file keeps the detail.
   expected store path proves nothing.
 - **The docs-battery leg is devShell-ONLY** because the sandbox's
   synthetic repo makes verdict-hash evidence red by construction.
+- **Variables named `s` fail varnamelen once their scope grows**
+  (docsstrike paid it).
