@@ -34,6 +34,10 @@ match the annotated git tags; anything after the newest tag sits under
 
 - TODO_LIST purge (2026-11-25): Cut the release that carries the judge-integrity fixes (fail-closed freshness, the struck-row check, the purge fixes, the panic guard): CHANGELOG section, both annotated tags, proxy check — done at tag v0.6.0 + pkg/provider/v0.6.0 — pushed, both live on the module proxy
 
+- TODO_LIST purge (2026-12-12): Repair the nix devShell (go-modules `vendorHash` mismatch at rev `3daae9f`), then run `nix flake check --all-systems --no-build`, `buildflow --build-mode dev` and the pre-commit `docs-battery` leg — done at `2472980`
+- TODO_LIST purge (2026-12-12): Finish the buildflow proof: one full-mode run on the repaired tree with a `result` link built from HEAD, so the docs-gates provider judges with HEAD's rules and vulnix scans the real closure — done at `e364c20`
+- TODO_LIST purge (2026-12-12): Distill AGENTS.md back under the 220-line bar (264 lines today; buildflow's go-structure-linter counts it as an error finding): relocate the narratives to `docs/agent-notes.md`, as on 2026-11-14 — done at `e364c20`
+
 ## [v0.6.0] - 2026-11-25
 
 ### Added
