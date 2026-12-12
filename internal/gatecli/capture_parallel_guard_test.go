@@ -4,6 +4,7 @@ import (
 	"testing"
 )
 
+// TestNoParallelTestReachesCaptureOutput is the static half of the
 // CaptureOutput contract. The helper swaps process-global streams, so a
 // test that calls t.Parallel() on any path to it races every other capture
 // in the suite, and the race detector sees that only while two captures
