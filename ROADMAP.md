@@ -165,3 +165,96 @@ Small tooling ideas surfaced by the same-line freshness bar replay — unschedul
 ## BuildFlow repair follow-up ideas (2026-12-12)
 
 - Make the vulnix step scan a built flake output instead of a `./result` link: without that link the step is a no-op, with it the scan carries 17 advisories in build-tool derivations (binutils, bison, gcc) that only a channel bump clears (foreign-repo fuel, no BuildFlow issue tracks it yet; 12-12 20-02 report §f.20).
+
+## Cadence-ritual pull from the 2026-11-12..11-23 reports (2026-12-12)
+
+The 2026-12-12 cadence ritual annotated the 11-12 and 11-14 ledgers and
+the four 11-23 reports that carry no `## f)` heading. Every item without
+a verdict and without a row landed here or in TODO_LIST.md section 15;
+nothing was dropped.
+
+### Gate candidates (from the 11-23 02-56 board, pre-triage)
+
+- **`agents_max_lines` knob** — known key, default decision (fleet 220
+  vs off), Settings projection, tests, usage text, golden re-pin; decide
+  the default semantics (0/-1 = off vs always on) BEFORE writing it.
+  Kills the three-copy 220-line split brain (11-23 02-56 report §8.1-2).
+- **Per-file stamp age bars** — owner decision between a per-file
+  override syntax inside `stamp_files` and a named stamp-class table
+  (files to class, class to warn/fail pair) (11-23 02-56 report §8.3).
+- **`require-stamp` knob** — a missing stamp FAILs when enforced; today
+  it is a SKIP (11-23 02-56 report §8.4).
+- **`integrity` gate** — tracked `.md` husks (empty on disk, non-empty
+  in git) get their own gate (11-23 02-56 report §8.11).
+
+### Refusal-seam fuel (from the 11-12 12-30 ledger)
+
+- **`explain`/`why` mode** — the typed-refusal seam could back a mode
+  that prints structured refusal context (fields, not just text)
+  (11-12 12-30 report §f.36).
+- **One typed FATAL seam across gatecli** — `FatalUsage` + the config
+  FATALs + the carrier `Error()` strings; large, only if the refusal
+  taxonomy keeps growing (11-12 12-30 report §f.37).
+- **`loadStep` split** — distinguish the two parse passes (raw map vs
+  typed decode) in `config.Load`; tiny, opinion (11-12 12-30 report
+  §f.46).
+
+### Battery nicety (from the 11-12 07-33 ledger)
+
+- **SKIP-row reason strings** — `skip_gates` rows could carry the
+  reason string from the config comments; nice-to-have, informational
+  (11-12 07-33 report §f.46).
+
+### Foreign-repo fuel (filed here until an owner session files it upstream)
+
+- **erraudit: quiet the promoting-directory notice** — the "promoting
+  directory to package pattern" notice under scripted use (11-12 12-30
+  report §f.25).
+- **cmdguard: run `buildflow format` once** — so cached verdicts
+  re-verify under the drifted formatter identities (11-14 12-57 report
+  §f.15).
+- **cmdguard: local dprint plugins** — point the dprint config at local
+  .wasm plugins (nix store) or accept the cold-fetch hang risk
+  explicitly (11-14 12-57 report §f.16).
+- **cmdguard: AGENTS.md prose trim** — per D13, prose only, never
+  gotchas; the file only grows since (11-14 12-57 report §f.37).
+- **cmdguard: re-tighten `max_unarchived`** — back to 20 now that SU22
+  landed; it sits at 23 (11-14 12-57 report §f.38).
+- **cmdguard: cmdguard-lint provider default** — decide whether the
+  provider matches by default in Go repos (explicit `-s` today)
+  (11-14 12-57 report §f.39).
+- **cmdguard: Quick Start fallback line** — the pinned
+  `go run ...@vX.Y.Z` line next to the fleet-binary line (11-14 12-57
+  report §f.40).
+- **cmdguard: dogfood job in other workflows** — decide whether the
+  submodule-smoke and website workflows run the battery too (probably
+  not, one battery per repo) (11-14 12-57 report §f.46).
+- **cmdguard: CHANGELOG entry convention** — decide how repo-infra
+  changes (CI jobs) are recorded against library releases (11-14 12-57
+  report §f.50).
+- **io-surface: suppression mechanism** — decide whether the flagged
+  small-N cold-path shapes (ReadFile in a bounded loop) can be
+  suppressed (11-14 18-31 report §f.38).
+- **fleet: battery over the floating consumers** — run the battery over
+  rethread, sperrmuell-direct and ssh-key-monitor, the flattened-input
+  cohort that paid for the fixes (11-14 18-31 report §f.40).
+- **crush-config: CHANGELOG-drop lessons example** — extend the
+  CHANGELOG-drop near-miss into the lessons file's
+  replace-anti-pattern example (11-14 18-31 report §f.44).
+- **go-auto-upgrade: findings count ratchet** — keep the 32 root
+  findings from silently growing; the deliberate non-fixes are
+  documented there (11-14 18-31 report §f.49).
+- **BuildFlow: stamp gitignore via auto-configure** — fleet convention:
+  every adopted repo gets the stamp gitignore entry from BuildFlow
+  auto-configure (11-14 12-57 report §f.45).
+- **BuildFlow: the delegation set** — each its own PR: delegate
+  freshness and benchmarks-freshness to the docs-gates provider, retire
+  the doctor `agents-md-size` and `gotcha-anchor` checks, fix the stale
+  "five-gate battery" comment in `tools/providers/sdk_imports.go`, map
+  the FAIL classes after delegation (11-23 02-56 report §8.16-20).
+- **go-structure-linter: after the `agent-config` shrink** — decide the
+  fate of `FileMustBeFresh` and regenerate the README rules table and
+  the per-rule docs pages (11-23 02-56 report §8.23-24).
+- **docs-gates: the check-migration verdict home** — the verdict lives
+  in the 11-23 02-56 report's section 2; no separate planning note was
+  ever cut (11-23 02-56 report §8.35).
