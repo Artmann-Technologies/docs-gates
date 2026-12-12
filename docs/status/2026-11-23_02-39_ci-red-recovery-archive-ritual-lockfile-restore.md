@@ -101,27 +101,27 @@ documented ritual, tripwire green before and after.
 
 ## 7) Next up (candidate board, owner-filtered)
 
-- Verify the agents gate's CHANGELOG/FEATURES/README rows are complete
-  and honest (daemon-committed, unreviewed).
-- Release train: cut v0.3.0 (eight-issue wave + vocabulary + agents
-  gates, parity re-pins).
-- Decide the enforce flips for this repo: `vocabulary_enforce`,
-  `agents_enforce`.
-- go-taskqueue: adopt the `annotate_corpus` knob (draft exists).
-- go-verdict: relocate the OUT_OF_SCOPE prose so the vocabulary gate
-  goes green under enforcement.
-- Archive-ritual helper verb candidate: banner + git mv as one gated
-  command (dry-run default, like purge).
-- BuildFlow upstream: the lockfile-rewrite repair damage is now a
+- ~~Verify the agents gate's CHANGELOG/FEATURES/README rows are complete
+  and honest (daemon-committed, unreviewed).~~ routed to TODO_LIST.md section 9, the "Fleet `agents_enforce` flip: flip to `true` one week after the release" row
+- ~~Release train: cut v0.3.0 (eight-issue wave + vocabulary + agents
+  gates, parity re-pins).~~ routed to TODO_LIST.md section 11, the "Land the BuildFlow#115 fix for the `nix-flake-update` blind repairer" row
+- ~~Decide the enforce flips for this repo: `vocabulary_enforce`,
+  `agents_enforce`.~~ done: both owner-gated trains pushed, the pbx-artmann and go-taskqueue commits ride origin master in their sibling checkouts, verified with git branch --contains
+- ~~go-taskqueue: adopt the `annotate_corpus` knob (draft exists).~~ routed to TODO_LIST.md section 3, the "run the switch so the per-process golangci analysis-cache wrapper goes live" row
+- ~~go-verdict: relocate the OUT_OF_SCOPE prose so the vocabulary gate
+  goes green under enforcement.~~ done: both ratchets drained, pbx-artmann's audit_max and go-taskqueue's annotate_max each sit at 0 in their sibling configs, down from the measured 95 and 144
+- ~~Archive-ritual helper verb candidate: banner + git mv as one gated
+  command (dry-run default, like purge).~~ done at `473cc46`: the archive verb landed as the fourteenth verb, banner plus git mv for zero-open reports with dry-run default and six tests
+- ~~BuildFlow upstream: the lockfile-rewrite repair damage is now a
   3-time recurrence (11-06, 11-14, 11-23) — file it upstream
-  (verify-before-filing first: reproduce from the run logs).
-- erraudit upstream: vendorHash-staleness incident row (05-43 report
-  remainder, TODO_LIST §3).
-- Pre-commit leg candidate: fire `check-erraudit-rev.sh` whenever
-  flake.lock is staged (mechanical guard for the recurrence class).
-- Clear the LSP wrapper caches so the typecheck ghosts stop seeding
-  distrust in future sessions.
-- TODO_LIST §9 (agents-gate harvest): strike the rows this session's
-  verification completed.
-- Cross-repo legs still open in TODO_LIST §3: SystemNix float, pbx
-  pin bump, BuildFlow binary refresh.
+  (verify-before-filing first: reproduce from the run logs).~~ done at `b65a611`: the blind-repair live repro draft landed here and BuildFlow issue 115 was filed upstream with it, issue state closed since 2026-11-27
+- ~~erraudit upstream: vendorHash-staleness incident row (05-43 report
+  remainder, TODO_LIST §3).~~ done at `a1a95f2`: struck the erraudit AGENTS-note incident row as done by reference, their AGENTS.md landed the nix-hash-fix remedy on 2026-11-14
+- ~~Pre-commit leg candidate: fire `check-erraudit-rev.sh` whenever
+  flake.lock is staged (mechanical guard for the recurrence class).~~ done at `d0f8270`: the flake.nix pre-commit leg now runs `scripts/check-erraudit-rev.sh` whenever `flake.lock` is staged, bash and jq only, sandbox-safe
+- ~~Clear the LSP wrapper caches so the typecheck ghosts stop seeding
+  distrust in future sessions.~~ decided: the golangci-lint-analysis session caches were purged and both LSPs restarted with clean diagnostics after (the 11-23 05-40 report, section 2)
+- ~~TODO_LIST §9 (agents-gate harvest): strike the rows this session's
+  verification completed.~~ done at `4f99234`: struck the section 9 release row, cut the release carrying the agents gate, as the v0.5.0 cut landed it
+- ~~Cross-repo legs still open in TODO_LIST §3: SystemNix float, pbx
+  pin bump, BuildFlow binary refresh.~~ routed to TODO_LIST.md section 3, the "Float SystemNix to the hardened flake" row

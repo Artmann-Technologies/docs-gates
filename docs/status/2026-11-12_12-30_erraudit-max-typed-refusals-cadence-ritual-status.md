@@ -271,8 +271,8 @@ these are ROADMAP fuel, not promises.
     pinning the loud default branch (tiny, optional).~~ done: tag `v0.3.1` carries it (the carrier bullet names loud out-of-range defaults; loud default cases exist for loadStep, strikeRefusal and anchorScope)
 24. ~~Split the AGENTS.md erraudit bullet into a dedicated subsection <!-- fresh:skip: declined — AGENTS.md sits over its 220-line ceiling; plan T11 distills instead of splitting -->
     (scanability).~~ decided: declined, overtaken by the AGENTS distill at `39bed4d` (docs(agents): distill AGENTS.md to the 220-line budget; the 11-14 16-02 harvest ledger)
-25. erraudit repo (own): quiet the "promoting directory to package
-    pattern" notice under scripted use.
+25. ~~erraudit repo (own): quiet the "promoting directory to package
+    pattern" notice under scripted use.~~ routed to ROADMAP.md, the "erraudit: quiet the promoting-directory notice" bullet
 26. ~~erraudit repo (own): consider emitting the live directive count in a
     machine-readable form so the AGENTS count line can be checked, not
     retyped.~~ verified erraudit ships nolint-audit --audit-format json (sibling checkout) and AGENTS.md forbids retyped directive counts since `05c4870`
@@ -287,9 +287,9 @@ these are ROADMAP fuel, not promises.
 30. ~~Record the typed-refusal pattern as the convention for ALL future
     refusals (AGENTS bullet exists; verify the next new refusal follows
     it).~~ done at `afe7eab`: the AGENTS.md Critical constraints bullet records the typed refusal carrier convention (unexported struct, newXxxError, Unwrap, error return kept)
-31. Consider `--max --disable generic_return` posture docs: if a genuine
+31. ~~Consider `--max --disable generic_return` posture docs: if a genuine
     FP ever appears (identity-callback class), the disable is per-module
-    and must be recorded, not silent (skill canon).
+    and must be recorded, not silent (skill canon).~~ routed to TODO_LIST.md section 15, the "false-positive canon" row
 32. ~~CI visibility: make a red dogfood row louder (job summary step or
     annotation) so "docs ritual due" is unmistakable in the PR/branch
     view.~~ routed to TODO_LIST.md section 12, the "CI visibility trio: make a red dogfood row loud" row
@@ -297,15 +297,15 @@ these are ROADMAP fuel, not promises.
     the archive corpus today).~~ routed to TODO_LIST.md section 4b, the "raise the threshold, adopt archive-on-report cadence" row
 34. ~~Archived-banner pointers: make "owning sections live in TODO_LIST §N
     and ROADMAP.md" specific (§ numbers) at the next archive.~~ routed to TODO_LIST.md section 12, the "docsarchive: the archived banner should name the owning TODO_LIST/ROADMAP" row
-35. TODO_LIST bookkeeping: completed ad-hoc work (this train) had no
+35. ~~TODO_LIST bookkeeping: completed ad-hoc work (this train) had no
     board row — decide whether ad-hoc trains get struck-row records or
-    CHANGELOG-only records is the accepted bookkeeping.
-36. ROADMAP fuel: the typed-refusal seam could eventually back an
+    CHANGELOG-only records is the accepted bookkeeping.~~ routed to TODO_LIST.md section 15, the "Ad-hoc-train bookkeeping ruling" row
+36. ~~ROADMAP fuel: the typed-refusal seam could eventually back an
     `explain`/`why` mode that prints structured refusal context (fields,
-    not just text).
-37. ROADMAP fuel: one typed FATAL seam across gatecli (`FatalUsage` +
+    not just text).~~ routed to ROADMAP.md, the "`explain`/`why` mode" bullet
+37. ~~ROADMAP fuel: one typed FATAL seam across gatecli (`FatalUsage` +
     config FATALs + carrier Error()) — large, only if refusal taxonomy
-    keeps growing.
+    keeps growing.~~ routed to ROADMAP.md, the "One typed FATAL seam across gatecli" bullet
 38. ~~ROADMAP fuel: config parse refusals could carry the offending JSON
     key (decoded from `json.UnmarshalTypeError.Field`) — structured
     carrier already has the slot shape for it.~~ done at `36c8a7c`: the config decoder moved to encoding/json/v2, whose wrong-typed-value error names the JSON pointer (/audit_max in a planted config, checked 2026-12-12)
@@ -326,10 +326,10 @@ these are ROADMAP fuel, not promises.
 45. ~~`gatecli.LoadConfig` stays a pure forwarder (exempt); if callers ever
     need config-error classification, the typed seam is `loadError` —
     document that path when it first matters.~~ verified gatecli.LoadConfig still forwards config.Load's pre-formatted error untouched (pure forwarder; the wrapcheck note records the classification seam)
-46. Consider whether `Load`'s `loadStep` should ALSO distinguish the two
+46. ~~Consider whether `Load`'s `loadStep` should ALSO distinguish the two
     parse passes (raw-map vs typed decode) — same message today; a
     distinct step would sharpen classification if a consumer ever cares
-    (tiny, opinion).
+    (tiny, opinion).~~ routed to ROADMAP.md, the "`loadStep` split" bullet
 47. ~~Session hygiene: pin the baseline SHA at session start (done today
     after one aborted probe — the aborted `nix eval` probe wasted a
     background shell; avoid speculative nix evals in compound probes).~~ not-do: AGENTS.md, Critical constraints, carries the standing rule (pin your baseline before before/after diffs; HEAD moves mid-session)

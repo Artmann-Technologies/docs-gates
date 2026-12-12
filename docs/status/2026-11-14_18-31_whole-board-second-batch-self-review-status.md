@@ -101,7 +101,7 @@
 21. ~~Add the new verbs/flags to docs/DOMAIN_LANGUAGE.md (`--clear-stamp`, `--batch`, outside-corpus naming, nearest-heading hint).~~ routed to TODO_LIST.md section 12, the "DOMAIN_LANGUAGE: document the strike mechanic safe-strike already implements" row
 22. ~~Append this session's near-miss narratives to docs/agent-notes.md (CHANGELOG-drop near-miss, AGENTS glue, split catastrophe).~~ done: docs/agent-notes.md carries the three narratives since the 2026-12-12 cadence ritual (relocated verbatim from section d)
 23. ~~Verify the `.gitignore` stamp negation actually landed in a commit (it rode a daemon sweep).~~ done at `88b04d1`: the .gitignore negation un-ignoring the parity corpus stamp fixtures landed 2026-11-14 (four lines) and sits in the tree
-24. Clean up or formally adopt ~/projects/nixpkgs (shallow jj clone left on disk; set up the Phase-4 sync loop for the PR's lifetime).
+24. ~~Clean up or formally adopt ~/projects/nixpkgs (shallow jj clone left on disk; set up the Phase-4 sync loop for the PR's lifetime).~~ routed to TODO_LIST.md section 15, the "Clean up or formally adopt the local" row
 
 **Release/tag debt:**
 25. ~~Tag `pkg/provider/v0.2.1` (verb-map guard + pinned hint reach pinned consumers).~~ done: tag `pkg/provider/v0.5.0` carries it (hints_test.go verb-map guard plus the @v0.5.0 pinned install hint are in the tagged tree; v0.2.1 was never cut, v0.6.0 shipped later)
@@ -114,31 +114,31 @@
 30. ~~Confirm BuildFlow's treefmt roundtrip fix covers the filed diagnosis (re-run their format probe post-1d474a028).~~ done: the format probe re-run post 1d474a028 is recorded green in the 2026-11-14 18-00 report (plant/remove oversized file, cache miss then fresh verdict); AGENTS.md keeps the Fixed upstream, do not re-litigate bullet
 
 **Tooling gaps noticed this session:**
-31. safe-strike: carry a per-batch dry-run diff summary (the after-loop only printed line 31 due to the bug; even fixed, a compact old→new table per batch would review better).
-32. safe-strike: extend the harness to assert OUTPUT (counts), not just exit codes — the count bug shipped past exit-code-only assertions.
-33. safe-strike `--batch`: support `--cell`/`--set-cell` per anchor (currently whole-line only).
+31. ~~safe-strike: carry a per-batch dry-run diff summary (the after-loop only printed line 31 due to the bug; even fixed, a compact old→new table per batch would review better).~~ routed to TODO_LIST.md section 15, the "safe-strike batch hardening" row
+32. ~~safe-strike: extend the harness to assert OUTPUT (counts), not just exit codes — the count bug shipped past exit-code-only assertions.~~ routed to TODO_LIST.md section 15, the "safe-strike batch hardening" row
+33. ~~safe-strike `--batch`: support `--cell`/`--set-cell` per anchor (currently whole-line only).~~ routed to TODO_LIST.md section 15, the "safe-strike batch hardening" row
 34. ~~docs-strike verb: consider parity with safe-strike's `--batch` (one tool, one mechanic).~~ routed to ROADMAP.md, the "Unify the strike mechanic: docs-strike verb parity" bullet
 35. ~~Pre-flight: consider stamping "structural repeat" lines distinctly in output so operators see the implicit-duplicates decision.~~ done at `37f665f`: pre-flight prints a distinct second-copy line for structural repeats (implicit duplicates modeled, the +1 DF push named), so operators see the decision
 36. ~~Config parse refusals: consider naming the offending KEY (JSON path), not just line:column, for type errors (`UnmarshalTypeError` carries the field).~~ done at `36c8a7c`: the config decoder moved to encoding/json/v2, whose wrong-typed-value SemanticError names the JSON pointer, so parse refusals now carry the offending key
 37. ~~battery: gate-name → verb map should be shared vocabulary (provider table + dispatcher table drift guard is test-side only today).~~ done: tag `v0.5.0` carries it (CHANGELOG: the rerun-hint covers all ten battery gates, the guard probes each matrix row's verb through the dispatcher --help face so the next gate catches itself)
-38. io-surface: the flagged small-N cold-path shapes (ReadFile in a bounded loop) have no suppression mechanism — decide: annotate-accept or an io-surface exemption syntax, else the findings count only grows.
+38. ~~io-surface: the flagged small-N cold-path shapes (ReadFile in a bounded loop) have no suppression mechanism — decide: annotate-accept or an io-surface exemption syntax, else the findings count only grows.~~ routed to ROADMAP.md, the "io-surface: suppression mechanism" bullet
 39. ~~Add the safe-strike batch-mode mechanic to the DOMAIN_LANGUAGE doc once named.~~ routed to TODO_LIST.md section 12, the "DOMAIN_LANGUAGE: document the strike mechanic safe-strike already implements" row
 
 **Fleet dogfood:**
-40. Run the v0.3.1 battery over the other floating consumers (rethread, sperrmuell-direct, ssh-key-monitor — the flattened-input cohort) before their next float.
+40. ~~Run the v0.3.1 battery over the other floating consumers (rethread, sperrmuell-direct, ssh-key-monitor — the flattened-input cohort) before their next float.~~ routed to ROADMAP.md, the "fleet: battery over the floating consumers" bullet
 41. ~~Verify business-networking's harvest reds (the --no-verify commit's justification debt) actually got harvested.~~ routed to ROADMAP.md, the "BuildFlow starvation accounting" bullet
 42. ~~pingen-spike: their wave-5 report §f.47 strike landed; check their next battery run stays green post-v0.3.1. <!-- fresh:skip: routed — TODO §5 pingen-spike row (plan T12.5 fixes their red) -->~~ routed to TODO_LIST.md section 5, the "Fix pingen-spike's docs-gates red" row
 
 **Docs/doctrine:**
-43. Record the "probe-first" lesson (Go offset, parity sharing) in the project AGENTS non-obvious facts if it generalizes beyond today's files.
-44. Extend the CHANGELOG-drop near-miss into the memory rules' replace-anti-pattern example (crush-config lessons candidate).
+43. ~~Record the "probe-first" lesson (Go offset, parity sharing) in the project AGENTS non-obvious facts if it generalizes beyond today's files.~~ routed to TODO_LIST.md section 15, the "Record the probe-first lesson" row
+44. ~~Extend the CHANGELOG-drop near-miss into the memory rules' replace-anti-pattern example (crush-config lessons candidate).~~ routed to ROADMAP.md, the "crush-config: CHANGELOG-drop lessons example" bullet
 45. ~~Document the fleet state db (`step_timings` failure-history) location + prune ritual in BuildFlow's docs or AGENTS — I found it by source-diving; it should be written down.~~ superseded: BuildFlow's docs already carried it (GOTCHAS.md gotcha 170: state DB path, step_timings storage split; its AGENTS.md db-size section: VACUUM and timings --retention-days prune hints)
 46. ~~Write the release-claim protocol PROPOSAL text (feeds ruling 6) — the tag-refusal guard is the only mechanism today.~~ routed to TODO_LIST.md section 4b, the "Release-claim protocol ruling: a claimed "release in flight" convention" row
 
 **Watch items:**
 47. ~~The accepted dprint-remote-plugins warning — revisit only if a cold-run hang ever actually bites (per AGENTS posture).~~ routed to TODO_LIST.md section 11, the "dprint.json still names remote plugin URLs although the local bundle is set" row
 48. ~~vulnix/lychee findings flagged in buildflow runs (env-class warnings) — triage once, cheaply.~~ routed to ROADMAP.md, the "Make the vulnix step scan a built flake output instead of a" bullet
-49. go-auto-upgrade's 32 root findings — the deliberate non-fixes are documented; keep the count from silently growing (nolint-audit-style ratchet idea).
+49. ~~go-auto-upgrade's 32 root findings — the deliberate non-fixes are documented; keep the count from silently growing (nolint-audit-style ratchet idea).~~ routed to ROADMAP.md, the "go-auto-upgrade: findings count ratchet" bullet
 50. ~~dependabot's grouped actions PRs — merge cadence check (one was merged 11-12; next wave due).~~ done: the awaited dependabot waves merged (gh pr list: actions group PR 1 merged 2026-11-21, provider-go group PR 7 merged 2026-11-22); the weekly grouped schedule stands in .github/dependabot.yml
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF

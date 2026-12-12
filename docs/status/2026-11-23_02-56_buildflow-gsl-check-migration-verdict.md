@@ -209,64 +209,64 @@ item.)
 
 Migration implementation (docs-gates first):
 
-1. Add `agents_max_lines` to the agents gate: known key, default
+1. ~~Add `agents_max_lines` to the agents gate: known key, default
    decision (fleet 220 vs off), Settings projection, tests, usage text,
-   parity re-pin. Kills the three-copy 220-line split brain.
-2. Decide `agents_max_lines` default semantics (0/-1 = off vs always
-   on) BEFORE writing the knob — data-model first.
-3. stamps gate: design per-file age bars — owner decision between
+   parity re-pin. Kills the three-copy 220-line split brain.~~ routed to ROADMAP.md, the "`agents_max_lines` knob" bullet
+2. ~~Decide `agents_max_lines` default semantics (0/-1 = off vs always
+   on) BEFORE writing the knob — data-model first.~~ routed to ROADMAP.md, the "`agents_max_lines` knob" bullet (its default-semantics decision rides the same bullet)
+3. ~~stamps gate: design per-file age bars — owner decision between
    per-file override syntax inside `stamp_files` vs a named
-   stamp-class table (files → class, class → warn/fail pair).
-4. stamps gate: require-stamp knob (missing stamp FAILs when enforced;
-   today it is a SKIP, `docsstamps.go:214`).
-5. Verify `docscitations` line-bounds behavior against BuildFlow
-   gotcha-anchor's line ≤ EOF check; add the bounds check if absent.
-6. citations gate: absorb gotcha-anchor skip rules (bare filenames,
-   `..`-elided upstream paths are unverifiable → skip, not fail).
-7. citations gate: verify line-range bounds (lo ≤ hi ≤ EOF) exist; add
-   if absent.
-8. Stamp-phrasing test corpus: prove `stampRe` byte-behavior on
+   stamp-class table (files → class, class → warn/fail pair).~~ routed to ROADMAP.md, the "Per-file stamp age bars" bullet
+4. ~~stamps gate: require-stamp knob (missing stamp FAILs when enforced;
+   today it is a SKIP, `docsstamps.go:214`).~~ routed to ROADMAP.md, the "`require-stamp` knob" bullet
+5. ~~Verify `docscitations` line-bounds behavior against BuildFlow
+   gotcha-anchor's line ≤ EOF check; add the bounds check if absent.~~ routed to TODO_LIST.md section 15, the "verify line-bounds behavior against BuildFlow" row
+6. ~~citations gate: absorb gotcha-anchor skip rules (bare filenames,
+   `..`-elided upstream paths are unverifiable → skip, not fail).~~ routed to TODO_LIST.md section 15, the "absorb the gotcha-anchor skip rules" row
+7. ~~citations gate: verify line-range bounds (lo ≤ hi ≤ EOF) exist; add
+   if absent.~~ routed to TODO_LIST.md section 15, the "verify line-range bounds" row
+8. ~~Stamp-phrasing test corpus: prove `stampRe` byte-behavior on
    BuildFlow's `verified via ... on` and `Last verified on` phrasings
-   (including a table-row line, since this repo's regex excludes `|`).
+   (including a table-row line, since this repo's regex excludes `|`).~~ routed to TODO_LIST.md section 15, the "a stamp-phrasing test corpus" row
 9. ~~Parity re-pin after each gate change
    (`PARITY_UPDATE=1 go test ./internal/battery/ -run TestParityGolden`,
    then hand-diff — a golden bump is a contract change).~~ not-do: standing AGENTS.md rule covers it (Critical constraints, parity is enforced, re-pin via PARITY_UPDATE=1 then hand-diff)
 10. ~~Provider strict-decode proof after stamps/citations output-shape
     changes (new finding shapes must decode; the vocabulary/agents
     joins are the precedent).~~ decided: strict decode is standing provider doctrine and held through the v0.5.0 ten-gate join (the 11-23 05-40 report, provider rerun-hint row; AGENTS.md Critical constraints)
-11. New `integrity` gate: tracked `.md` husks (empty on disk, non-empty
+11. ~~New `integrity` gate: tracked `.md` husks (empty on disk, non-empty
     blob in git history), WARN naming the husk with the byte-exact
     recovery command (`git show <rev>:<path> > <path>`), SKIP outside
     a git repo, `integrity_enforce` warn-mode knob, legacy verb name
-    decision (docs-integrity?) + parity goldens.
+    decision (docs-integrity?) + parity goldens.~~ routed to ROADMAP.md, the "`integrity` gate" bullet
 12. ~~`links` gate decision spike: hermetic file-existence markdown link
     resolution + allowlist config; decide whether it earns a gate or
     stays BuildFlow-side with lychee.~~ routed to ROADMAP.md, the "a link/reference checker" bullet
 13. ~~Record the `claims`-gate HOLD decision (config-named ground-truth
     command; revisit on a second consumer) in ROADMAP so it stops
     being re-derived.~~ routed to ROADMAP.md, the "counts gate (claims in FEATURES vs the tree)" bullet
-14. Dogfood the citations absorption HERE first: this repo's AGENTS.md
+14. ~~Dogfood the citations absorption HERE first: this repo's AGENTS.md
     carries many `file:line` references — trial `citation_files`
-    including AGENTS.md before proposing the BuildFlow delegation.
-15. Fleet .docs-gates.json guidance: stamp_files for
+    including AGENTS.md before proposing the BuildFlow delegation.~~ routed to TODO_LIST.md section 15, the "Dogfood the citations absorption here first" row
+15. ~~Fleet .docs-gates.json guidance: stamp_files for
     FEATURES/TODO_LIST/docs/DOMAIN_LANGUAGE/docs/BENCHMARKS with the
     right bars (30-warn living / 90-fail benchmarks) once per-file
-    bars land.
+    bars land.~~ routed to TODO_LIST.md section 15, the "Fleet guidance for" row
 
 BuildFlow side (each needs its own PR; cross-repo, on instruction):
 
-16. BuildFlow PR: delegate freshness + benchmarks-freshness to the
+16. ~~BuildFlow PR: delegate freshness + benchmarks-freshness to the
     docs-gates provider; keep `buildflow docs --check` as a thin
-    wrapper so docs-gate.yml CI semantics stay intact.
-17. BuildFlow PR: retire doctor `agents-md-size` (delegate to the
-    agents gate + `agents_max_lines`).
-18. BuildFlow PR: retire `gotcha-anchor` (delegate to citations via
-    `citation_files`).
-19. BuildFlow: fix the stale "five-gate battery" comment in
-    `tools/providers/sdk_imports.go` (ten gates now) — trivial.
-20. BuildFlow: map FAIL classes after delegation (docs --check exits 1
+    wrapper so docs-gate.yml CI semantics stay intact.~~ routed to ROADMAP.md, the "BuildFlow: the delegation set" bullet
+17. ~~BuildFlow PR: retire doctor `agents-md-size` (delegate to the
+    agents gate + `agents_max_lines`).~~ routed to ROADMAP.md, the "BuildFlow: the delegation set" bullet
+18. ~~BuildFlow PR: retire `gotcha-anchor` (delegate to citations via
+    `citation_files`).~~ routed to ROADMAP.md, the "BuildFlow: the delegation set" bullet
+19. ~~BuildFlow: fix the stale "five-gate battery" comment in
+    `tools/providers/sdk_imports.go` (ten gates now) — trivial.~~ routed to ROADMAP.md, the "BuildFlow: the delegation set" bullet
+20. ~~BuildFlow: map FAIL classes after delegation (docs --check exits 1
     on benchmarks expiry today; stamps needs `stamp_enforce` flipped
-    there to keep the hard-FAIL semantics — warn-mode rollout note).
+    there to keep the hard-FAIL semantics — warn-mode rollout note).~~ routed to ROADMAP.md, the "BuildFlow: the delegation set" bullet
 21. ~~BuildFlow: verify-before-filing the lockfile-rewrite recurrence
     upstream (3rd occurrence 11-23; carried from the 02:39 report,
     still unfiled).~~ decided: filed and verified upstream as BuildFlow issue 115, the nix-flake-update blind repairer proven the root cause live (the 11-23 05-40 report, the BuildFlow#115 filed row)
@@ -276,10 +276,10 @@ gsl side (cross-repo, on instruction):
 22. ~~gsl PR: shrink `agent-config` to existence (CRITICAL) + fixer;
     drop the mtime-14d and 220-line halves with a pointer to
     docs-gates.~~ routed to TODO_LIST.md section 11, the "conclude the go-structure-linter migration" row
-23. gsl: decide the fate of the now-unused `FileMustBeFresh` helper
-    (delete or keep as test DSL) after the shrink.
-24. gsl: update the README rules table and per-rule docs pages after
-    the shrink (docs/rules/<name>.md are generated — regenerate).
+23. ~~gsl: decide the fate of the now-unused `FileMustBeFresh` helper
+    (delete or keep as test DSL) after the shrink.~~ routed to ROADMAP.md, the "go-structure-linter: after the `agent-config` shrink" bullet
+24. ~~gsl: update the README rules table and per-rule docs pages after
+    the shrink (docs/rules/<name>.md are generated — regenerate).~~ routed to ROADMAP.md, the "go-structure-linter: after the `agent-config` shrink" bullet
 
 Battery/dogfood ritual for THIS session's artifact:
 
@@ -294,8 +294,8 @@ Battery/dogfood ritual for THIS session's artifact:
 28. ~~After any gate change: golangci 0-findings, `erraudit lint ./...
     --type-aware`, `erraudit nolint-audit .`, `nix flake check
     --all-systems --no-build`.~~ not-do: standing AGENTS.md Commands checklist covers it (golangci run, erraudit lint type-aware, erraudit nolint-audit, nix flake check)
-29. Decide whether AGENTS.md belongs in `citation_files` permanently
-    (depends on items 5-7 and 14).
+29. ~~Decide whether AGENTS.md belongs in `citation_files` permanently
+    (depends on items 5-7 and 14).~~ routed to TODO_LIST.md section 15, the "Decide whether AGENTS.md belongs in" row
 30. ~~docs/status corpus size check before the next audit-all
     (`ls docs/status | wc -l`), archive-ritual cadence per
     `max_unarchived`.~~ not-do: standing AGENTS.md rule covers it (Non-obvious facts, size a foreign corpus before launching the battery); the cadence half rides the cadence gate and the archive verb
@@ -309,9 +309,9 @@ Housekeeping carried from earlier sessions (unchanged by this one):
 33. ~~erraudit upstream: vendorHash-staleness incident row (from the
     05-43 report remainder, TODO_LIST §3).~~ done at `a1a95f2`: the erraudit vendorHash incident row struck, done by reference, erraudit's own AGENTS.md landed the incident 11-14
 34. ~~go-taskqueue: adopt the `annotate_corpus` knob (draft exists).~~ decided: go-taskqueue adopted the knob, annotate on via annotate_corpus unarchived and annotate_max 144, gate script 8 PASS (the 11-23 05-33 report; their commit ea496f69)
-35. Land a `docs/planning/2026-11-23_check-migration-verdict.md` note
+35. ~~Land a `docs/planning/2026-11-23_check-migration-verdict.md` note
     carrying section 2 of this report (the durable home for the
-    analysis).
+    analysis).~~ routed to ROADMAP.md, the "docs-gates: the check-migration verdict home" bullet
 
 ## 9) g) Owner questions (cannot be figured out from any repo)
 

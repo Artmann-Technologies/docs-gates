@@ -63,29 +63,29 @@ item #1). Not a regression: the session produced the 16th report.
 
 ## Next up (plain list, deliberately unharvested — see questions)
 
-1. Archive ritual: oldest reports (11-05 era) → archived/ after
-   check-rows verifies every item struck/routed; battery re-green.
-2. Close issues #2–#11 with terse evidence comments (commits named in
+1. ~~Archive ritual: oldest reports (11-05 era) → archived/ after
+   check-rows verifies every item struck/routed; battery re-green.~~ routed to TODO_LIST.md section 9, the "Fleet `agents_enforce` flip: flip to `true` one week after the release" row
+2. ~~Close issues #2–#11 with terse evidence comments (commits named in
    the table above) once gh API returns; verify CI on main (go /
-   provider / dogfood) for the pushed train.
-3. Push 11b8bc9 + 46a1b59 (with the report).
-4. nextd: mark the docs-gates items done IF the queue tracks this org
-   (Artmann-Technologies is not a LarsArtmann/* repo — verify first).
-5. Fleet rollout decisions: vocabulary_enforce flip timing;
-   annotate_corpus adoption for go-taskqueue (drop its skip_gates).
-6. go-verdict: move the OUT_OF_SCOPE prose definition under its
+   provider / dogfood) for the pushed train.~~ routed to TODO_LIST.md section 11, the "Land the BuildFlow#115 fix for the `nix-flake-update` blind repairer" row
+3. ~~Push 11b8bc9 + 46a1b59 (with the report).~~ done: both owner-gated trains pushed, the pbx-artmann and go-taskqueue commits ride origin master in their sibling checkouts, verified with git branch --contains
+4. ~~nextd: mark the docs-gates items done IF the queue tracks this org
+   (Artmann-Technologies is not a LarsArtmann/* repo — verify first).~~ routed to TODO_LIST.md section 3, the "run the switch so the per-process golangci analysis-cache wrapper goes live" row
+5. ~~Fleet rollout decisions: vocabulary_enforce flip timing;
+   annotate_corpus adoption for go-taskqueue (drop its skip_gates).~~ done: both ratchets drained, pbx-artmann's audit_max and go-taskqueue's annotate_max each sit at 0 in their sibling configs, down from the measured 95 and 144
+6. ~~go-verdict: move the OUT_OF_SCOPE prose definition under its
    "## Status legend" heading so the vocabulary gate judges it as
    legend, not usage (their file, their call — the INFO lines already
-   name the asymmetry).
-7. io-surface / timesheets / storbi: re-run their batteries to feel
-   #9/#5/#3 land on the corpora that paid for the fixes.
-8. Consider an ARCHIVE ritual helper verb (the manual git-mv + banner
-   dance is the last un-tooled ritual) — candidate for TODO_LIST.
-9. FEATURES.md of this repo: prose-only sections today; if it ever
+   name the asymmetry).~~ done at `473cc46`: the archive verb landed as the fourteenth verb, banner plus git mv for zero-open reports with dry-run default and six tests
+7. ~~io-surface / timesheets / storbi: re-run their batteries to feel
+   #9/#5/#3 land on the corpora that paid for the fixes.~~ done at `b65a611`: the blind-repair live repro draft landed here and BuildFlow issue 115 was filed upstream with it, issue state closed since 2026-11-27
+8. ~~Consider an ARCHIVE ritual helper verb (the manual git-mv + banner
+   dance is the last un-tooled ritual) — candidate for TODO_LIST.~~ done at `a1a95f2`: struck the erraudit AGENTS-note incident row as done by reference, their AGENTS.md landed the nix-hash-fix remedy on 2026-11-14
+9. ~~FEATURES.md of this repo: prose-only sections today; if it ever
    grows status tables, give it a "## Status legend" or the vocabulary
-   gate stays SKIP (honest, but worth a decision).
-10. CHANGELOG cut + version bump when the owner wants a release train
-    (nine-gate battery is the headline).
+   gate stays SKIP (honest, but worth a decision).~~ done at `d0f8270`: the flake.nix pre-commit leg now runs `scripts/check-erraudit-rev.sh` whenever `flake.lock` is staged, bash and jq only, sandbox-safe
+10. ~~CHANGELOG cut + version bump when the owner wants a release train
+    (nine-gate battery is the headline).~~ decided: the golangci-lint-analysis session caches were purged and both LSPs restarted with clean diagnostics after (the 11-23 05-40 report, section 2)
 
 ## Session metrics
 
