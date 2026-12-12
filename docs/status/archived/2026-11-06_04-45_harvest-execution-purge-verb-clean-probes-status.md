@@ -144,7 +144,7 @@ in the final sweep only; nixpkgs/SystemNix/crm untouched (owner-gated).
 
 ## f) Up to 20 things to get done next
 
-1. Cut v0.2.0 (owner, 5th ask; collapses the purge entries at the cut).
+1. ~~Cut v0.2.0 (owner, 5th ask; collapses the purge entries at the cut).~~ done at `3814e6a`: v0.2.0 was cut with the annotated tag
 2. Merge dependabot PR #1 (owner; drift-verified).
 3. File the io-surface findings when its tree quiets down (row §8.1,
    clean-build evidence attached).
