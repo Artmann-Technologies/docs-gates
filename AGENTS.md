@@ -165,7 +165,9 @@ usage_test.go.
   `~/.cache/golangci-lint-analysis` and restart.
 - **Striking ledger rows by ROW NUMBER is a corruption machine**: use
   `scripts/safe-strike.sh` (unique ≥4-letter anchors, dry-run default,
-  one strike per commit boundary, `--gate`/`--battery` per batch).
+  one strike per commit boundary, `--gate`/`--battery` per batch). A
+  scripted sweep over a report ledger needs the read-back too: compare
+  each struck tail with its intended verdict (2026-12-13, agent-notes).
 - **The --margins near-bar window is `[bar-2, bar)`**, counts LIVING-DOC
   LINES ONLY; the corpus-replace fixture's `generic_df: 2` is
   load-bearing twice; headings are NOT excluded. Buildflow's managed
