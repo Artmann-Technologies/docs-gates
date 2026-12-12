@@ -110,11 +110,11 @@ tracks. Trigger: the owner's explicit docs-health demand ("view ALL
 
 ## f) Next
 
-| # | Item                                                                                      | Routes to                                         |
-| - | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 1 | Everything this pass opened or carried                                                    | TODO_LIST §1-§8 (the board IS the routed backlog) |
-| 2 | The owner questions (v0.3.1, adoption path, cadence policy, pushes, posture, exclusivity) | TODO_LIST 4b                                      |
-| 3 | Unshipped fuel (sandbox battery, ledger shape, fail-fast, version verb)                   | ROADMAP                                           |
+| #     | Item                                                                                                                                                                                                                                     | Routes to                                         |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| ~~1~~ | ~~Everything this pass opened or carried~~ routed to TODO_LIST.md section 5, the "FATAL UX trio" row and the other rows harvested on 2026-11-14 (this report's section h ledger); executed rows moved to CHANGELOG.md                    | TODO_LIST §1-§8 (the board IS the routed backlog) |
+| ~~2~~ | ~~The owner questions (v0.3.1, adoption path, cadence policy, pushes, posture, exclusivity)~~ routed to TODO_LIST.md section 4b, the "Session-exclusivity ruling" row and its six sibling rows; v0.3.1 was cut 2026-11-14 (tag `v0.3.1`) | TODO_LIST 4b                                      |
+| ~~3~~ | ~~Unshipped fuel (sandbox battery, ledger shape, fail-fast, version verb)~~ routed to ROADMAP.md, the "Status-report ledger shape" bullet, next to the sandbox battery, fail-fast hatch and version verb bullets                         | ROADMAP                                           |
 
 ## g) Archive manifest (the 2026-11-14 sweep)
 
