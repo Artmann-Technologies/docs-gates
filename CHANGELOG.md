@@ -357,7 +357,7 @@ match the annotated git tags; anything after the newest tag sits under
   cadence verb, and `preflight-safe` goldens the strike pre-flight
   stdin candidate leg (a swapped os.Stdin fixture) plus its
   already-on-disk refusal arm (exit 2).
-- CI workflow (build / vet / gofmt / stack-drift / test on push + PR) and
+- CI workflow (build / vet / stack-drift / test on push + PR) and
   `scripts/stack-drift-check.sh`, which fails CI the moment the root
   go.mod grows a require/replace/exclude (the stdlib-only contract); a
   second `provider` job runs build/vet/test from pkg/provider so the
