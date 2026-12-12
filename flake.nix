@@ -180,6 +180,19 @@
 
           subPackages = [ "cmd/docs-gates" ];
 
+          # buildGoModule's default checkPhase tests the subPackages only,
+          # which is cmd/docs-gates here; the root module's suite lives in
+          # internal/, so the package build runs all of it. Tests keep the
+          # untrimmed paths, as the default phase does, for test assets.
+          checkPhase = ''
+            runHook preCheck
+            export GOFLAGS="''${GOFLAGS//-trimpath/}"
+            go test ./...
+            runHook postCheck
+          '';
+
+          nativeCheckInputs = [ pkgs.git ];
+
           env.CGO_ENABLED = "0";
 
           ldflags = [ "-X main.version=${version}" ];
