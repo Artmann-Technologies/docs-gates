@@ -46,6 +46,8 @@ match the annotated git tags; anything after the newest tag sits under
 - TODO_LIST purge (2026-12-13): Push erraudit f5a40b3a (the upstream vendorHash fix) + the BuildFlow fix train (flake-pin-consistency + roundtrip sandbox) — both committed locally, unpushed; consumers stay broken until they land — done: erraudit f5a40b3a sits on erraudit origin master and the BuildFlow fix train was pushed (1d474a028), checked 2026-12-12
 - TODO_LIST purge (2026-12-13): Extend the erraudit-rev tripwire pattern to the other master-tracking inputs (go-filewatcher, gogenfilter, go-nix-helpers) + move them to deliberate one-at-a-time bumps — done at `1ab5d32`: the tripwire pins every master-tracking input (erraudit, go-filewatcher, go-nix-helpers, gogenfilter)
 
+- TODO_LIST purge (2026-12-13): Run the cadence ritual for the 11-12 and 11-14 reports: annotate their 209 open §f items, pull the bullet next steps of the four reports without a `## f)` heading, then `docs-gates archive . --apply` until cadence is green — done: the 2026-12-12/13 cadence ritual gave 274 next-step entries across twelve reports a verified verdict, pulled the uncarried ones into TODO_LIST.md section 15 and ROADMAP.md, purged seven rows whose work had shipped and archived twelve reports; the battery is 10/10
+
 ## [v0.6.0] - 2026-11-25
 
 ### Added
