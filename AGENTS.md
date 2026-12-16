@@ -107,9 +107,10 @@ usage_test.go.
   audit-all = whole corpus under the audit_max pin.** Ratchets are pins,
   not floors (tolerated findings print RATCHET).
 - **Report vocabulary is shared, never re-copied**: docsfreshness exports
-  `LivingDocsLines`/`SectionFRe`/`HeadingRe`/`Tokens`/`Squash`/`GenericDF`.
-  **ExtractItems treats any line-start `\d+[.)]` as an item boundary** —
-  keep report wraps away from a leading number+paren.
+  `LivingDocsLines`/`SectionFRe`/`HeadingRe`/`Tokens`/`Squash`/`GenericDF`/
+  `CheckboxRe`/`IsOpenCheckbox`; **ExtractItems opens an item on a leading
+  `\d+[.)]`, a numbered table row, or a checklist row** — keep report wraps
+  off a leading number+paren. A ticked row is resolved like a strike (#16).
 - **Known split brains** (2026-11-15): the marker grammar (writer renders
   `markerFor`, judge matches `markerRe`, bound by markers_test.go) and
   the docs-health binary (deleted; callers `go run`). See ADR 0001 + the
