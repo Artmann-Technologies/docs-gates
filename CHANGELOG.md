@@ -14,6 +14,8 @@ match the annotated git tags; anything after the newest tag sits under
 
 ### Fixed
 
+- **a §f written as a checklist is harvested again**: `ExtractItems` opened an item only on a numbered line or a numbered table row, so a report holding unticked `- [ ]` rows extracted zero items and passed freshness as harvested; a markdown task row now opens an item, a ticked row is exempt like a strike, the checklist pattern is one definition shared with routing, and the extraction dump names how many §f lines a zero could not read. (#16)
+
 - **`docs-gates run` prints the offending line under every annotate finding**: the battery never passed `--verbose`, so the surface a session actually opens named a rule and a line number but never the words that violated it (26 arrow-only verdicts on quotaboard cost a detour a glance would have cut). The bare `annotate` verb stays one line per finding for scripts; `--verbose` remains the opt-in there. (#13)
 
 - **a malformed config refusal names line:column again**: the 2026-11-29 move to `encoding/json/v2` left the line:column decoration matching the v1 `json.SyntaxError`, so the FATAL line lost its `(line N, column M)` suffix. It now matches `*jsontext.SyntacticError` (`ByteOffset` is the offending byte's own index).
