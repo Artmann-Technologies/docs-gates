@@ -22,7 +22,25 @@ var (
 	proseRe   = regexp.MustCompile(`^\s*(\d+)[.)]\s+(.*)$`)
 	rowRe     = regexp.MustCompile(`^\|\s*(~~\d+~~|\d+)\s*\|`)
 	sepRowRe  = regexp.MustCompile(`^\|[-: ]+\|?\s*$`)
+	// CheckboxRe matches a markdown task row and captures its tick state
+	// (group 1: " " unticked, "x"/"X" ticked). Routing shares this
+	// definition so the two gates cannot drift apart on what a checklist
+	// row is (#16: three CRM reports held 129 open rows this way while
+	// freshness extracted zero items and passed them as harvested).
+	CheckboxRe = regexp.MustCompile(`^\s*[-*]\s+\[( |x|X)\]\s+(.*)$`)
+	// tickedItemRe is the extracted-item prefix of a resolved checklist
+	// row: ExtractItems keeps the marker in the item text.
+	tickedItemRe = regexp.MustCompile(`^\s*[-*]\s+\[[xX]\]`)
 )
+
+// IsOpenCheckbox reports whether line is an UNTICKED markdown task row —
+// the routing gate's "open actionable" test, defined here so one pattern
+// decides it for both gates.
+func IsOpenCheckbox(line string) bool {
+	m := CheckboxRe.FindStringSubmatch(line)
+
+	return m != nil && m[1] == " "
+}
 
 func NewestReport(root string, settings Settings) string {
 	entries, err := filepath.Glob(settings.reportGlobPath(root))
@@ -94,6 +112,11 @@ func ExtractItems(section string) []string {
 
 	for line := range strings.SplitSeq(section, "\n") {
 		switch {
+		case CheckboxRe.MatchString(line):
+			flush()
+			// Keep the marker: a ticked row ([x]) must ride the item
+			// text so it is skipped as resolved (isExemptItem).
+			current = append(current, strings.TrimSpace(line))
 		case proseRe.MatchString(line):
 			flush()
 
@@ -120,22 +143,27 @@ func ExtractItems(section string) []string {
 }
 
 // isExemptItem reports whether an extracted §f item owes no harvest check
-// at all: resolved by strike, or skip-marked. A routed arrow is NOT in
-// this predicate — it is a claim the harvest check holds to its quoted
-// row title (routeVerdict), not an exemption.
+// at all: resolved by strike or by a ticked checklist row, or skip-marked.
+// A routed arrow is NOT in this predicate — it is a claim the harvest
+// check holds to its quoted row title (routeVerdict), not an exemption.
 func isExemptItem(item string) bool {
-	return strings.Contains(item, "~~") || strings.Contains(item, SkipMarker)
+	return strings.Contains(item, "~~") ||
+		strings.Contains(item, SkipMarker) ||
+		tickedItemRe.MatchString(item)
 }
 
 // ExtractOpenItems returns the §f items still owing a harvest: every
-// ExtractItems item minus the struck ones. It is THE open-item rule the
-// freshness gate's checks and --dump-items print share, and the bar the
-// archive verb holds a report to (zero open items).
+// ExtractItems item minus the resolved ones (struck rows and ticked
+// checklist rows). A fresh:skip item stays in this list on purpose: the
+// marker exempts the harvest check, not the archive bar. It is THE
+// open-item rule the freshness gate's checks and --dump-items print
+// share, and the bar the archive verb holds a report to (zero open
+// items).
 func ExtractOpenItems(section string) []string {
 	var open []string
 
 	for _, item := range ExtractItems(section) {
-		if strings.Contains(item, "~~") {
+		if strings.Contains(item, "~~") || tickedItemRe.MatchString(item) {
 			continue
 		}
 
