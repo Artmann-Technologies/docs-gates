@@ -105,6 +105,20 @@ func TestRoutingGaps(t *testing.T) {
 	}
 }
 
+// TestTickedCheckboxIsNotOpen pins the shared checklist grammar from the
+// routing side (#16): a ticked row is resolved, an unticked one is not.
+func TestTickedCheckboxIsNotOpen(t *testing.T) {
+	t.Parallel()
+
+	report := "## b) open ends\n\n- [x] zeptophone ticked row\n- [ ] zeptophone open row\n"
+	root := fixtureTree(t, report, "## 1) section\n- nothing related\n")
+
+	gaps := RoutingGaps(root, Settings{})
+	if len(gaps) != 1 || !strings.Contains(gaps[0].Row, "open row") {
+		t.Fatalf("only the unticked row may be a gap, got %+v", gaps)
+	}
+}
+
 // TestRoutedBar: a row sharing only GENERIC tokens with the living docs is
 // still unrouted (accidental overlap is not a route — the freshness
 // doctrine inverted). "backup" sits on >= GenericDF living lines, so the

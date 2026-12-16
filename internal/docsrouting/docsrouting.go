@@ -37,9 +37,8 @@ var (
 	// Candidate = an OPEN actionable row anywhere in the report body:
 	// the 🔴 TODO / 🔵 BLOCKED status markers the reports and TODO_LIST
 	// share, or an unticked checkbox. Struck (~~) rows are resolved.
-	markerRe   = regexp.MustCompile(`🔴|🔵`)
-	checkboxRe = regexp.MustCompile(`^\s*[-*]\s+\[ \]`)
-	openRowRe  = regexp.MustCompile(`\|\s*(TODO|BLOCKED)\s*\|`)
+	markerRe  = regexp.MustCompile(`🔴|🔵`)
+	openRowRe = regexp.MustCompile(`\|\s*(TODO|BLOCKED)\s*\|`)
 	// pointerRe is the corpus's own routing convention: a row citing an
 	// explicit living-doc section pointer ("TODO_LIST §15 row", "ROADMAP §2") is routed
 	// BY POINTER — the token bar cannot see pointers, and treating such
@@ -137,7 +136,11 @@ func isOpenActionable(line string) bool {
 		return false
 	}
 
-	return markerRe.MatchString(line) || checkboxRe.MatchString(line) || openRowRe.MatchString(line)
+	// The checklist grammar is docsfreshness.CheckboxRe: one definition so
+	// freshness and routing can never disagree about a task row (#16).
+	return markerRe.MatchString(line) ||
+		docsfreshness.IsOpenCheckbox(line) ||
+		openRowRe.MatchString(line)
 }
 
 // routed applies the freshness bar inverted: the row must share at least

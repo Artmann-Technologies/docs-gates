@@ -82,8 +82,9 @@ const (
 	// next-step line in it is invisible to the harvest (freshness passes
 	// by omission, the 11-24 audit's d2).
 	GapMissingHeading SectionFGapKind = "missing-heading"
-	// GapBulletItem: a §f bullet line — item-shaped, but ExtractItems
-	// harvests only numbered lines and table rows, so it reads nothing.
+	// GapBulletItem: a §f plain bullet line — item-shaped, but
+	// ExtractItems harvests numbered lines, table rows and checklist
+	// rows only, so a plain bullet reads nothing.
 	GapBulletItem SectionFGapKind = "bullet-item"
 )
 
@@ -131,6 +132,10 @@ func FindSectionFGaps(report string) []SectionFGap {
 			break
 		}
 
+		if CheckboxRe.MatchString(lines[i]) {
+			continue // a checklist row is an item the extractor reads (#16)
+		}
+
 		if bulletItemRe.MatchString(lines[i]) {
 			gaps = append(gaps, SectionFGap{
 				Kind:   GapBulletItem,
@@ -158,7 +163,7 @@ func WarnSectionFGaps(report string) {
 			)
 		case GapBulletItem:
 			gatecli.Outf(
-				"WARN %s:%d: bullet next step %q is not a harvestable item (only numbered lines and table rows are) — it reads as done while it is not\n",
+				"WARN %s:%d: bullet next step %q is not a harvestable item (only numbered lines, table rows and checklist rows are) — it reads as done while it is not\n",
 				base,
 				g.LineNo,
 				gatecli.Truncate(g.Text, nearMissWidth),
