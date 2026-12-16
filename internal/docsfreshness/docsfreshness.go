@@ -13,9 +13,11 @@
 //     items are DELETED from the TODO list by convention and live in the
 //     CHANGELOG only (discovered live 2026-09-23: harvesting a just-done
 //     item flipped the gate to DRIFT until the CHANGELOG joined).
-//   - Only OPEN items count: lines carrying a strikethrough marker (`~~`)
-//     are resolved and skipped. Add `<!-- fresh:skip -->` (or the suffixed
-//     `<!-- fresh:skip: reason -->`) to exempt an item
+//   - Only OPEN items count: a struck line (`~~`) or a ticked checklist row
+//     (`- [x] item`) is resolved and skipped. A §f item is a numbered
+//     line, a numbered table row, or a markdown task row (`- [ ] item`,
+//     `CheckboxRe` — shared with routing, #16). Add `<!-- fresh:skip -->`
+//     (or the suffixed `<!-- fresh:skip: reason -->`) to exempt an item
 //     (e.g. sibling-repo-scoped work tracked in the telephony TODO_LIST).
 //   - A ROUTED arrow is a third closure, and it is a check (issue #14):
 //     an EXACT arrow (`**→ routed to TODO_LIST <section> section, the
@@ -84,9 +86,9 @@ usage: docs-freshness [repo-root] [--audit-all] [--audit-max=N] [--explain-token
   --clear-stamp    delete the land-parity stamp (the recorded SAFE
                    batch) — deliberate-divergence escape hatch
 
-An item owes no harvest when it is struck, skip-marked, or ROUTED by an
-arrow that holds: **→ routed to TODO_LIST <section> section, the
-"<row title>" row** (a living doc plus a quoted row title) passes only while
+An item owes no harvest when it is struck, ticked (- [x]), skip-marked,
+or ROUTED by an arrow that holds: **→ routed to TODO_LIST <section> section,
+the "<row title>" row** (a living doc plus a quoted row title) passes only while
 the living docs carry the quoted title; any other arrow passes while its
 own words point at one living line. An arrow that verifies nothing
 exempts nothing: the item's own words are judged, never mixed with the
